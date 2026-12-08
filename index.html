@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <title>Il Viaggio del Giurista</title>
-<meta name="claude:search" content="Gioco di ripasso in stile Pokémon per l'esame di diritto romano: si crea il proprio personaggio in toga, si esplora una mappa pixel art con nove palestre a tema giuridico (domus, basilica, mausoleo, carcere, studium di Bologna) e un'Accademia con minigiochi, poi si affronta l'Appello finale nell'Aula Magna. Musica barocca generativa, dialoghi, ripasso a intervalli e album dei giuristi.">
+<meta name="claude:search" content="Gioco di ripasso in stile Pokémon per l'esame di diritto romano: si crea il proprio personaggio in toga, si esplora una mappa pixel art con nove luoghi del diritto romano (domus, tribunale, sepolcro, tabularium, carcere, studium di Bologna) e un'Accademia con minigiochi, poi si affronta l'Appello finale nel Tempio di Iustitia. Musica barocca generativa, dialoghi, ripasso a intervalli e album dei giuristi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -179,7 +179,7 @@ input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border
 </section>
 <div class="wdlg" id="wdlg" hidden><div class="wpor" id="wpor"></div><div class="wbody"><b id="wname"></b><p id="wtxt"></p></div><span class="more">▼</span></div>
 <div class="wipe" id="wipe"><div class="fl"></div></div><div class="fade" id="fade"></div>
-<div class="xcard" id="xcard" hidden><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Appello finale</h1><p>Aula Magna</p></div>
+<div class="xcard" id="xcard" hidden><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Appello finale</h1><p>Tempio di Iustitia</p></div>
 <div class="cut" id="cut" hidden><div id="cutBg"></div><div class="cutpor" id="cutPor"></div></div>
 <div class="credits" id="credits" hidden><div class="roll" id="roll"></div></div>
 <section class="screen" id="hub" hidden>
@@ -218,6 +218,40 @@ input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border
 .tag small{opacity:.88;font-size:13px;display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hp{height:9px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:5px}.hp i{display:block;height:100%;background:linear-gradient(90deg,#4cc98a,#9ef0b8);transition:width .5s}
 .hit{animation:hit .5s}@keyframes hit{15%{transform:translateX(-9px) rotate(-5deg);filter:brightness(2.6)}45%{transform:translateX(9px);filter:brightness(1.6)}80%{transform:translateX(-3px);filter:none}}
+.hp{position:relative}.hp i{position:absolute;left:0;top:0;bottom:0}.hp i.trail{background:#ffd36b!important;transition:width .7s .45s}
+.arena.intro #foeSvg{animation:inR .75s cubic-bezier(.2,.9,.25,1.1) both}.arena.intro #meSvg{animation:inL .75s .2s cubic-bezier(.2,.9,.25,1.1) both}
+.arena.intro .foeTag{animation:tagL .5s .8s both}.arena.intro .meTag{animation:tagR .5s .95s both}
+@keyframes inR{from{transform:translateX(160%) scale(.8)}}@keyframes inL{from{transform:translateX(-170%) scale(.8)}}@keyframes tagL{from{transform:translateX(-120%);opacity:0}}@keyframes tagR{from{transform:translateX(120%);opacity:0}}
+.vsban{position:absolute;left:-10%;right:-10%;top:38%;height:22%;background:linear-gradient(90deg,transparent,var(--bc,#9b2c1f) 18%,var(--bc,#9b2c1f) 82%,transparent);transform:skewY(-6deg);display:grid;place-items:center;animation:ban 1.7s cubic-bezier(.3,.8,.3,1) both;pointer-events:none;z-index:5;box-shadow:0 0 0 3px rgba(232,177,48,.8),0 0 40px rgba(0,0,0,.4)}
+.vsban span{font:800 clamp(22px,7vw,40px) Cinzel,serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);letter-spacing:.06em;white-space:nowrap;animation:banT 1.7s both}.vsban small{display:block;font:700 13px Nunito,sans-serif;text-align:center;color:#ffe27a;letter-spacing:.2em}
+@keyframes ban{0%{transform:skewY(-6deg) scaleY(0)}15%{transform:skewY(-6deg) scaleY(1)}85%{transform:skewY(-6deg) scaleY(1);opacity:1}100%{transform:skewY(-6deg) scaleY(0);opacity:0}}
+@keyframes banT{0%{transform:translateX(60%);opacity:0}20%{transform:translateX(0);opacity:1}80%{transform:translateX(-4%);opacity:1}100%{transform:translateX(-60%);opacity:0}}
+.flashA{position:absolute;inset:0;background:#fff;pointer-events:none;animation:flA .45s forwards;z-index:6}@keyframes flA{from{opacity:.85}to{opacity:0}}
+.roar{animation:roar .9s}@keyframes roar{0%{transform:none}20%{transform:scale(1.18) translateY(-4%);filter:brightness(1.6) drop-shadow(0 0 14px var(--ac,#ffe27a))}40%{transform:scale(1.12) rotate(-4deg)}55%{transform:scale(1.14) rotate(4deg)}75%{transform:scale(1.08) rotate(-2deg);filter:drop-shadow(0 0 10px var(--ac,#ffe27a))}100%{transform:none}}
+.dash{animation:dash .75s cubic-bezier(.4,0,.2,1)}@keyframes dash{0%{transform:none}15%{transform:translate(-8%,4%) scale(.95)}40%{transform:translate(105%,-62%) scale(.85)}55%{transform:translate(98%,-58%) scale(.88)}100%{transform:none}}
+.dodge{animation:dodge .6s}@keyframes dodge{0%{transform:none}30%{transform:translateX(-32%) skewX(12deg);opacity:.45;filter:blur(1px)}60%{transform:translateX(16%);opacity:1;filter:none}100%{transform:none}}
+.shake{animation:shk .35s}@keyframes shk{20%{transform:translate(-5px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.faint{animation:faint 1s forwards}@keyframes faint{0%{transform:none}30%{transform:translateY(-6%);filter:brightness(2)}100%{transform:translateY(45%) scale(.7);opacity:0;filter:grayscale(1)}}
+.slash{position:absolute;left:54%;top:4%;width:34%;aspect-ratio:1;pointer-events:none;z-index:4}.slash svg{width:100%;height:100%;overflow:visible}
+.slash path{stroke:#fff;stroke-width:6;stroke-linecap:round;fill:none;stroke-dasharray:110;stroke-dashoffset:110;animation:sl .3s forwards;filter:drop-shadow(0 0 5px #ffe27a)}.slash path:nth-child(2){animation-delay:.07s}.slash path:nth-child(3){animation-delay:.14s}
+.slash.crit path{stroke:#ffe27a;stroke-width:9}.slash circle{fill:#fff6c8;transform-box:fill-box;transform-origin:center;animation:burst .5s forwards}
+@keyframes sl{to{stroke-dashoffset:0;opacity:0}}@keyframes burst{from{transform:scale(.2);opacity:1}to{transform:scale(4);opacity:0}}
+.swish{position:absolute;left:52%;top:14%;width:36%;height:20%;pointer-events:none;z-index:4}.swish i{position:absolute;left:0;height:3px;border-radius:3px;background:rgba(255,255,255,.85);animation:sw .45s forwards}.swish i:nth-child(1){top:10%;width:70%}.swish i:nth-child(2){top:45%;width:90%;animation-delay:.05s}.swish i:nth-child(3){top:80%;width:60%;animation-delay:.1s}
+@keyframes sw{from{transform:translateX(40%);opacity:0}30%{opacity:1}to{transform:translateX(-60%);opacity:0}}
+.fxt.crit{font-size:28px;color:#fff;text-shadow:0 2px 0 #b8432f,0 0 16px #ffe27a}
+.mote{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.7);pointer-events:none;animation:mote 6s ease-in-out infinite;z-index:1}.mote.ff{background:#ffe27a;box-shadow:0 0 8px #ffe27a}
+@keyframes mote{0%,100%{transform:translate(0,0);opacity:0}20%{opacity:.9}50%{transform:translate(14px,-26px);opacity:.6}80%{opacity:.9}}
+.btxt{font-size:18px;min-height:56px;padding:4px 2px}.btxt b{color:var(--red2)}
+.qin{animation:qin .45s cubic-bezier(.2,.8,.2,1)}@keyframes qin{from{opacity:0;transform:translateY(18px)}}
+.opts .opt{animation:optIn .4s both}.opts .opt:nth-child(2){animation-delay:.07s}.opts .opt:nth-child(3){animation-delay:.14s}.opts .opt:nth-child(4){animation-delay:.21s}@keyframes optIn{from{opacity:0;transform:translateX(-14px)}}
+.opt{transition:transform .12s,background .2s,border-color .2s}.opt:active{transform:scale(.98)}.opt.picked{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,177,48,.4)}
+.opt.good{animation:goodP .5s}@keyframes goodP{40%{transform:scale(1.03)}}
+.lvban{position:absolute;left:0;right:0;top:44%;text-align:center;font:800 26px Cinzel,serif;color:#ffe27a;text-shadow:0 3px 0 #7a2216,0 0 18px rgba(0,0,0,.6);animation:lvb 1.8s forwards;pointer-events:none;z-index:6}@keyframes lvb{0%{transform:scale(.3);opacity:0}20%{transform:scale(1.15);opacity:1}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.glow svg{animation:glw 1.4s}@keyframes glw{30%{filter:drop-shadow(0 0 16px #ffe27a) brightness(1.4)}}
+.medal3d{width:130px;margin:0 auto;perspective:600px}.medal3d svg{width:100%;height:auto;animation:mspin 1.4s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}@keyframes mspin{from{transform:rotateY(540deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+.mpop{position:fixed;inset:0;z-index:58;background:radial-gradient(circle,#2b3c74,#0c1229);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:24px;cursor:pointer;overflow:hidden}
+.mpop .rays{position:absolute;width:160vmax;height:160vmax;background:repeating-conic-gradient(rgba(255,226,122,.16) 0 10deg,transparent 10deg 20deg);animation:rays 12s linear infinite}@keyframes rays{to{transform:rotate(360deg)}}
+.mpop .medal3d{width:min(46vw,200px);position:relative}.mpop h2{position:relative;color:#ffe27a;font-size:clamp(24px,7vw,36px)}.mpop p{position:relative;margin:0;opacity:.9}
 .jump{animation:jump .5s}@keyframes jump{40%{transform:translate(10px,-16px)}}
 .fxt{position:absolute;transform:translate(-50%,-50%);font:800 24px Cinzel,serif;color:#ffe27a;text-shadow:0 2px 0 #7a2216,0 0 14px rgba(0,0,0,.6);animation:rise 1.1s forwards;pointer-events:none;white-space:nowrap}
 .fxt.soft{color:#fff;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
@@ -245,7 +279,7 @@ input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border
   <div class="arena" id="arena">
     <div class="scene" id="scene"></div>
     <div class="spr" id="foeSvg"></div><div class="bubble" id="bubble" hidden></div><div class="spr" id="meSvg"></div>
-    <div class="tag foeTag"><b id="foeName"></b><small id="foeSub"></small><div class="hp"><i id="foeHp"></i></div></div>
+    <div class="tag foeTag"><b id="foeName"></b><small id="foeSub"></small><div class="hp"><i class="trail" id="foeTrail"></i><i id="foeHp"></i></div></div>
     <div class="tag meTag"><b id="meName"></b><small id="meSub"></small><div class="hp"><i id="meXp" style="background:linear-gradient(90deg,#e8b130,#ffe27a)"></i></div></div>
   </div>
   <div class="qbox" id="qbox"></div>
@@ -583,6 +617,13 @@ function profSvg(mood){
 <path d="M30 18 L50 9 L70 18 L50 25Z" fill="#17171d"/><rect x="40" y="18" width="20" height="5" fill="#17171d"/><path d="M50 17 L68 22 V30" stroke="#e8b130" stroke-width="1.5" fill="none"/><circle cx="68" cy="31" r="2" fill="#e8b130"/></svg>`}
 const PROF={start:["Si accomodi. Cominciamo con calma.","Buongiorno. Partiamo quando vuole."],good:["Esatto, prosegua.","Molto bene.","Precisa, brava.","Ottimo, terminologia corretta.","Bene, ragionamento giusto."],bad:["Non si preoccupi, ci ragioni.","Quasi: rilegga la spiegazione.","Tranquilla, andiamo avanti.","Capita. La prossima andrà meglio."]};
 function say(t,mood){if(!B||!B.exam)return;$("foeSvg").innerHTML=getPhoto()?$("foeSvg").innerHTML:profSvg(mood);const bb=$("bubble");bb.textContent=t;bb.hidden=false;bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop");if(mood==="happy")anim("foeSvg","nod")}
+let MGN=0;function medalSvg(i){const u="mg"+(MGN++),c=(CH[i]&&CH[i].c)||"#9b2c1f",n=["I","II","III","IV","V","VI","VII","VIII","IX"][i]||"✦";return `<svg viewBox="0 0 100 130" aria-hidden="true"><defs><radialGradient id="${u}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#e8b130"/><stop offset="1" stop-color="#a8741a"/></radialGradient></defs><path d="M28 0h18l10 52H38z" fill="${c}"/><path d="M72 0H54L44 52h18z" fill="${c}" opacity=".75"/><path d="M28 0h18l2 10H30z" fill="rgba(255,255,255,.25)"/><circle cx="50" cy="84" r="40" fill="#8a5d12"/><circle cx="50" cy="82" r="38" fill="url(#${u})"/><circle cx="50" cy="82" r="29" fill="none" stroke="#a8741a" stroke-width="2.5"/>${[...Array(12)].map((_,k)=>{const a=k/12*Math.PI*2;return `<circle cx="${50+Math.cos(a)*34}" cy="${82+Math.sin(a)*34}" r="1.8" fill="#fff3b8"/>`}).join("")}<text x="50" y="92" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="800" font-size="26" fill="#7a4e0e">${n}</text><path d="M24 64 Q36 48 54 50" stroke="rgba(255,255,255,.55)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+function slash(crit){const a=$("arena"),s=document.createElement("div");s.className="slash"+(crit?" crit":"");s.innerHTML='<svg viewBox="0 0 100 100"><path d="M18 78 L82 22"/><path d="M28 90 L90 36"/><path d="M10 64 L66 14"/><circle cx="50" cy="50" r="10"/></svg>';a.appendChild(s);setTimeout(()=>s.remove(),700)}
+function swish(){const a=$("arena"),s=document.createElement("div");s.className="swish";s.innerHTML="<i></i><i></i><i></i>";a.appendChild(s);setTimeout(()=>s.remove(),600)}
+function flashA(){const a=$("arena"),f=document.createElement("div");f.className="flashA";a.appendChild(f);setTimeout(()=>f.remove(),500)}
+function lvBan(t){const a=$("arena"),b=document.createElement("div");b.className="lvban";b.textContent=t;a.appendChild(b);setTimeout(()=>b.remove(),1900);anim("meSvg","glow")}
+function motes(ch){const a=$("arena");a.querySelectorAll(".mote").forEach(m=>m.remove());const ff=[3,6,8,-1].includes(ch);for(let k=0;k<12;k++){const m=document.createElement("i");m.className="mote"+(ff?" ff":"");m.style.left=Math.random()*95+"%";m.style.top=10+Math.random()*80+"%";m.style.animationDelay=(-Math.random()*6)+"s";m.style.animationDuration=(4+Math.random()*4)+"s";a.appendChild(m)}}
+function typeB(html,el){el.innerHTML="";const tmp=document.createElement("div");tmp.innerHTML=html;const txt=tmp.textContent;let k=0;const t=setInterval(()=>{k+=2;el.textContent=txt.slice(0,k);if(k>=txt.length){clearInterval(t);el.innerHTML=html}},22)}
 function petSvg(k,st){
   const laurel=st>=2?`<g fill="none" stroke="#3f9a4a" stroke-width="5" stroke-linecap="round"><path d="M28 40 Q50 22 72 40"/></g><g fill="#5cc06a">${[30,38,46,54,62,70].map((x,i)=>`<ellipse cx="${x}" cy="${36-Math.sin(i/5*Math.PI)*8}" rx="4" ry="2.5" transform="rotate(${-40+i*16} ${x} ${36-Math.sin(i/5*Math.PI)*8})"/>`).join("")}</g>`:"";
   const aura=st>=3?`<circle cx="50" cy="58" r="44" fill="none" stroke="#e8b130" stroke-width="3" stroke-dasharray="4 6"/>`:"";
@@ -595,9 +636,22 @@ function petSvg(k,st){
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${aura}${b}${sash}${laurel}</svg>`;
 }
 function foeSvg(i,col){
-  const horns=[`<path d="M30 34 L22 12 L42 28Z M70 34 L78 12 L58 28Z" fill="#e8b130"/>`,`<circle cx="50" cy="16" r="7" fill="#e8b130"/><path d="M50 22 V30" stroke="#e8b130" stroke-width="4"/>`,`<path d="M28 36 Q18 14 36 22 M72 36 Q82 14 64 22" stroke="#f5efe6" stroke-width="7" fill="none" stroke-linecap="round"/>`][i%3];
-  const mouth=[`<path d="M40 70 Q50 78 60 70" stroke="#1d1a22" stroke-width="3" fill="none"/>`,`<path d="M40 70 h20" stroke="#1d1a22" stroke-width="3"/><path d="M44 70 v4 M56 70 v4" stroke="#fff" stroke-width="3"/>`,`<ellipse cx="50" cy="71" rx="6" ry="4" fill="#1d1a22"/>`][(i+1)%3];
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="32" ry="5" fill="rgba(0,0,0,.22)"/>${horns}<path d="M18 62 Q18 28 50 28 Q82 28 82 62 Q82 90 50 90 Q18 90 18 62Z" fill="${col}"/><path d="M26 56 Q30 36 50 34" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 50 l12 4 M70 50 l-12 4" stroke="#1d1a22" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="60" r="6" fill="#fff"/><circle cx="60" cy="60" r="6" fill="#fff"/><circle cx="41" cy="61" r="3" fill="#1d1a22"/><circle cx="59" cy="61" r="3" fill="#1d1a22"/>${mouth}<rect x="40" y="80" width="20" height="9" rx="3" fill="#f5efe6"/><text x="50" y="87" font-size="7" text-anchor="middle" font-family="Cinzel,serif" fill="#1d1a22">${["I","II","III","IV","V","VI","VII","VIII","IX","X","XI"][i]||"✦"}</text></svg>`;
+  const sh=`<ellipse cx="50" cy="94" rx="30" ry="5" fill="rgba(0,0,0,.22)"/>`;
+  const eyes=(y,dx,r,ang)=>`<circle cx="${50-dx}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${50+dx}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${50-dx+1}" cy="${y+1}" r="${r*.5}" fill="#1d1a22"/><circle cx="${50+dx-1}" cy="${y+1}" r="${r*.5}" fill="#1d1a22"/><circle cx="${50-dx+2}" cy="${y-1}" r="${r*.18}" fill="#fff"/><circle cx="${50+dx}" cy="${y-1}" r="${r*.18}" fill="#fff"/>${ang?`<path d="M${50-dx-r} ${y-r-3} l${r*1.8} ${r*.9} M${50+dx+r} ${y-r-3} l-${r*1.8} ${r*.9}" stroke="#1d1a22" stroke-width="3" stroke-linecap="round"/>`:""}`;
+  const S=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${sh}${b}</svg>`;
+  const lr=(cx,cy,w)=>`<g fill="#e8b130">${[0,1,2,3,4].map(k=>`<ellipse cx="${cx-w+k*w/2}" cy="${cy-Math.sin(k/4*Math.PI)*5}" rx="4" ry="2.2" transform="rotate(${-40+k*20} ${cx-w+k*w/2} ${cy-Math.sin(k/4*Math.PI)*5})"/>`).join("")}</g>`;
+  switch(i){
+  case 0:return S(`<path d="M18 70 Q18 34 50 32 Q82 34 82 70 Q82 92 50 92 Q18 92 18 70Z" fill="${col}"/><path d="M26 92 Q30 62 62 44 Q78 52 80 72 Q66 66 52 92Z" fill="#f3ece0"/><path d="M40 92 Q52 70 70 56" stroke="#9b2c1f" stroke-width="4" fill="none"/>${eyes(50,11,6,1)}<path d="M30 58 Q50 84 70 58 Q66 74 50 78 Q34 74 30 58Z" fill="#f3ece0"/><path d="M42 62 Q50 66 58 62" stroke="#7a2216" stroke-width="2.5" fill="none"/>${lr(50,30,16)}<path d="M84 30 V88" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="27" r="6" fill="#e8b130"/><path d="M80 25 l4 -6 l4 6" fill="#e8b130"/>`);
+  case 1:return S(`<rect x="28" y="22" width="44" height="62" rx="3" fill="#f3e7c9"/><rect x="22" y="16" width="56" height="10" rx="5" fill="#8a5a3c"/><rect x="22" y="80" width="56" height="10" rx="5" fill="#8a5a3c"/><circle cx="22" cy="21" r="5" fill="${col}"/><circle cx="78" cy="21" r="5" fill="${col}"/><circle cx="22" cy="85" r="5" fill="${col}"/><circle cx="78" cy="85" r="5" fill="${col}"/>${[66,70,74].map(y=>`<path d="M34 ${y} h32" stroke="#b9a47a" stroke-width="1.6"/>`).join("")}${eyes(42,9,6,1)}<path d="M40 54 Q50 62 60 54 Q56 60 50 61 Q44 60 40 54Z" fill="#7a2216"/><path d="M78 50 L94 30" stroke="#1d1a22" stroke-width="2"/><path d="M92 26 Q100 30 94 40 Q88 36 92 26Z" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="50" y="35" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" font-weight="700" fill="${col}">CERTA VERBA</text>`);
+  case 2:return S(`<path d="M30 92 V36 Q30 18 50 18 Q70 18 70 36 V92Z" fill="#b8b0a2"/><path d="M30 92 V36 Q30 18 50 18 V92Z" fill="#a39b8c"/><path d="M33 28 Q40 16 50 17 Q62 16 68 30 Q58 24 50 26 Q40 25 33 28Z" fill="${col}"/><path d="M34 22 l-8 -10 l12 6Z M66 22 l8 -10 l-12 6Z" fill="#8a8274"/>${eyes(42,9,5.5,1)}<circle cx="41" cy="43" r="2" fill="#7ee2a8" opacity=".7"/><circle cx="57" cy="43" r="2" fill="#7ee2a8" opacity=".7"/><path d="M42 56 h16" stroke="#5a5348" stroke-width="3" stroke-linecap="round"/><text x="50" y="76" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#6b6357">FINIS</text><path d="M36 84 h28" stroke="#8a8274" stroke-width="2"/><path d="M14 88 L30 50" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="50" r="3" fill="#e8b130"/>`);
+  case 3:return S(`<path d="M30 86 Q28 96 36 92 Q40 98 46 92 Q52 98 56 92 Q62 98 66 92 Q74 96 70 86Z" fill="${col}" opacity=".6"/><rect x="22" y="18" width="56" height="68" rx="4" fill="#7a4e2e"/><rect x="27" y="23" width="46" height="58" rx="2" fill="#e2c26a"/><path d="M50 18 V86" stroke="#5a3a20" stroke-width="2.5"/>${eyes(42,11,6,0)}<path d="M40 56 Q50 50 60 56" stroke="#5a3a20" stroke-width="2.5" fill="none"/><path d="M18 72 Q50 80 82 72" stroke="#c9a27a" stroke-width="1.5" fill="none"/>${[0,1,2,3,4,5,6].map(k=>`<circle cx="${22+k*9.3}" cy="${72+Math.sin(k/6*Math.PI)*7}" r="4" fill="#b8241a"/><circle cx="${21+k*9.3}" cy="${71+Math.sin(k/6*Math.PI)*7}" r="1.3" fill="#e86a5a"/>`).join("")}<path d="M38 14 l4 -8 l4 5 l4 -7 l4 7 l4 -5 l4 8Z" fill="#e8b130"/>`);
+  case 4:return S(`<rect x="46" y="22" width="8" height="66" fill="#c9a23e"/><rect x="36" y="86" width="28" height="6" rx="2" fill="#a8842e"/><path d="M14 30 H86" stroke="#c9a23e" stroke-width="4" stroke-linecap="round"/><path d="M18 30 L10 52 H30Z M82 30 L72 44 H92Z" fill="none" stroke="#c9a23e" stroke-width="1.5"/><path d="M8 52 Q20 60 32 52Z" fill="#e8b130"/><path d="M70 44 Q82 52 94 44Z" fill="#e8b130"/><path d="M30 44 Q30 22 50 20 Q70 22 70 44 Q70 70 50 72 Q30 70 30 44Z" fill="${col}"/><path d="M50 20 Q70 22 70 44 Q70 70 50 72Z" fill="#f3ece0"/>${eyes(42,9,5.5,1)}<path d="M40 58 Q46 52 50 58 Q54 64 60 56" stroke="#1d1a22" stroke-width="2.5" fill="none"/>`);
+  case 5:return S(`<circle cx="50" cy="58" r="32" fill="${col}"/><path d="M24 40 Q50 30 76 40" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none"/>${[0,1,2,3,4,5,6,7].map(k=>`<ellipse cx="${16+k*9.5}" cy="${70-Math.sin(k/7*Math.PI)*10}" rx="5.5" ry="3.6" fill="none" stroke="#8a8f9c" stroke-width="2.6" transform="rotate(${k%2?60:-20} ${16+k*9.5} ${70-Math.sin(k/7*Math.PI)*10})"/>`).join("")}<circle cx="39" cy="50" r="8" fill="#e8b130" stroke="#a8741a" stroke-width="2"/><circle cx="61" cy="50" r="8" fill="#e8b130" stroke="#a8741a" stroke-width="2"/><circle cx="39" cy="50" r="3" fill="#1d1a22"/><circle cx="61" cy="50" r="3" fill="#1d1a22"/><path d="M32 38 l12 5 M68 38 l-12 5" stroke="#1d1a22" stroke-width="3" stroke-linecap="round"/><path d="M40 62 Q50 70 60 62" stroke="#1d1a22" stroke-width="3" fill="none"/><path d="M80 82 l8 8 M84 78 a5 5 0 1 1 0.1 0" stroke="#8a8f9c" stroke-width="2.6" fill="none"/>`);
+  case 6:return S(`<path d="M70 50 Q92 46 88 74 Q86 88 72 86Z" fill="#8a6a44"/><path d="M76 50 Q82 42 88 50" stroke="#6b4a2e" stroke-width="3" fill="none"/><circle cx="80" cy="68" r="4" fill="#e8b130"/><path d="M22 92 Q18 60 32 50 L28 24 L42 40 Q50 36 58 40 L72 24 L68 50 Q82 60 78 92Z" fill="${col}"/><path d="M31 30 l3 9 l-6 -4Z M69 30 l-3 9 l6 -4Z" fill="#f0a3a0"/><path d="M28 48 Q50 40 72 48 L70 58 Q50 52 30 58Z" fill="#1d1a22"/><circle cx="40" cy="51" r="4.5" fill="#ffe27a"/><circle cx="60" cy="51" r="4.5" fill="#ffe27a"/><path d="M40 47 v8 M60 47 v8" stroke="#1d1a22" stroke-width="2"/><path d="M46 64 l4 3 l4 -3" fill="#f0a3a0"/><path d="M50 67 Q46 72 42 70 M50 67 Q54 72 58 70" stroke="#1d1a22" stroke-width="1.8" fill="none"/><path d="M30 66 h-14 M30 70 h-12 M70 66 h14 M70 70 h12" stroke="#d6d8de" stroke-width="1.2"/><path d="M26 82 Q50 90 74 82" stroke="#565b70" stroke-width="3" fill="none"/>`);
+  case 7:return S(`<path d="M70 80 Q90 84 94 66 Q96 58 90 60 Q88 74 70 72Z" fill="#5a7a3a"/><path d="M30 26 l-6 -10 l10 6Z M70 26 l6 -10 l-10 6Z" fill="#5a7a3a"/><rect x="24" y="20" width="52" height="68" rx="4" fill="#6b3a1e"/><rect x="24" y="20" width="10" height="68" rx="3" fill="#4a2814"/><rect x="36" y="26" width="34" height="56" rx="2" fill="${col}"/>${[[36,26],[66,26],[36,78],[66,78]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4" fill="#e8b130"/>`).join("")}${eyes(46,8,5.5,1)}<path d="M44 60 l3 3 l3 -3 l3 3 l3 -3 l3 3" stroke="#fff" stroke-width="2" fill="none"/><text x="53" y="76" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8" fill="#e8b130">CTh</text><path d="M36 18 l4 -10 l5 6 l5 -9 l5 9 l5 -6 l4 10Z" fill="#e8b130"/><circle cx="50" cy="11" r="2" fill="#c0392b"/>`);
+  case 8:return S(`<path d="M50 34 Q30 26 10 32 V84 Q30 78 50 86Z" fill="#fbf7f2"/><path d="M50 34 Q70 26 90 32 V84 Q70 78 50 86Z" fill="#f3ead6"/><path d="M50 34 V86" stroke="#c9b99a" stroke-width="2"/>${[44,52,60,68].map(y=>`<path d="M30 ${y} h14 M56 ${y} h14" stroke="#7a6a50" stroke-width="1.5"/>`).join("")}${[40,48,56,64,72].map(y=>`<path d="M14 ${y} h8 M78 ${y} h8" stroke="${col}" stroke-width="1"/>`).join("")}<circle cx="38" cy="50" r="8" fill="#fff" stroke="#2b2b33" stroke-width="2.5"/><circle cx="62" cy="50" r="8" fill="#fff" stroke="#2b2b33" stroke-width="2.5"/><path d="M46 50 h8" stroke="#2b2b33" stroke-width="2.5"/><circle cx="39" cy="51" r="3" fill="#1d1a22"/><circle cx="61" cy="51" r="3" fill="#1d1a22"/><path d="M42 68 Q50 74 58 68" stroke="#7a2216" stroke-width="2.5" fill="none"/><path d="M28 24 L50 14 L72 24 L50 32Z" fill="#1d1a22"/><path d="M50 22 L68 27 V36" stroke="${col}" stroke-width="2" fill="none"/><circle cx="68" cy="37" r="2.5" fill="${col}"/><path d="M88 70 L98 52" stroke="#1d1a22" stroke-width="2"/><path d="M96 48 Q102 52 98 60 Q92 56 96 48Z" fill="#fff" stroke="${col}" stroke-width="1.2"/>`);
+  default:return S(`<path d="M22 90 Q20 50 26 36 Q34 16 50 16 Q66 16 74 36 Q80 50 78 90 Q72 82 66 90 Q60 82 56 90 Q50 82 44 90 Q38 82 34 90 Q28 82 22 90Z" fill="#6a5f8a" opacity=".92"/>${eyes(40,10,6,0)}<path d="M44 56 Q50 50 56 56" stroke="#1d1a22" stroke-width="2.5" fill="none"/><text x="50" y="80" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#e2dcf2">?</text>`);
+  }
 }
 
 
@@ -703,6 +757,8 @@ function sfx(kind){
   if(kind==="start")[0,.2,.4].forEach(d=>INST.gavel(t+d,0,0,.65,b));
   if(kind==="win")[60,64,67,72].forEach((n,k)=>INST.bell(t+k*.13,NOTE(n+12),0,.16,b));
   if(kind==="tap")INST.harpsi(t,NOTE(79),.1,.05,b);
+  if(kind==="whoosh"){const c=MU.ctx,g=c.createGain(),bp=c.createBiquadFilter();bp.type="bandpass";bp.Q.value=1.2;bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(3000,t+.25);bp.connect(g);g.connect(b);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.3);noise(t,t+.32,bp)}
+  if(kind==="roar"){INST.timp(t,NOTE(38),0,.6,b);INST.timp(t+.18,NOTE(38),0,.4,b);[50,53,57].forEach(n=>INST.lead(t+.05,NOTE(n),.7,.05,b))}
 }
 function setAudio(on){MU.on=on;try{localStorage.setItem("giurista-audio",on?"1":"0")}catch(e){}
   const b=$("audioBtn");b.setAttribute("aria-pressed",on);b.textContent=on?"♪ Musica":"♪ Spenta";
@@ -780,8 +836,8 @@ $("nameOk").addEventListener("click",()=>{const n=$("nm").value.trim();if(!n)ret
   talk([`${n}… un nome da grande giurista!`,"Prima di partire, lascia che ti guardi bene: come ti presenterai in aula?"],()=>{LK={...LOOK0};$("stLook").hidden=false;lookUI();lookLoop()})});
 $("lookOk").addEventListener("click",()=>{talk(["Splendido! Pronta per il foro.","Ma nessun giurista viaggia da solo. Scegli il compagno che ti seguirà in ogni aula e in ogni foro."],()=>{$("stPet").hidden=false})});
 $("startBtn").addEventListener("click",()=>{S={name:$("nm").value.trim(),pet:pick,xp:0,beaten:{},ok:{},wrong:{},best:0,look:{...LK}};save();$("stPet").hidden=true;
-  talk([`${petName()}! Ottima scelta: ti seguirà ovunque.`,"Nove guardiani ti aspettano lungo la Via del Diritto, ognuno nella sua palestra.","Il tuo viaggio comincia adesso. In bocca al lupo!"],enterWorld)});
-function enterWorld(){W.inited=1;W.m="world";Object.assign(W.p,{x:16,y:60,fx:16,fy:60,dir:1,mv:false,t:1});Object.assign(W.fo,{x:16,y:61,fx:16,fy:61});S.pos={m:"world",x:16,y:60,d:1};save();show("map");setTimeout(()=>wsay(["Eccoci nella Piazza del Foro!","Usa le frecce per muoverti e il tasto A per parlare, leggere i cartelli ed entrare negli edifici.","La prima palestra, la Domus del Pater, è qui a destra, lungo la Via del Diritto.","A sinistra della piazza c'è l'Accademia dei Giuristi: lì potrai allenarti con i minigiochi quando vuoi.","Se ti perdi, vieni a parlare con me. Buon viaggio!"],{name:"Il Maestro",por:mentorPor()}),500)}
+  talk([`${petName()}! Ottima scelta: ti seguirà ovunque.`,"Nove guardiani ti aspettano lungo la Via del Diritto, ognuno a difesa di un luogo del diritto.","Il tuo viaggio comincia adesso. In bocca al lupo!"],enterWorld)});
+function enterWorld(){W.inited=1;W.m="world";Object.assign(W.p,{x:16,y:60,fx:16,fy:60,dir:1,mv:false,t:1});Object.assign(W.fo,{x:16,y:61,fx:16,fy:61});S.pos={m:"world",x:16,y:60,d:1};save();show("map");setTimeout(()=>wsay(["Eccoci nella Piazza del Foro!","Usa le frecce per muoverti e il tasto A per parlare, leggere i cartelli ed entrare negli edifici.","La prima tappa, l'Atrio del Pater Familias, è qui a destra, lungo la Via del Diritto.","A sinistra della piazza c'è l'Accademia dei Giuristi: lì potrai allenarti con i minigiochi quando vuoi.","Se ti perdi, vieni a parlare con me. Buon viaggio!"],{name:"Il Maestro",por:mentorPor()}),500)}
 function titleScreen(){$("tbox").innerHTML=sceneSvg(-3,1)+`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,10,6,.55),rgba(60,10,6,0) 55%)"></div><h1 class="logo">Il Viaggio del Giurista<small>un'avventura nel diritto romano dopo Roma</small></h1><div class="tpets">${PETS.map(p=>petSvg(p.k,1)).join("")}</div>`;
   $("tBtns").hidden=true;$("tapTxt").hidden=false;show("title")}
 $("title").addEventListener("click",e=>{if(e.target.closest("button"))return;if($("tBtns").hidden){sfx("start");if(S&&S.pet){$("tBtns").hidden=false;$("tapTxt").hidden=true;$("newBtn").textContent="Nuova partita";delete $("newBtn").dataset.sure}else intro()}});
@@ -826,17 +882,19 @@ function startBattle(ch,ids,opts){
   $("foeName").textContent=foe.g;$("foeSub").textContent=ch<0?foe.t:"Cap. "+(ch+1)+" · "+foe.t;
   $("foeSvg").innerHTML=ch===-2?(getPhoto()?`<img class="exphoto" alt="Esaminatrice" src="${getPhoto()}">`:profSvg("calm")):foeSvg(ch<0?99:ch,foe.c);$("bubble").hidden=true;B.daily=ch===-3;
   $("scene").innerHTML=sceneSvg(ch===-3?-3:ch===-2?-2:ch<0?-1:ch);
-  show("battle");music(B.exam?"exam":"battle",true);sfx("start");meBar();
-  if(opts&&opts.direct){next();if(ch===-2)setTimeout(()=>say(PROF.start[Math.floor(Math.random()*2)],"calm"),500)}
-  else if(ch>=0||ch===-2){const line=ch===-2?"L'Esaminatrice ti attende in aula. È il momento di dimostrare tutto ciò che hai imparato.":GL0[ch];
-    $("qbox").innerHTML=`<div class="win" style="padding:4px 0"><h2 style="font-size:24px">${ch===-2?"L'Appello finale!":"Il guardiano "+CH[ch].g+" ti sfida!"}</h2><p class="lead" style="margin:10px 0 0"></p><button class="big" id="fight">${ch===-2?"Entra in aula":"Combatti!"}</button></div>`;$("qbox").querySelector("p").textContent=line}
-  else next();
+  show("battle");music(B.exam?"exam":"battle",true);sfx("start");$("foeSvg").className="spr";$("foeSvg").style.animation="";$("meSvg").className="spr";meBar();$("foeTrail").style.width="100%";motes(ch===-2?-2:ch<0?-1:ch);
+  const ar=$("arena");ar.style.setProperty("--ac",foe.c);ar.classList.remove("intro");void ar.offsetWidth;ar.classList.add("intro");
+  const intro=ch===-2?`<b>L'Esaminatrice</b> ti attende in aula. È il momento dell'appello!`:ch===-3?`È il momento del <b>Ripasso del giorno</b>!`:ch<0?`<b>L'Ombra del Dubbio</b> raccoglie gli errori di ieri…`:`Il guardiano <b>${CH[ch].g}</b> ti sfida!`;
+  $("qbox").className="qbox";$("qbox").innerHTML='<div class="btxt"></div>';setTimeout(()=>typeB(intro,$("qbox").querySelector(".btxt")),500);
+  setTimeout(()=>{const b=document.createElement("div");b.className="vsban";b.style.setProperty("--bc",foe.c);b.innerHTML=`<span>${foe.g}<small>${ch===-2?"APPELLO FINALE":ch<0?"ALLENAMENTO":GN[ch].toUpperCase()}</small></span>`;ar.appendChild(b);flashA();setTimeout(()=>b.remove(),1800)},950);
+  setTimeout(()=>{if(ch!==-2){anim("foeSvg","roar");sfx("roar");sparks(70,28,18,foe.c)}else{anim("foeSvg","jump")}},2050);
+  setTimeout(()=>{if(!B||$("battle").hidden)return;next();if(ch===-2)setTimeout(()=>say(PROF.start[Math.floor(Math.random()*2)],"calm"),400)},3200);
 }
-function meBar(){const l=lvl(S.xp);$("meName").textContent=petName()+" · Lv "+l;$("meSub").textContent="Serie: "+B.streak;$("meSvg").innerHTML=petSvg(S.pet,stage(l));$("meXp").style.width=Math.round((S.xp-lvlXp(l))/(lvlXp(l+1)-lvlXp(l))*100)+"%";$("foeHp").style.width=(B.queue.length/B.total*100)+"%";head()}
+function meBar(){const l=lvl(S.xp);$("meName").textContent=petName()+" · Lv "+l;$("meSub").textContent="Serie: "+B.streak;$("meSvg").innerHTML=petSvg(S.pet,stage(l));$("meXp").style.width=Math.round((S.xp-lvlXp(l))/(lvlXp(l+1)-lvlXp(l))*100)+"%";$("foeHp").style.width=(B.queue.length/B.total*100)+"%";$("foeTrail").style.width=(B.queue.length/B.total*100)+"%";head()}
 function next(){
   if(!B.queue.length)return win();
   const id=B.queue[0],{ch,q}=Q(id),opts=shuf(q[1].map((t,k)=>({t,ok:k===0})));
-  B.cur={id,opts};
+  B.cur={id,opts};B.answered=false;anim("qbox","qin");
   $("qbox").innerHTML=`<div class="qmeta"><span>${B.ch<0?(CH[ch].src?"":"Cap. ")+(ch+1)+" · "+CH[ch].t:"Domanda"}</span><span>${B.exam?"Domanda "+(B.total-B.queue.length+1)+"/"+B.total:(B.total-B.queue.length)+"/"+B.total+" colpi"}</span></div><h3></h3><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"></button>`).join("")}</div>`;
   $("qbox").querySelector("h3").textContent=q[0];
   [...$("qbox").querySelectorAll(".opt")].forEach((b,k)=>b.textContent=opts[k].t);
@@ -850,25 +908,31 @@ $("qbox").addEventListener("click",e=>{
   if(e.target.id==="toMap"){drawMap();show("map")}
 });
 function answer(k){
-  B.answered=true;const {id,opts}=B.cur,{q}=Q(id),good=opts[k].ok,lvBefore=lvl(S.xp);
-  const btns=[...$("qbox").querySelectorAll(".opt")];btns.forEach((x,i)=>{x.disabled=true;if(opts[i].ok)x.classList.add("good")});
+  B.answered=true;const {id,opts}=B.cur,{q}=Q(id),good=opts[k].ok,lvBefore=lvl(S.xp),crit=good&&B.streak>=2;
+  const btns=[...$("qbox").querySelectorAll(".opt")];btns.forEach(x=>x.disabled=true);btns[k].classList.add("picked");
+  attackFx(good,crit,()=>{
+  btns.forEach((x,i)=>{if(opts[i].ok)x.classList.add("good")});
   let msg;
   if(good){
     srs(id,true);B.streak++;S.best=Math.max(S.best||0,B.streak);const gain=10+(B.streak>=3?5:0);S.xp+=gain;S.ok[id]=1;if(S.wrong[id])S.wrong[id]=0;
-    B.right++;B.queue.shift();msg=`<b>${CHEER[Math.floor(Math.random()*CHEER.length)]} +${gain} XP${B.streak>=3?" (serie!)":""}</b>`;
-    if(B.exam){anim("meSvg","jump");sfx("good");say(PROF.good[Math.floor(Math.random()*PROF.good.length)],"happy");sparks(30,70,10)}else{anim("foeSvg","hit");anim("meSvg","jump");sfx("good");fxText(B.streak>=3?"Serie ×"+B.streak+"!":"Colpito!",70,22);sparks(70,26,12)}
+    B.right++;B.queue.shift();msg=`<b>${CHEER[Math.floor(Math.random()*CHEER.length)]} +${gain} XP${B.streak>=3?" (serie ×"+B.streak+"!)":""}</b>`;
   }else{
     srs(id,false);btns[k].classList.add("bad");B.streak=0;S.xp+=2;S.wrong[id]=(S.wrong[id]||0)+1;
     const it=B.queue.shift();if(!B.exam)B.queue.splice(Math.min(3,B.queue.length),0,it);
-    sfx("bad");if(B.exam)say(PROF.bad[Math.floor(Math.random()*PROF.bad.length)],"kind");else fxText("Schivato!",70,22,"soft");
     msg=`<b>${SOFT[Math.floor(Math.random()*SOFT.length)]} +2 XP per il coraggio</b>`;
   }
   save();meBar();
-  const fb=document.createElement("div");fb.className="fb";fb.innerHTML=msg+'<span></span>';fb.querySelector("span").textContent=q[2];
+  const fb=document.createElement("div");fb.className="fb qin";fb.innerHTML=msg+'<span></span>';fb.querySelector("span").textContent=q[2];
   $("qbox").appendChild(fb);
-  const r=document.createElement("div");r.className="row";r.innerHTML=`<button class="big" id="goOn" style="margin-top:0">${B.queue.length?"Avanti":"Colpo finale!"}</button>`;$("qbox").appendChild(r);
-  if(lvl(S.xp)>lvBefore){const st=stage(lvl(S.xp));toast(stage(lvBefore)<st?petName()+" si è evoluta: "+STAGE[st]+"!":"Livello "+lvl(S.xp)+"!")}
+  const r=document.createElement("div");r.className="row qin";r.innerHTML=`<button class="big" id="goOn" style="margin-top:0">${B.queue.length?"Avanti":B.exam?"Concludi l'appello":"Colpo finale!"}</button>`;$("qbox").appendChild(r);
+  if(lvl(S.xp)>lvBefore){const st=stage(lvl(S.xp));setTimeout(()=>{lvBan(stage(lvBefore)<st?petName()+" si evolve!":"Livello "+lvl(S.xp)+"!");sfx("win");if(stage(lvBefore)<st)toast(petName()+" è diventata "+STAGE[st]+"!")},500)}
   r.querySelector("button").focus({preventScroll:true});
+  });
+}
+function attackFx(good,crit,cb){
+  if(B.exam){anim("meSvg","jump");if(good){sfx("good");say(PROF.good[Math.floor(Math.random()*PROF.good.length)],"happy");sparks(30,70,10)}else{sfx("bad");say(PROF.bad[Math.floor(Math.random()*PROF.bad.length)],"kind")}setTimeout(cb,450);return}
+  anim("meSvg","dash");sfx("whoosh");
+  setTimeout(()=>{if(good){anim("foeSvg","hit");anim("arena","shake");slash(crit);sfx("good");if(crit)flashA();fxText(crit?"Colpo critico!":"Colpito!",70,20,crit?"crit":"");sparks(70,26,crit?24:12)}else{anim("foeSvg","dodge");swish();sfx("bad");fxText("Schivato!",70,20,"soft")}cb()},320);
 }
 function anim(id,c){const el=$(id);el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
 function win(){
@@ -877,13 +941,13 @@ function win(){
     t=lode?"30 e lode!":v>=18?"Voto simulato: "+v+"/30":"Voto simulato: "+v+"/30";
     s=(v>=27?"Preparazione solidissima. ":v>=18?"Esame superato! ":"Questa volta no, ma è solo una prova: ")+`${B.right} risposte giuste su ${B.total}. Le sbagliate ti aspettano nell'Allenamento.`}
   else if(B.daily){S.dailyDone=today();dayStreak();S.xp+=20;t="Ripasso del giorno completato!";s=(S.dayStreak>1?S.dayStreak+" giorni di fila. ":"")+"Le risposte giuste torneranno tra qualche giorno, proprio quando stanno per sfuggire. +20 XP";grant("daily");if(S.dayStreak>=3)grant("streak3")}
-  else if(B.ch>=0){W.pending={t:"post",i:B.ch,first:!S.beaten[B.ch]};S.beaten[B.ch]=1;grant("m"+B.ch);S.xp+=30;t=`Medaglia: ${CH[B.ch].t}!`;s=`${CH[B.ch].g} si inchina: “${CH[B.ch].t}” è tuo. +30 XP`}
+  else if(B.ch>=0){W.pending={t:"post",i:B.ch,first:!S.beaten[B.ch]};S.beaten[B.ch]=1;grant("m"+B.ch);S.xp+=30;t=`${GM[B.ch]}!`;s=`${CH[B.ch].g} si inchina: “${CH[B.ch].t}” è tuo. +30 XP`}
   else{t="Dubbi dissolti!";s="Gli errori di prima ora sono risposte giuste. Che progresso."}
-  save();meBar();$("foeHp").style.width="0%";music("win",true);sfx("win");leaves();
+  save();meBar();$("foeHp").style.width="0%";$("foeTrail").style.width="0%";if(!B.exam){$("foeSvg").style.animation="faint 1s forwards"}music("win",true);sfx("win");leaves();
   const all=Object.keys(S.beaten).length===CH.length&&B.ch>=0;
   const nx=B.ch>=0?CH.findIndex((_,i)=>!S.beaten[i]):null;
   const nextBtn="";
-  $("qbox").innerHTML=`<div class="win">${petSvg(S.pet,stage(lvl(S.xp)))}<h2 style="font-size:26px">${all?"Tutte le medaglie!":t}</h2><p></p>${nextBtn}<button class="${nextBtn?"ghost":"big"}" id="toMap" style="width:100%;margin-top:10px">${B.exam||B.ch>=0?"Continua":"Torna alla mappa"}</button></div>`;
+  $("qbox").innerHTML=`<div class="win qin">${B.ch>=0?`<div class="medal3d">${medalSvg(B.ch)}</div>`:petSvg(S.pet,stage(lvl(S.xp)))}<h2 style="font-size:26px">${all?"Tutte le medaglie!":t}</h2><p></p>${nextBtn}<button class="${nextBtn?"ghost":"big"}" id="toMap" style="width:100%;margin-top:10px">${B.exam||B.ch>=0?"Continua":"Torna alla mappa"}</button></div>`;
   $("qbox").querySelector("p").textContent=all?"Hai attraversato tutto il libro. Il cancello dell'Aula Magna si sta aprendo…":s;
 
 }
@@ -1028,18 +1092,18 @@ const ECS=["#4a2e1c","#2f6f4f","#2b5d9b","#5a5f6a","#8a6a2a"],ECN=["Marroni","Ve
 const SKS=["#f8dcc6","#efc39f","#d39a6c","#a8714a","#74472c"],SKN=["Chiara","Rosata","Olivastra","Ambrata","Scura"];
 const TGS=["#f3ece0","#2b3c74","#24242c","#8a2418","#2f6f4f"],TGN=["Bianca","Blu","Nera","Porpora","Verde"];
 const HSN=["Caschetto","Lunghi","Coda","Chignon","Ricci","Corti"];
-const GN=["Domus del Pater","Basilica del Tribunale","Ufficio dell'Agrimensore","Mausoleo delle Successioni","Tempio del Foro","Banco dell'Argentario","Carcere Tulliano","Basilica dei Codici","Studium di Bologna"];
+const GN=["Atrio del Pater Familias","Tribunale del Pretore","Ager dei Confini","Sepolcro dei Testamenti","Tabularium dei Negozi","Argentaria dei Vincoli","Carcere Tulliano","Palazzo dei Codici","Studium di Bologna"];
 const GM=["Medaglia del Pater","Medaglia della Formula","Medaglia del Cippo","Medaglia del Sigillo","Medaglia della Bilancia","Medaglia del Vincolo","Medaglia della Lex Aquilia","Medaglia del Codex","Medaglia della Glossa"];
 const GD=[
-{pre:["Benvenuta nella mia domus. Qui il pater familias è l'unico sui iuris.","Figli, moglie in manu, schiavi: tutti sotto la sua potestà. E tu, sai distinguere chi è persona e chi no?","Mettiamo alla prova ciò che sai su «Le persone»!"],post:["Incredibile… conosci la domus meglio di me.","Prendi la Medaglia del Pater. La prossima prova ti aspetta nella Basilica del Tribunale, sul lato sinistro della via."]},
-{pre:["Silenzio in aula! Qui si recitano le formule.","Certa verba, concepta verba, cognitio extra ordinem… una parola sbagliata e la lite è persa!","Vediamo se sai difendere i tuoi diritti."],post:["La tua intentio era fondata. Ecco la Medaglia della Formula.","Prosegui verso l'Ufficio dell'Agrimensore: là si misura chi è proprietario di cosa."]},
-{pre:["Vedi questi cippi di confine? Ognuno segna un dominium.","Mancipatio, usucapio, servitù, ipoteca… a chi appartiene cosa?","Rivendica la vittoria, se ci riesci!"],post:["Hai rivendicato tutto. Medaglia del Cippo per te.","La via ti porta ora al Mausoleo: lì si decide chi eredita."]},
-{pre:["Tra queste tombe si decide il destino dei patrimoni.","Testamenti, legati, fedecommessi: l'erede succede in universum ius.","Sarai degna dell'eredità?"],post:["Hai accettato l'eredità… con beneficio di vittoria! Medaglia del Sigillo.","Ora va' al Tempio del Foro: la bilancia degli atti negoziali ti aspetta."]},
-{pre:["Errore, dolo, violenza morale… la volontà è fragile come un piatto della bilancia.","Coactus volui, tamen volui! Riuscirai a non farti ingannare?"],post:["La tua volontà è limpida. Medaglia della Bilancia.","Il Banco dell'Argentario ti aspetta: lì ogni promessa diventa un vincolo."]},
+{pre:["Benvenuta nella mia domus. Qui il pater familias è l'unico sui iuris.","Figli, moglie in manu, schiavi: tutti sotto la sua potestà. E tu, sai distinguere chi è persona e chi no?","Mettiamo alla prova ciò che sai su «Le persone»!"],post:["Incredibile… conosci la domus meglio di me.","Prendi la Medaglia del Pater. Ora va' al Tribunale del Pretore, sul lato sinistro della via: lì si dice il diritto."]},
+{pre:["Silenzio in aula! Qui si recitano le formule.","Certa verba, concepta verba, cognitio extra ordinem… una parola sbagliata e la lite è persa!","Vediamo se sai difendere i tuoi diritti."],post:["La tua intentio era fondata. Ecco la Medaglia della Formula.","Prosegui verso l'Ager dei Confini: là si misura chi è proprietario di cosa."]},
+{pre:["Vedi questi cippi di confine? Ognuno segna un dominium.","Mancipatio, usucapio, servitù, ipoteca… a chi appartiene cosa?","Rivendica la vittoria, se ci riesci!"],post:["Hai rivendicato tutto. Medaglia del Cippo per te.","La via ti porta ora al Sepolcro dei Testamenti: lì si decide chi eredita."]},
+{pre:["Tra queste tombe si decide il destino dei patrimoni.","Testamenti, legati, fedecommessi: l'erede succede in universum ius.","Sarai degna dell'eredità?"],post:["Hai accettato l'eredità… con beneficio di vittoria! Medaglia del Sigillo.","Ora va' al Tabularium dei Negozi: lì si pesa la volontà di chi conclude un atto."]},
+{pre:["Errore, dolo, violenza morale… la volontà è fragile come un piatto della bilancia.","Coactus volui, tamen volui! Riuscirai a non farti ingannare?"],post:["La tua volontà è limpida. Medaglia della Bilancia.","L'Argentaria dei Vincoli ti aspetta: lì ogni promessa diventa un vincolo."]},
 {pre:["Obligatio est iuris vinculum! Qui ogni promessa è una catena.","Spondesne? Rispondi bene e il vincolo si scioglierà."],post:["Solutio! Il vincolo è sciolto. Medaglia del Vincolo.","Attenta ora: il Carcere Tulliano è il regno dei delitti."]},
-{pre:["Furto manifesto, non manifesto, d'uso… li conosco tutti.","La lex Aquilia non mi fa paura. E a te?"],post:["Mi hai colta in flagrante! Medaglia della Lex Aquilia.","La Basilica dei Codici ti attende: là regna l'età tardoantica."]},
-{pre:["Gregoriano, Ermogeniano, Teodosiano… custodisco ogni codice.","Per la legge delle citazioni, a parità vince Papiniano. Qui invece vince chi risponde giusto!"],post:["Degna di Teodosio II! Medaglia del Codex.","Ultima palestra: lo Studium di Bologna, dove il diritto romano rinacque."]},
-{pre:["Irnerio, Accursio, Bartolo… e poi Savigny e i codici moderni.","Il diritto romano non è mai morto. Dimostrami che vive anche in te!"],post:["Quidquid non agnoscit glossa… ma io riconosco te! Medaglia della Glossa.","Hai tutte e nove le medaglie. Il cancello dell'Aula Magna, a nord, ora è aperto.","Qualcuno ti sta aspettando lassù…"]}];
+{pre:["Furto manifesto, non manifesto, d'uso… li conosco tutti.","La lex Aquilia non mi fa paura. E a te?"],post:["Mi hai colta in flagrante! Medaglia della Lex Aquilia.","Il Palazzo dei Codici ti attende: là regna l'età tardoantica."]},
+{pre:["Gregoriano, Ermogeniano, Teodosiano… custodisco ogni codice.","Per la legge delle citazioni, a parità vince Papiniano. Qui invece vince chi risponde giusto!"],post:["Degna di Teodosio II! Medaglia del Codex.","Ultima tappa: lo Studium di Bologna, dove il diritto romano rinacque."]},
+{pre:["Irnerio, Accursio, Bartolo… e poi Savigny e i codici moderni.","Il diritto romano non è mai morto. Dimostrami che vive anche in te!"],post:["Quidquid non agnoscit glossa… ma io riconosco te! Medaglia della Glossa.","Hai tutte e nove le medaglie. Il cancello del Tempio di Iustitia, a nord, ora è aperto.","Qualcuno ti sta aspettando lassù…"]}];
 const MAX=[["Dura lex, sed lex.","La legge è dura, ma è la legge."],["Ubi societas, ibi ius.","Dove c'è una società, lì c'è il diritto."],["Pacta sunt servanda.","I patti vanno rispettati."],["Honeste vivere, alterum non laedere, suum cuique tribuere.","Vivere onestamente, non danneggiare gli altri, dare a ciascuno il suo (Ulpiano)."],["Summum ius, summa iniuria.","Il massimo del diritto può diventare la massima ingiustizia (Cicerone)."],["Nemo plus iuris ad alium transferre potest quam ipse haberet.","Nessuno può trasferire più diritti di quanti ne abbia (Ulpiano)."],["Ius est ars boni et aequi.","Il diritto è l'arte del buono e dell'equo (Celso)."]];
 
 function shade(hex,a){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
@@ -1074,16 +1138,16 @@ function mkMap(w,h,fill){const g=[];for(let y=0;y<h;y++)g.push(Array(w).fill(fil
 function buildWorld(){const M=mkMap(34,64,".");M.name="world";let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
   const set=(x,y,c)=>{if(x>=0&&y>=0&&x<M.w&&y<M.h)M.g[y][x]=c},rect=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)set(i,j,c)};
   for(let k=0;k<300;k++)set(1+Math.floor(rr()*32),1+Math.floor(rr()*62),",");
-  rect(15,7,4,56,"p");rect(12,56,9,7,"P");rect(9,7,16,3,"P");
+  rect(15,7,4,56,"p");rect(12,56,9,7,"P");rect(6,7,22,3,"P");
   rect(1,10,32,1,"W");rect(15,10,4,1,"G");rect(0,0,34,1,"T");rect(0,63,34,1,"T");rect(0,0,1,64,"T");rect(33,0,1,64,"T");
   const pathRows=[];
   for(let i=0;i<9;i++){const R=i%2===0,x=R?21:4,y=52-i*5,dx=R?25:8;
     rect(x,y-1,9,5,"B");set(dx,y+3,"D");M.doors[dx+","+(y+3)]={k:"gym",i};M.bl.push({t:i,x,y:y-1,w:9,h:5,dx});
     const pr=y+4;pathRows.push(pr);if(R){rect(19,pr,7,1,"p");set(26,pr,"S");M.signs["26,"+pr]={g:i}}else{rect(8,pr,7,1,"p");set(7,pr,"S");M.signs["7,"+pr]={g:i}}}
   rect(2,57,9,5,"B");set(6,61,"D");M.doors["6,61"]={k:"acad"};M.bl.push({t:"acad",x:2,y:57,w:9,h:5,dx:6});rect(6,62,6,1,"p");set(11,61,"S");M.signs["11,61"]={txt:["Accademia dei Giuristi.","Tavoli di gioco, biblioteca, album e ripasso: sempre aperta."]};
-  rect(10,2,14,5,"B");set(16,6,"D");set(17,6,"D");M.doors["16,6"]={k:"aula"};M.doors["17,6"]={k:"aula"};M.bl.push({t:"aula",x:10,y:2,w:14,h:5,dx:16});
-  set(20,8,"S");M.signs["20,8"]={txt:["Aula Magna.","Qui si svolge l'Appello finale."]};
-  set(14,11,"S");M.signs["14,11"]={txt:["Cancello dell'Aula Magna.","Si apre soltanto per chi possiede tutte e nove le medaglie."]};
+  rect(7,1,20,6,"B");set(16,6,"D");set(17,6,"D");M.doors["16,6"]={k:"aula"};M.doors["17,6"]={k:"aula"};M.bl.push({t:"aula",x:7,y:1,w:20,h:6,dx:16});rect(16,7,2,3,"c");set(11,7,"Q");set(22,7,"Q");set(7,8,"Q");set(26,8,"Q");
+  set(20,8,"S");M.signs["20,8"]={txt:["Tempio di Iustitia.","Qui, davanti alla Giustizia, si svolge l'Appello finale."]};
+  set(14,11,"S");M.signs["14,11"]={txt:["Cancello del Tempio di Iustitia.","Si apre soltanto per chi possiede tutte e nove le medaglie."]};
   [[14,44],[19,39],[14,34],[19,29],[14,24],[19,19],[14,15]].forEach(([x,y],k)=>{set(x,y,"S");M.signs[x+","+y]={max:k}});
   for(let y=12;y<56;y++){if(pathRows.some(p=>Math.abs(p-y)<1))continue;if(y%3===0){if(M.g[y][13]===".."[0]||M.g[y][13]===",")set(13,y,"T");if(M.g[y][20]==="."||M.g[y][20]===",")set(20,y,"T")}}
   for(let y=1;y<63;y++)for(const x of [1,32]){if(M.g[y][x]!=="B"&&M.g[y][x]!=="W"&&rr()<.45)set(x,y,"T")}
@@ -1118,7 +1182,7 @@ function drawTiles(M){const cv=document.createElement("canvas");cv.width=M.w*16;
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
     if(M.name==="acad"){marble(px,py,x,y);if(t==="r"){r(px,py,16,16,"#8a2418");r(px+2,py,1,16,"#e8b130");r(px+13,py,1,16,"#e8b130")}continue}
     if(t==="p"){r(px,py,16,16,"#d8c7a2");const o=y%2?4:0;for(let i=0;i<3;i++)r(px+((i*8+o)%16),py+((i*5)%16),6,4,"#cbb790");r(px,py+15,16,1,"#c4b18a")}
-    else if(t==="P"||t==="F"||t==="U"||t==="L"||t==="G")plaza(px,py);
+    else if(t==="P"||t==="F"||t==="U"||t==="L"||t==="G"||t==="Q")plaza(px,py);else if(t==="c"){plaza(px,py);r(px,py,16,16,"#9b2c1f");r(px+(x===16?1:13),py,2,16,"#e8b130")}
     else grass(px,py,x,y);
     if(t===","){[[3,4,"#f3d36b"],[10,9,"#e86a6a"],[6,12,"#fff"]].forEach(([a,b,col],k)=>{const h=hsh(x,y,k+9);r(px+(a+h%3),py+(b+(h>>3)%3),2,2,col)})}
     if(t==="W"){r(px,py+4,16,12,"#cbbfa6");r(px,py+2,16,3,"#e8dfcc");for(let k=0;k<2;k++)r(px+k*8+(y%2)*4,py+9,1,7,"#a99d84");r(px,py+9,16,1,"#a99d84")}
@@ -1129,6 +1193,7 @@ function drawProps(M,c,r){
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
     if(t==="S"){r(px+7,py+8,2,8,"#6b4a2e");r(px+2,py+3,12,7,"#c9a27a");r(px+2,py+3,12,1,"#e2c29a");r(px+4,py+5,8,1,"#8a6a44");r(px+4,py+7,6,1,"#8a6a44")}
     if(t==="L"){r(px+7,py+5,2,11,"#3a3a44");r(px+5,py+2,6,4,"#3a3a44");r(px+6,py+3,4,2,"#ffd36b")}
+    if(t==="Q"){r(px+6,py+9,4,7,"#5a3a10");r(px+2,py+6,12,4,"#c9a23e");r(px+3,py+9,10,1,"#8a6a2a")}
     if(t==="b"){r(px+1,py+8,14,3,"#d6cab4");r(px+1,py+8,14,1,"#efe6d6");r(px+2,py+11,2,4,"#a99d84");r(px+12,py+11,2,4,"#a99d84")}
     if(t==="U"){r(px+3,py+11,10,5,"#cfc4b0");r(px+3,py+11,10,1,"#efe6d6");r(px+6,py+2,4,9,"#f3ece0");r(px+6,py+0,4,3,"#f3ece0");r(px+6,py+1,4,1,"#5a5f70");r(px+2,py+4,12,1,"#e8b130");r(px+1,py+5,3,2,"#e8b130");r(px+12,py+5,3,2,"#e8b130")}
   }
@@ -1141,6 +1206,7 @@ function drawBuilding(c,r,b){const X=b.x*16,Y=b.y*16,Wd=b.w*16,Hd=b.h*16,dx=b.dx
   const shadow=()=>{r(X+2,Y+Hd-1,Wd-4,2,"rgba(0,0,0,.18)")};
   const txt=(s,x,y,col,sz)=>{c.fillStyle=col;c.font=`bold ${sz||6}px Georgia,serif`;c.textAlign="center";c.fillText(s,x,y)};
   shadow();
+  const PL=["DOMVS","TRIBVNAL","FINES","SEPVLCRVM","TABVLARIVM","ARGENTARIA","CARCER","CODEX","STVDIVM"];
   switch(b.t){
   case 0:r(X+4,Y+22,Wd-8,Hd-22,"#e9c48a");r(X+4,Y+22,Wd-8,2,"#c9a06a");c.fillStyle="#b5523b";c.beginPath();c.moveTo(X,Y+24);c.lineTo(X+18,Y+4);c.lineTo(X+Wd-18,Y+4);c.lineTo(X+Wd,Y+24);c.fill();for(let k=0;k<5;k++)r(X+8,Y+8+k*3,Wd-16,1,"#9a3f2c");r(X+16,Y+36,12,10,"#7d1f16");r(X+Wd-28,Y+36,12,10,"#7d1f16");cols([dx-8,dx+20],Y+30,Hd-30);door("#5a2e1c",1);break;
   case 1:r(X+2,Y+16,Wd-4,Hd-16,"#ece4d4");r(X,Y+8,Wd,10,"#6b7a99");r(X,Y+16,Wd,3,"#e8b130");for(let k=0;k<6;k++){const ax=X+8+k*22;if(Math.abs(ax+7-dx-8)<10)continue;c.fillStyle="#8a8070";c.beginPath();c.arc(ax+7,Y+38,7,Math.PI,0);c.fill();r(ax,Y+38,14,24,"#8a8070")}txt("TRIBVNAL",X+Wd/2,Y+15,"#fff",7);door("#3a2a1a",1);break;
@@ -1152,10 +1218,20 @@ function drawBuilding(c,r,b){const X=b.x*16,Y=b.y*16,Wd=b.w*16,Hd=b.h*16,dx=b.dx
   case 7:r(X+4,Y+26,Wd-8,Hd-26,"#e7c873");r(X+4,Y+26,Wd-8,3,"#c9a23e");[[X+Wd/2,Y+26,22],[X+26,Y+30,12],[X+Wd-26,Y+30,12]].forEach(([cx,cy,rad])=>{c.fillStyle="#2b5d9b";c.beginPath();c.arc(cx,cy,rad,Math.PI,0);c.fill();c.fillStyle="#e8b130";c.fillRect(cx-1,cy-rad-5,2,5)});for(let k=0;k<10;k++)r(X+10+k*13,Y+36,6,6,k%2?"#e8b130":"#2b5d9b");door("#5a3d2b",1);break;
   case 8:r(X+4,Y+26,Wd-8,Hd-26,"#a8513a");for(let k=0;k<7;k++){const ax=X+8+k*19;if(Math.abs(ax+7-dx-8)<10)continue;c.fillStyle="#5a2a1e";c.beginPath();c.arc(ax+7,Y+50,7,Math.PI,0);c.fill();r(ax,Y+50,14,14,"#5a2a1e")}r(X+16,Y-22,14,48,"#8a4434");r(X+16,Y-22,4,48,"rgba(0,0,0,.15)");r(X+Wd-34,Y-10,12,36,"#9a4c3a");r(X+4,Y+26,Wd-8,3,"#c96f4f");txt("STVDIVM",X+Wd/2,Y+40,"#f3e7d2",7);door("#3a2420",1);break;
   case "acad":r(X+4,Y+24,Wd-8,Hd-24,"#ece4d4");c.fillStyle="#2b3c74";c.beginPath();c.moveTo(X,Y+26);c.lineTo(X+Wd/2,Y+4);c.lineTo(X+Wd,Y+26);c.fill();r(X+2,Y+24,Wd-4,4,"#e8b130");cols([X+12,X+28,X+Wd-32,X+Wd-16],Y+30,Hd-34);txt("ACADEMIA",X+Wd/2,Y+22,"#e8b130",7);r(dx-1,DY-10,18,6,"#f3e7d2");r(dx+1,DY-9,14,1,"#9b2c1f");door("#3a2a1a",1);break;
-  case "aula":r(X+8,Y+Hd-10,Wd-16,10,"#e2d5bd");r(X+14,Y+Hd-14,Wd-28,4,"#eadfc9");c.fillStyle="#f6f0e4";c.beginPath();c.moveTo(X+4,Y+24);c.lineTo(X+Wd/2,Y-4);c.lineTo(X+Wd-4,Y+24);c.fill();r(X+4,Y+24,Wd-8,6,"#e2d5bd");r(X+4,Y+28,Wd-8,2,"#e8b130");
-    cols([X+14,X+38,X+62,X+Wd-66,X+Wd-42,X+Wd-18],Y+31,Hd-45);r(X+20,Y+31,Wd-40,Hd-45,"rgba(140,30,20,.25)");[X+26,X+Wd-32].forEach(x=>{r(x,Y+34,10,22,"#9b2c1f");r(x,Y+34,10,2,"#e8b130")});
-    c.strokeStyle="#c9a23e";c.lineWidth=2;c.beginPath();c.moveTo(X+Wd/2,Y+4);c.lineTo(X+Wd/2,Y+18);c.moveTo(X+Wd/2-12,Y+8);c.lineTo(X+Wd/2+12,Y+8);c.stroke();r(X+Wd/2-16,Y+11,8,3,"#e8b130");r(X+Wd/2+8,Y+11,8,3,"#e8b130");
-    r(dx+3,DY,26,16,"#5a3a10");r(dx+4,DY+1,11,15,"#c9a23e");r(dx+17,DY+1,11,15,"#c9a23e");r(dx+15,DY,2,16,"#5a3a10");txt("AVLA MAGNA",X+Wd/2,Y+27.5,"#7d1f16",6);break;}
+  case "aula":{const cx=X+Wd/2;
+    c.fillStyle="#c9a23e";c.beginPath();c.arc(cx,Y+30,46,Math.PI,0);c.fill();c.fillStyle="#e8b130";c.beginPath();c.arc(cx,Y+30,42,Math.PI,0);c.fill();for(let k=1;k<6;k++){c.strokeStyle="#c9a23e";c.lineWidth=1.2;c.beginPath();c.moveTo(cx,Y-12);c.lineTo(cx-42+k*14,Y+30);c.stroke()}
+    r(cx-3,Y-22,6,12,"#e8b130");r(cx-8,Y-14,16,2,"#e8b130");r(cx-10,Y-12,4,3,"#e8b130");r(cx+6,Y-12,4,3,"#e8b130");
+    [X,X+Wd-34].forEach(x=>{r(x,Y+36,34,Hd-50,"#ece4d4");r(x,Y+32,34,6,"#d8ccb2");r(x+9,Y+44,16,30,"#9b2c1f");r(x+9,Y+44,16,3,"#e8b130");r(x+15,Y+52,4,1,"#e8b130");r(x+12,Y+55,10,1,"#e8b130");r(x+11,Y+56,3,2,"#e8b130");r(x+20,Y+56,3,2,"#e8b130")});
+    c.fillStyle="#f6f0e4";c.beginPath();c.moveTo(X+30,Y+34);c.lineTo(cx,Y+6);c.lineTo(X+Wd-30,Y+34);c.fill();c.fillStyle="#e2d5bd";c.beginPath();c.moveTo(X+44,Y+32);c.lineTo(cx,Y+12);c.lineTo(X+Wd-44,Y+32);c.fill();
+    c.strokeStyle="#c9a23e";c.lineWidth=2;c.beginPath();c.moveTo(cx,Y+15);c.lineTo(cx,Y+29);c.moveTo(cx-14,Y+19);c.lineTo(cx+14,Y+19);c.stroke();r(cx-19,Y+22,10,3,"#e8b130");r(cx+9,Y+22,10,3,"#e8b130");
+    r(X+28,Y+34,Wd-56,10,"#9b2c1f");r(X+28,Y+34,Wd-56,1.5,"#e8b130");r(X+28,Y+42.5,Wd-56,1.5,"#e8b130");txt("IVSTITIA · FVNDAMENTVM · REGNORVM",cx,Y+41.5,"#ffe27a",6.5);
+    r(X+30,Y+44,Wd-60,Hd-62,"#7d1f16");for(let k=0;k<12;k++){const x=X+34+k*((Wd-72)/11);r(x,Y+44,6,Hd-62,"#f6f0e4");r(x,Y+44,2,Hd-62,"rgba(0,0,0,.12)");r(x-1,Y+44,8,3,"#efe6d6");r(x-1,Y+Hd-21,8,3,"#efe6d6")}
+    for(let k=0;k<3;k++)r(X+24-k*6,Y+Hd-18+k*6,Wd-48+k*12,6,k%2?"#e2d5bd":"#eee5d2");
+    r(dx-2,Y+Hd-40,36,22,"#5a3a10");r(dx,Y+Hd-38,15,20,"#c9a23e");r(dx+17,Y+Hd-38,15,20,"#c9a23e");r(dx+6,Y+Hd-32,3,8,"#e8b130");r(dx+23,Y+Hd-32,3,8,"#e8b130");
+    [X+40,X+Wd-52].forEach(x=>{r(x,Y+Hd-30,12,12,"#cfc4b0");r(x+3,Y+Hd-46,6,16,"#f3ece0");r(x+3,Y+Hd-50,6,5,"#f3ece0");r(x+3,Y+Hd-49,6,1.5,"#5a5f70");r(x-1,Y+Hd-43,14,1.2,"#e8b130");r(x-2,Y+Hd-42,4,2,"#e8b130");r(x+10,Y+Hd-42,4,2,"#e8b130")});
+    break;}}
+
+  if(typeof b.t==="number"&&b.t!==1&&b.t!==8){const w=PL[b.t].length*4.6+8;r(dx+8-w/2,DY-12,w,9,"#5a3a10");r(dx+8-w/2+1,DY-11,w-2,7,"#e8c56a");txt(PL[b.t],dx+8,DY-5.5,"#5a2a10",6);}if(b.t===5){for(let q=0;q<14;q++){c.strokeStyle="#8a8f9c";c.lineWidth=1.3;c.beginPath();c.ellipse(X+10+q*10,Y+34,4,2.4,0,0,7);c.stroke()}}
 }
 function drawStations(M,c,r){
   for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
@@ -1179,15 +1255,15 @@ function renderMap(M){const{cv,c,r}=drawTiles(M);c.imageSmoothingEnabled=false;i
 
 /* --- stato e ciclo --- */
 const W={m:"world",maps:{},p:{x:16,y:61,dir:1,fx:16,fy:61,t:1,mv:false,par:0},fo:{x:16,y:62,fx:16,fy:62},hold:null,busy:false,pending:null,k:3,vw:176,vh:220,raf:0,lt:0,petImg:null,tick:0};
-function maps(){if(!W.maps.world){W.maps.world=buildWorld();renderMap(W.maps.world);W.maps.acad=buildAcad();renderMap(W.maps.acad)}return W.maps[W.m]}
-const walk=new Set([".",",","p","P","m","r"]);
+function maps(){if(!W.maps.world){W.maps.world=buildWorld();renderMap(W.maps.world);const Mw=W.maps.world;W.lamps=[];W.braz=[];for(let y=0;y<Mw.h;y++)for(let x=0;x<Mw.w;x++){if(Mw.g[y][x]==="L")W.lamps.push([x,y]);if(Mw.g[y][x]==="Q")W.braz.push([x,y])}W.bf=[[4,58],[28,60],[6,40],[27,38],[5,22],[29,18],[10,52],[24,50]].map(([x,y],k)=>({x:x*16,y:y*16,ph:k*1.3,c:["#ffe27a","#fff","#f08ab0","#8fd0f0"][k%4]}));W.puffs=[];W.clouds=[0,1,2,3].map(k=>({x:k*170,y:k*260+40,r:60+k*12}));W.maps.acad=buildAcad();renderMap(W.maps.acad)}return W.maps[W.m]}
+const walk=new Set([".",",","p","P","m","r","c"]);
 function npcAt(M,x,y){return M.npcs.find(n=>!n.hidden&&n.x===x&&n.y===y)}
 function allMedals(){return Object.keys(S.beaten).length>=CH.length}
 function free(M,x,y){if(x<0||y<0||x>=M.w||y>=M.h)return false;const t=M.g[y][x];if(t==="G")return allMedals();return walk.has(t)&&!npcAt(M,x,y)}
 function look(){return S.look||LOOK0}
 function petImage(){const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(petSvg(S.pet,stage(lvl(S.xp))).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" '));return im}
 function sizeCanvas(){const cv=$("wc"),rc=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(rc.width*dpr);cv.height=Math.round(rc.height*dpr);W.vw=11*16;W.k=cv.width/W.vw;W.vh=cv.height/W.k}
-function locName(){if(W.m==="acad")return"Accademia dei Giuristi";const y=W.p.y;if(y<=9)return"Aula Magna";if(y>=56)return"Piazza del Foro";let best=0,bd=99;for(let i=0;i<9;i++){const d=Math.abs(52-i*5+2-y);if(d<bd){bd=d;best=i}}return GN[best]}
+function locName(){if(W.m==="acad")return"Accademia dei Giuristi";const y=W.p.y;if(y<=11)return"Tempio di Iustitia";if(y>=56)return"Piazza del Foro";let best=0,bd=99;for(let i=0;i<9;i++){const d=Math.abs(52-i*5+2-y);if(d<bd){bd=d;best=i}}return GN[best]}
 function hud(){if(!S)return;$("whMed").innerHTML=CH.map((_,i)=>`<i class="${S.beaten[i]?"on":""}" title="${GM[i]}"></i>`).join("");$("whLv").textContent="Lv "+lvl(S.xp);$("whLoc").textContent=locName()}
 function worldShow(){if(!S)return;S.look=S.look||{...LOOK0};const M=maps();
   if(S.pos&&W.maps[S.pos.m]&&!W.inited){W.m=S.pos.m;W.p.x=W.p.fx=S.pos.x;W.p.y=W.p.fy=S.pos.y;W.p.dir=S.pos.d||0;W.fo.x=W.fo.fx=W.p.x;W.fo.y=W.fo.fy=W.p.y+1}
@@ -1195,7 +1271,7 @@ function worldShow(){if(!S)return;S.look=S.look||{...LOOK0};const M=maps();
   W.petImg=petImage();sizeCanvas();hud();if(W.m==="acad")music("oral");
   if(!W.raf){W.lt=0;W.raf=requestAnimationFrame(frame)}
   const P=W.pending;W.pending=null;
-  if(P&&P.t==="post")setTimeout(()=>{const i=P.i;wsay(P.first?[...GD[i].post]:[`Bella rivincita! «${CH[i].t}» ora è ancora più tuo.`],{name:CH[i].g,por:foeSvg(i,CH[i].c)},()=>{hud();if(P.first&&i===8){W.gateFx=1;sfx("win")}})},350);
+  if(P&&P.t==="post")setTimeout(()=>{const i=P.i;(P.first?medalPop:(i,f)=>f())(i,()=>wsay(P.first?[...GD[i].post]:[`Bella rivincita! «${CH[i].t}» ora è ancora più tuo.`],{name:CH[i].g,por:foeSvg(i,CH[i].c)},()=>{hud();if(P.first&&i===8){W.gateFx=1;sfx("win")}}))},350);
   if(P&&P.t==="exam")setTimeout(()=>congrats(P),300)}
 function frame(ts){if($("map").hidden){W.raf=0;return}const dt=W.lt?Math.min(.05,(ts-W.lt)/1000):0;W.lt=ts;W.tick+=dt;update(dt);render();W.raf=requestAnimationFrame(frame)}
 function update(dt){const M=maps(),p=W.p;
@@ -1211,11 +1287,11 @@ function tryMove(d){const M=maps(),p=W.p;p.dir=d;const nx=p.x+DV[d][0],ny=p.y+DV
   if(t==="E"){enterDoor({k:"exit"});return}
   if(t==="G"&&!allMedals()){W.hold=null;wsay(["Il cancello è chiuso.","Si aprirà solo quando avrai tutte e nove le medaglie."],{name:""});return}
   if(!free(M,nx,ny))return;
-  W.fo.fx=W.fo.x;W.fo.fy=W.fo.y;W.fo.x=p.x;W.fo.y=p.y;p.fx=p.x;p.fy=p.y;p.x=nx;p.y=ny;p.t=0;p.mv=true;p.par^=1}
+  W.fo.fx=W.fo.x;W.fo.fy=W.fo.y;W.fo.x=p.x;W.fo.y=p.y;p.fx=p.x;p.fy=p.y;p.x=nx;p.y=ny;p.t=0;p.mv=true;p.par^=1;if(W.puffs)W.puffs.push({x:p.fx*16+8,y:p.fy*16+14,t:0})}
 function facing(){const p=W.p;return[p.x+DV[p.dir][0],p.y+DV[p.dir][1]]}
 function interact(){if(W.busy||W.p.mv)return;const M=maps(),[x,y]=facing(),t=M.g[y]&&M.g[y][x],key=x+","+y;
   const n=npcAt(M,x,y);if(n){n.dir=[1,0,3,2][W.p.dir];talkNpc(n);return}
-  if(t==="S"){const s=M.signs[key];if(!s)return;if(s.g!==undefined)wsay([`Palestra n. ${s.g+1}: ${GN[s.g]}.`,`Guardiano: ${CH[s.g].g}. Capitolo: «${CH[s.g].t}».`],{name:"Cartello"});else if(s.max!==undefined)wsay([`«${MAX[s.max][0]}»`,MAX[s.max][1]],{name:"Iscrizione"});else wsay(s.txt,{name:"Cartello"});return}
+  if(t==="S"){const s=M.signs[key];if(!s)return;if(s.g!==undefined)wsay([`${GN[s.g]}.`,`Custode: ${CH[s.g].g}. Qui si mette alla prova il capitolo «${CH[s.g].t}».`],{name:"Cartello"});else if(s.max!==undefined)wsay([`«${MAX[s.max][0]}»`,MAX[s.max][1]],{name:"Iscrizione"});else wsay(s.txt,{name:"Cartello"});return}
   if(t==="X"){const s=M.st[key];wsay([s.t],{name:s.l},()=>openStation(s.k));return}
   if(t==="D"){enterDoor(M.doors[key]);return}
   if(t==="U"){wsay(W.m==="world"&&y<12?["Una statua di marmo: un giurista con il rotolo della legge."]:["La statua della Giustizia: la bilancia pesa le ragioni, la benda garantisce l'imparzialità."],{name:"Statua"});return}
@@ -1223,8 +1299,8 @@ function interact(){if(W.busy||W.p.mv)return;const M=maps(),[x,y]=facing(),t=M.g
   if(t==="G"&&!allMedals()){wsay(["Il cancello è chiuso.","Si aprirà solo quando avrai tutte e nove le medaglie."],{name:""})}}
 function talkNpc(n){
   if(n.id==="maestro"){const nx=CH.findIndex((_,i)=>!S.beaten[i]);
-    if(nx>=0)wsay([`${S.name}! Come procede il viaggio?`,`La prossima palestra è ${GN[nx]}, custodita da ${CH[nx].g}.`,nx%2?"La trovi lungo la Via del Diritto, sul lato sinistro.":"La trovi lungo la Via del Diritto, sul lato destro.","E ricorda: l'Accademia, a sinistra della piazza, è sempre aperta per allenarti."],{name:n.name,por:mentorPor()});
-    else wsay(S.passed?["Hai superato l'Appello finale. Sono fiero di te!","Torna quando vuoi: il diritto romano ha sempre qualcosa da insegnare."]:["Nove medaglie! Il cancello a nord è aperto.","Qualcuno ti aspetta davanti all'Aula Magna…"],{name:n.name,por:mentorPor()});return}
+    if(nx>=0)wsay([`${S.name}! Come procede il viaggio?`,`La prossima tappa è ${GN[nx]}, custodito da ${CH[nx].g}.`,nx%2?"La trovi lungo la Via del Diritto, sul lato sinistro.":"La trovi lungo la Via del Diritto, sul lato destro.","E ricorda: l'Accademia, a sinistra della piazza, è sempre aperta per allenarti."],{name:n.name,por:mentorPor()});
+    else wsay(S.passed?["Hai superato l'Appello finale. Sono fiero di te!","Torna quando vuoi: il diritto romano ha sempre qualcosa da insegnare."]:["Nove medaglie! Il cancello a nord è aperto.","Qualcuno ti aspetta davanti al Tempio di Iustitia…"],{name:n.name,por:mentorPor()});return}
   if(n.id==="exam"){examinerTalk();return}
   wsay(n.lines,{name:n.name})}
 function mentorPor(){return mentorSvg().replace('class="mentor"','')}
@@ -1244,7 +1320,7 @@ function openStation(k){
   else if(k==="breath")breath()}
 
 /* --- disegno dinamico --- */
-function render(){const cv=$("wc"),c=cv.getContext("2d"),M=maps(),k=W.k,p=W.p;
+function render(){const cv=$("wc"),c=cv.getContext("2d"),M=maps(),p=W.p;const zt=(W.m==="world"&&p.y<=13)?20:11;W.zm=W.zm?W.zm+(zt-W.zm)*.06:zt;W.vw=W.zm*16;W.k=cv.width/W.vw;W.vh=cv.height/W.k;const k=W.k;
   c.setTransform(1,0,0,1,0,0);c.fillStyle=W.m==="acad"?"#3a1a12":"#1f4a30";c.fillRect(0,0,cv.width,cv.height);
   const e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,tt=p.mv?p.t:1;
   const ppx=(p.fx+(p.x-p.fx)*tt)*16,ppy=(p.fy+(p.y-p.fy)*tt)*16,mw=M.w*16,mh=M.h*16;
@@ -1253,6 +1329,15 @@ function render(){const cv=$("wc"),c=cv.getContext("2d"),M=maps(),k=W.k,p=W.p;
   c.setTransform(k,0,0,k,-cx*k,-cy*k);c.imageSmoothingEnabled=false;c.drawImage(M.off,0,0);
   if(W.m==="world"){const op=allMedals();for(let x=15;x<19;x++){const px=x*16,py=160;if(op){c.fillStyle="#3a3a44";c.fillRect(px+(x===15?0:14),py,2,16)}else{c.fillStyle="#3a3a44";for(let i=0;i<5;i++)c.fillRect(px+1+i*3,py+2,2,14);c.fillRect(px,py+2,16,2);c.fillRect(px,py+9,16,2);c.fillStyle="#e8b130";c.fillRect(px+7,py+4,2,2)}}
     M.foun.forEach(([x,y])=>{c.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<3;i++){const a=(W.tick*2+i/3)%1;c.fillRect(x*16+16+Math.sin(i*2.1)*a*8,y*16+6+a*10,1.5,1.5)}})}
+  if(W.m==="world"){const T=W.tick;
+    W.clouds.forEach(cl=>{const x=((cl.x+T*8)%(M.w*16+200))-100;c.fillStyle="rgba(20,40,30,.07)";c.beginPath();c.ellipse(x,cl.y,cl.r,cl.r*.45,0,0,7);c.fill()});
+    W.braz.forEach(([x,y])=>{const px=x*16+8,py=y*16+6;for(let k=0;k<3;k++){const h=5+Math.sin(T*9+k*2+x)*2;c.fillStyle=["#ff7a2c","#ffb13c","#ffe27a"][k];c.beginPath();c.ellipse(px+(k-1)*2.5,py-h/2+1,3-k*.6,h,0,0,7);c.fill()}const g=c.createRadialGradient(px,py,1,px,py,20);g.addColorStop(0,"rgba(255,160,60,.35)");g.addColorStop(1,"rgba(255,160,60,0)");c.fillStyle=g;c.fillRect(px-20,py-20,40,40)});
+    W.lamps.forEach(([x,y])=>{const a=.18+Math.sin(T*5+x)*.06;const g=c.createRadialGradient(x*16+8,y*16+4,1,x*16+8,y*16+4,14);g.addColorStop(0,`rgba(255,214,107,${a+.25})`);g.addColorStop(1,"rgba(255,214,107,0)");c.fillStyle=g;c.fillRect(x*16-8,y*16-12,32,32)});
+    const nx=CH.findIndex((_,i)=>!S.beaten[i]);M.bl.forEach(b=>{if(typeof b.t!=="number")return;const dx=b.dx*16+8,dy=(b.y+4)*16;if(S.beaten[b.t]){c.fillStyle="#8a5d12";c.beginPath();c.arc(dx,dy+7,4,0,7);c.fill();c.fillStyle="#e8b130";c.beginPath();c.arc(dx,dy+6.5,3.2,0,7);c.fill()}});
+    let tgt=null;if(nx>=0){const b=M.bl.find(b=>b.t===nx);tgt=[b.dx*16+8,(b.y+4)*16-8]}else if(!S.passed){const ex=M.npcs.find(n=>n.id==="exam");if(ex&&!ex.hidden)tgt=[ex.x*16+8,ex.y*16-14]}
+    if(tgt){const by=Math.abs(Math.sin(T*4))*-5;c.fillStyle="#5a160f";c.beginPath();c.moveTo(tgt[0]-6,tgt[1]-10+by);c.lineTo(tgt[0]+6,tgt[1]-10+by);c.lineTo(tgt[0],tgt[1]-1+by);c.fill();c.fillStyle="#ffd36b";c.beginPath();c.moveTo(tgt[0]-4.5,tgt[1]-9+by);c.lineTo(tgt[0]+4.5,tgt[1]-9+by);c.lineTo(tgt[0],tgt[1]-2.5+by);c.fill()}
+    W.bf.forEach(f=>{const x=f.x+Math.sin(T*.7+f.ph)*22,y=f.y+Math.sin(T*1.3+f.ph)*10-6,w=Math.abs(Math.sin(T*14+f.ph))*2.5+.5;c.fillStyle=f.c;c.fillRect(x-w,y,w,2);c.fillRect(x+1,y,w,2);c.fillStyle="#3a2a20";c.fillRect(x,y,1,2)});}
+  if(W.puffs){W.puffs=W.puffs.filter(f=>(f.t+=.04)<1);W.puffs.forEach(f=>{c.fillStyle=`rgba(255,255,255,${.5*(1-f.t)})`;c.beginPath();c.arc(f.x-3-f.t*3,f.y-f.t*2,1.5+f.t*2,0,7);c.arc(f.x+3+f.t*3,f.y-f.t*2,1.5+f.t*2,0,7);c.fill()})}
   const ents=[];
   M.npcs.forEach(n=>{if(n.hidden)return;let nx=n.x,ny=n.y,f=0;if(n.tw){nx=n.tw.fx+(n.tw.to[0]-n.tw.fx)*n.tw.t;ny=n.tw.fy+(n.tw.to[1]-n.tw.fy)*n.tw.t;f=n.tw.t<.5?1:2}ents.push({y:ny,d:()=>{person(c,nx*16,ny*16,n.dir,f,n.look,n.o);if(n.id==="exam"&&!S.passed){c.fillStyle="#fffdf7";c.fillRect(nx*16+5,ny*16-9,7,8);c.fillStyle="#9b2c1f";c.font="bold 7px Georgia";c.textAlign="center";c.fillText("?",nx*16+8.5,ny*16-2.5)}}})});
   const fx=(W.fo.fx+(W.fo.x-W.fo.fx)*tt),fy=(W.fo.fy+(W.fo.y-W.fo.fy)*tt);
@@ -1273,6 +1358,8 @@ function wnext(){if(!WD)return;const el=$("wtxt");if(el.textContent.length<WD.fu
 $("wdlg").addEventListener("click",wnext);
 
 /* --- transizioni --- */
+function medalPop(i,cb){W.busy=true;const d=document.createElement("div");d.className="mpop";d.innerHTML=`<div class="rays"></div><div class="medal3d">${medalSvg(i)}</div><h2></h2><p></p><p style="font-size:13px;opacity:.7">Tocca per continuare</p>`;d.querySelector("h2").textContent=`Hai ottenuto la ${GM[i]}!`;d.querySelector("p").textContent=`${CH[i].g} è stato sconfitto. «${CH[i].t}» è tuo.`;document.body.appendChild(d);sfx("win");setTimeout(()=>sfx("win"),400);
+  let done=false;const end=()=>{if(done)return;done=true;d.style.transition="opacity .35s";d.style.opacity=0;setTimeout(()=>{d.remove();W.busy=false;cb()},350)};setTimeout(()=>d.onclick=end,700);setTimeout(end,4200)}
 function wipe(cb){const w=$("wipe");w.className="wipe on";setTimeout(()=>{cb();w.className="wipe off";setTimeout(()=>w.className="wipe",650)},700)}
 function fadeTo(cb){const f=$("fade");f.className="fade in";W.busy=true;setTimeout(()=>{cb();f.className="fade out";setTimeout(()=>{f.className="fade";W.busy=false},400)},380)}
 function card(cb){const x=$("xcard");x.hidden=false;x.classList.remove("go");void x.offsetWidth;x.classList.add("go");sfx("start");setTimeout(()=>{x.hidden=true;cb()},3400)}
@@ -1290,7 +1377,7 @@ function congrats(P){const c=$("cut");c.hidden=false;$("cutBg").innerHTML=sceneS
   const end=()=>{c.hidden=true};
   if(P.pass)wsay([["?",`Complimenti, ${S.name}.`],["?","Ah, è vero: non mi sono ancora presentata. Mi chiami pure l'Esaminatrice."],["L'Esaminatrice",P.v>=27?"Una preparazione davvero eccellente. È stato un piacere ascoltarla.":"Una preparazione solida e un ragionamento chiaro: l'esame è superato."],["L'Esaminatrice","Ah, quasi dimenticavo: qualcuno ha lasciato un messaggio per lei."]],{por:""},()=>{end();credits()});
   else wsay([["?",`Non si scoraggi, ${S.name}: oggi non è andata, ma la strada è quella giusta.`],["L'Esaminatrice","Ripassi all'Accademia e torni quando vuole. La aspetto qui fuori."]],{por:""},end)}
-function credits(){const c=$("credits");$("roll").innerHTML=`<h2>Il Viaggio del Giurista</h2><p>un'avventura per ${esc(S.name)}</p><div class="cmed">${GM.map(m=>`<span><i></i>${m}</span>`).join("")}</div><p>Nove palestre conquistate</p><p>Un Appello finale superato</p><p>Con ${esc(petName())} sempre al tuo fianco</p><h2 style="margin-top:40px">Fine</h2>`;
+function credits(){const c=$("credits");$("roll").innerHTML=`<h2>Il Viaggio del Giurista</h2><p>un'avventura per ${esc(S.name)}</p><div class="cmed">${GM.map(m=>`<span><i></i>${m}</span>`).join("")}</div><p>Nove luoghi del diritto conquistati</p><p>Un Appello finale superato</p><p>Con ${esc(petName())} sempre al tuo fianco</p><h2 style="margin-top:40px">Fine</h2>`;
   c.hidden=false;c.classList.remove("go");void c.offsetWidth;c.classList.add("go");music("win",true);leavesFix();const done=()=>{if(c.hidden)return;c.hidden=true;secret()};setTimeout(done,11500);c.onclick=done}
 function esc(t){return String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function leavesFix(){const a=$("credits");for(let k=0;k<30;k++){const s=document.createElement("i");s.className="leaf";s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*4+"s";s.style.animationDuration=(4+Math.random()*3)+"s";s.style.setProperty("--r",Math.random()*360+"deg");a.appendChild(s);setTimeout(()=>s.remove(),12000)}}
@@ -1336,6 +1423,6 @@ if(!(S&&S.pet))S=null;titleScreen();
 head();
 }
 </script>
-<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{}))</script>
 </body>
 </html>
