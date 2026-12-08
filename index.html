@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Giurista">
+<meta name="theme-color" content="#9b2c1f">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Il Viaggio del Giurista</title>
+<meta name="claude:search" content="Gioco di ripasso in stile Pokémon per l'esame di diritto romano: si crea il proprio personaggio in toga, si esplora una mappa pixel art con nove palestre a tema giuridico (domus, basilica, mausoleo, carcere, studium di Bologna) e un'Accademia con minigiochi, poi si affronta l'Appello finale nell'Aula Magna. Musica barocca generativa, dialoghi, ripasso a intervalli e album dei giuristi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gentile e incoraggiante, mai punitivo: un gioco che toglie ansia.
+   IDEA: un affresco pompeiano che diventa un RPG a turni; ogni capitolo è una regione con un guardiano.
+   PICTURE: l'arena di battaglia con compagno e guardiano disegnati in SVG.
+   COLOUR and TYPE: rosso pompeiano dominante, lapislazzuli di supporto, oro come accento; Cinzel (lettere da epigrafe) + Nunito.
+   LAYOUT: una colonna da telefono, mappa a griglia di regioni, battaglia a tutto schermo. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#11152a);--card:light-dark(#ffffff,#1b2140);--ink:light-dark(#1d1a22,#f3eee6);--mute:light-dark(#6b6270,#b7b0c4);--red:#9b2c1f;--red2:light-dark(#b8432f,#d0563f);--lapis:light-dark(#1d2b53,#2b3c74);--gold:#e8b130;--ok:light-dark(#1f7a4d,#4cc98a);--line:light-dark(#eadfd3,#2c3458)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--gold) 24%,transparent) 1px,transparent 1.7px);background-size:20px 20px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+body{padding-bottom:env(safe-area-inset-bottom);-webkit-touch-callout:none;touch-action:manipulation}.top{padding-top:calc(18px + env(safe-area-inset-top))!important}#title{padding-top:env(safe-area-inset-top)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:18px 0 22px;background-image:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.18))}
+.top .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top h1{font-size:clamp(20px,5vw,32px);letter-spacing:.02em}
+.top small{display:block;opacity:.85;font-size:13px;line-height:1.35}
+.meander{height:12px;background:var(--lapis) repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);background-size:12px 6px;background-repeat:repeat-x;background-position:0 3px}
+.laurel{width:52px;height:52px;flex:none}
+.chip{background:rgba(255,255,255,.16);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+</style>
+<header class="top"><div class="wrap"><svg class="laurel" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="#e8b130" stroke-width="3" stroke-linecap="round"><path d="M18 50 Q6 32 16 10"/><path d="M42 50 Q54 32 44 10"/></g><g fill="#e8b130"><ellipse cx="10" cy="42" rx="5" ry="2.6" transform="rotate(-60 10 42)"/><ellipse cx="8" cy="32" rx="5" ry="2.6" transform="rotate(-80 8 32)"/><ellipse cx="10" cy="22" rx="5" ry="2.6" transform="rotate(-100 10 22)"/><ellipse cx="14" cy="14" rx="5" ry="2.6" transform="rotate(-120 14 14)"/><ellipse cx="50" cy="42" rx="5" ry="2.6" transform="rotate(60 50 42)"/><ellipse cx="52" cy="32" rx="5" ry="2.6" transform="rotate(80 52 32)"/><ellipse cx="50" cy="22" rx="5" ry="2.6" transform="rotate(100 50 22)"/><ellipse cx="46" cy="14" rx="5" ry="2.6" transform="rotate(120 46 14)"/></g><text x="30" y="37" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="15" fill="#fff">IUS</text></svg><div style="flex:1"><h1>Il Viaggio del Giurista</h1><small>“Il diritto romano dopo Roma” (Palma) · corso della Prof.ssa F. Galgano, Federico II</small></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><button class="chip" id="audioBtn" aria-pressed="true" style="min-height:36px;border:0">♪ Musica</button><span class="chip" id="lvlChip">Lv 1</span></div></div></header>
+<div class="meander"></div>
+
+<style>
+.screen{padding:20px 0 40px}
+.lead{color:var(--mute);margin:6px 0 18px}
+.banner{position:relative;height:170px;border-radius:22px;overflow:hidden;margin-bottom:18px;border:3px solid var(--gold)}.banner>svg{position:absolute;inset:0;width:100%;height:100%}.bpets{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;gap:4%}.bpets svg{width:min(26%,110px);height:auto;animation:bob 2.8s ease-in-out infinite}.bpets svg:nth-child(2){animation-delay:.4s}.bpets svg:nth-child(3){animation-delay:.8s}
+.pets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pet{background:var(--card);border:2px solid var(--line);padding:10px 6px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}
+.pet[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,177,48,.3)}
+.pet svg{width:86px;height:86px}
+.pet b{font-family:Cinzel,serif}.pet span{font-size:13px;color:var(--mute);text-align:center}
+label{display:block;font-weight:800;margin:18px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.big{background:var(--red);color:#fff;font-weight:800;padding:12px 20px;width:100%;margin-top:18px;font-size:17px}
+.big:disabled{opacity:.45}
+</style>
+<main class="wrap">
+<style>
+.tbox{position:relative;height:min(68vh,560px);border-radius:24px;overflow:hidden;border:3px solid var(--gold);margin-top:4px}
+.tbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.logo{position:absolute;left:0;right:0;top:9%;text-align:center;color:#fff;font-size:clamp(34px,10vw,60px);line-height:1;text-shadow:0 3px 0 #7a2216,0 0 24px rgba(0,0,0,.45);padding:0 12px}
+.logo small{display:block;font:700 15px Nunito,sans-serif;margin-top:10px;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.tpets{position:absolute;left:0;right:0;bottom:4%;display:flex;justify-content:center;gap:2%}.tpets svg{width:min(30%,140px);height:auto;animation:bob 2.8s ease-in-out infinite}.tpets svg:nth-child(2){animation-delay:.4s}.tpets svg:nth-child(3){animation-delay:.8s}
+.blink{text-align:center;font-family:Cinzel,serif;font-weight:800;font-size:20px;margin:16px 0 4px;animation:blink 1.4s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+.dlg{position:relative;background:#fffdf7;color:#1d1a22;border:3px solid var(--lapis);box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 5px var(--gold);border-radius:16px;padding:14px 16px 22px;min-height:96px;font-size:17px;cursor:pointer;margin-top:-30px;z-index:2}
+.dlg b.who{position:absolute;top:-14px;left:14px;background:var(--lapis);color:#fff;font-family:Cinzel,serif;padding:2px 12px;border-radius:10px;font-size:14px}
+.dlg p{margin:4px 0 0}.more{position:absolute;right:14px;bottom:4px;color:var(--red2);animation:bob 1s infinite}
+.banner>svg.mentor{position:absolute;inset:auto;right:6%;bottom:0;width:min(42%,180px);height:auto}
+</style>
+<section class="screen" id="title" hidden>
+  <div class="tbox" id="tbox"></div>
+  <p class="blink" id="tapTxt">Tocca per iniziare</p>
+  <div class="row" id="tBtns" hidden><button class="ghost" id="newBtn">Nuova partita</button><button class="big" id="contBtn" style="margin-top:0">Continua</button></div>
+</section>
+<section class="screen" id="setup" hidden>
+  <div class="banner" id="banner" style="height:210px"></div>
+  <div class="dlg" id="dlg"><b class="who">Il Maestro</b><p id="dlgTxt"></p><span class="more" id="more">▼</span></div>
+  <div id="stName" hidden><label for="nm">Il tuo nome</label><input type="text" id="nm" maxlength="18" placeholder="Scrivi il tuo nome" autocomplete="off"><button class="big" id="nameOk" disabled>Conferma</button></div>
+  <div id="stLook" hidden><div class="lookbox"><canvas id="lookCv" width="160" height="160"></canvas></div><p id="lkName"></p>
+    <div class="lkrow"><span>Acconciatura</span><div class="chips" id="lkH"></div></div>
+    <div class="lkrow"><span>Colore dei capelli</span><div class="chips" id="lkC"></div></div>
+    <div class="lkrow"><span>Colore degli occhi</span><div class="chips" id="lkE"></div></div>
+    <div class="lkrow"><span>Carnagione</span><div class="chips" id="lkS"></div></div>
+    <div class="lkrow"><span>Colore della toga</span><div class="chips" id="lkT"></div></div>
+    <button class="big" id="lookOk">Questa sono io</button></div>
+  <div id="stPet" hidden><div class="pets" id="petPick" style="margin-top:16px"></div><button class="big" id="startBtn" disabled>Scelgo questo compagno</button></div>
+</section>
+
+<style>
+.hero{display:flex;gap:14px;align-items:center;background:var(--lapis);color:#fff;border-radius:20px;padding:14px}
+.hero svg{width:92px;height:92px;flex:none}
+.hero h2{font-size:22px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .5s}
+.hero p{margin:4px 0 0;font-size:14px;opacity:.9}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 20px}
+.acts button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:800;font-size:14px;padding:8px 4px;line-height:1.2}
+.acts button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.av{width:64px;height:64px;border-radius:16px;overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}.av svg{width:58px;height:58px;margin-top:6px}
+.reg{background:var(--card);border:2px solid var(--line);border-left-width:6px;text-align:left;padding:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;color:var(--ink)}
+.reg svg{width:64px;height:64px}
+.reg b{display:block;font-family:Cinzel,serif;font-size:15px;line-height:1.2}
+.reg span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.reg .pb{height:6px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}.reg .pb i{display:block;height:100%;background:var(--red2)}
+.reg.done{border-color:var(--gold)}.reg.locked,.exam.locked{opacity:.55;filter:grayscale(.7)}
+.medal{color:var(--gold);font-weight:800}
+@media(max-width:520px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.daily{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:12px 14px;margin-top:14px}
+.daily b{font-family:Cinzel,serif;font-size:17px;display:block}.daily small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.dnum{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1d1a22;font:800 20px Nunito,sans-serif}
+.phrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)}.phrow span{flex:1 1 180px}
+.phbtn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;margin:0}
+.exphoto{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.lock{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--lapis);color:#fff;border-radius:20px;padding:12px 14px;margin-top:12px}
+.lock b{font-family:Cinzel,serif;display:block}.lock small{display:block;opacity:.85;font-size:14px}
+.lock svg{width:40px;height:40px;flex:none}
+.exam{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--red);color:#fff;padding:12px 14px;border-radius:20px}
+#examIco{flex:none;width:64px;height:64px;display:block}.exam svg{width:64px;height:64px;display:block}.exam b{font-family:Cinzel,serif;display:block;font-size:17px}.exam small{display:block;opacity:.9;font-size:14px;line-height:1.35}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+</style>
+<style>
+.wwrap{position:relative;max-width:600px;margin:0 auto}
+#wc{width:100%;height:min(60vh,560px);display:block;border-radius:18px;border:3px solid var(--gold);image-rendering:pixelated;touch-action:none;background:#1f4a30;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.whud{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.whud>span{background:rgba(12,15,34,.68);color:#fff;padding:5px 10px;border-radius:12px;font-size:13px;font-weight:800;display:flex;gap:4px;align-items:center}
+#whMed i{width:11px;height:11px;border-radius:50%;border:2px solid #e8b130;display:inline-block}#whMed i.on{background:#e8b130;box-shadow:0 0 6px #ffe27a}
+#whLoc{font-family:Cinzel,serif}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin:14px auto 0;max-width:600px;user-select:none;-webkit-user-select:none;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
+.dpad button{background:var(--lapis);color:#fff;border-radius:14px;font-size:22px;min-height:0;box-shadow:0 4px 0 #0f1834;touch-action:none}
+.dpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0f1834}
+.abtn{width:92px;height:92px;border-radius:50%;background:var(--red);color:#fff;font:800 32px Cinzel,serif;box-shadow:0 6px 0 #5a160f;touch-action:none}
+.abtn:active{transform:translateY(4px);box-shadow:0 2px 0 #5a160f}
+.whint{text-align:center;font-size:13px;color:var(--mute);margin-top:8px}
+.wdlg{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,580px);z-index:60;background:#fffdf7;color:#1d1a22;border:3px solid var(--lapis);box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 5px var(--gold),0 10px 30px rgba(0,0,0,.45);border-radius:16px;padding:16px 16px 26px;display:flex;gap:12px;align-items:flex-start;min-height:118px;cursor:pointer;animation:pop .25s}
+.wpor{flex:none;width:76px;height:76px;border-radius:14px;background:linear-gradient(180deg,#f3e7d2,#e2cfa8);overflow:hidden;display:grid;place-items:center}.wpor svg{width:72px;height:72px}
+.wbody{flex:1;min-width:0}.wbody b{display:inline-block;font-family:Cinzel,serif;background:var(--lapis);color:#fff;padding:1px 10px;border-radius:9px;font-size:14px;margin-bottom:4px}
+.wbody p{margin:2px 0 0;font-size:17px;line-height:1.4}.wdlg .more{position:absolute;right:16px;bottom:6px;color:var(--red2);animation:bob 1s infinite}
+.wipe{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}.wipe.on,.wipe.off{display:block}
+.wipe::before,.wipe::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:#0c1229}.wipe::before{top:0;transform-origin:top}.wipe::after{bottom:0;transform-origin:bottom}
+.wipe.on::before,.wipe.on::after{animation:shut .55s .15s both}.wipe.off::before,.wipe.off::after{animation:shut .55s reverse both}
+@keyframes shut{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.wipe .fl{position:absolute;inset:0;background:#fff;opacity:0}.wipe.on .fl{animation:fl .5s}@keyframes fl{0%,40%,80%{opacity:.85}20%,60%,100%{opacity:0}}
+.fade{position:fixed;inset:0;z-index:65;background:#0c1229;opacity:0;pointer-events:none;transition:opacity .35s}.fade.in{opacity:1}
+.xcard{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 40%,#9b2c1f,#2a0606);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#ffe27a}
+.xcard .cols{position:absolute;inset:auto 0 0 0;height:70%;display:flex;justify-content:space-around;padding:0 4%}
+.xcard .cols i{width:9%;background:linear-gradient(90deg,#d8cbb0,#f6f0e4 40%,#cdbf9f);transform:translateY(105%);border-top:10px solid #efe6d6}
+.xcard.go .cols i{animation:rise2 .9s cubic-bezier(.2,.8,.2,1) forwards}.xcard.go .cols i:nth-child(2){animation-delay:.1s}.xcard.go .cols i:nth-child(3){animation-delay:.2s}.xcard.go .cols i:nth-child(4){animation-delay:.3s}.xcard.go .cols i:nth-child(5){animation-delay:.4s}.xcard.go .cols i:nth-child(6){animation-delay:.5s}
+@keyframes rise2{to{transform:translateY(0)}}
+.xcard h1{position:relative;z-index:2;font-size:clamp(36px,11vw,72px);text-shadow:0 4px 0 #5a160f,0 0 30px rgba(255,226,122,.6);opacity:0;transform:scale(1.6)}
+.xcard p{position:relative;z-index:2;font-family:Cinzel,serif;font-size:20px;color:#fff;opacity:0;margin:10px 0 0}
+.xcard.go h1{animation:ttl .8s .9s forwards}.xcard.go p{animation:ttl .8s 1.4s forwards}@keyframes ttl{to{opacity:1;transform:none}}
+.xcard.go{animation:xout .5s 2.9s forwards}@keyframes xout{to{opacity:0}}
+.cut{position:fixed;inset:0;z-index:50;background:#2a0606}.cut>div:first-child svg{position:absolute;inset:0;width:100%;height:100%}
+.cutpor{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);width:min(70vw,300px);animation:pop .5s}.cutpor svg{width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.credits{position:fixed;inset:0;z-index:55;background:radial-gradient(circle at 50% 30%,#2b3c74,#0c1229);overflow:hidden;color:#fff;text-align:center;cursor:pointer}
+.roll{position:absolute;left:0;right:0;top:100%;padding:0 20px}.credits.go .roll{animation:roll 11s linear forwards}@keyframes roll{to{transform:translateY(calc(-100% - 100vh))}}
+.roll h2{color:#ffe27a;font-size:clamp(30px,8vw,48px);margin:0 0 10px}.roll p{font-size:18px;margin:24px 0;opacity:.95}
+.cmed{display:grid;gap:10px;margin:30px auto;max-width:320px;text-align:left;font-family:Cinzel,serif}.cmed span{display:flex;gap:10px;align-items:center}.cmed i{width:16px;height:16px;border-radius:50%;background:#e8b130;box-shadow:0 0 8px #ffe27a;flex:none}
+.lookbox{display:flex;justify-content:center;margin:18px 0 6px}#lookCv{width:160px;height:160px;image-rendering:pixelated;background:radial-gradient(circle,#f3e7d2,#e2cfa8);border-radius:50%;border:3px solid var(--gold)}
+#lkName{text-align:center;font-size:14px;color:var(--mute);margin:0 0 8px}
+.lkrow{margin:10px 0}.lkrow>span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip2{min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.chip2.sw{width:40px;height:40px;padding:0;border-radius:50%;border:3px solid var(--line)}.chip2.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,177,48,.4)}
+</style>
+<section class="screen" id="map" hidden style="padding-top:12px">
+  <div class="wwrap"><canvas id="wc"></canvas><div class="whud"><span id="whMed"></span><span><b id="whLoc"></b></span><span id="whLv">Lv 1</span></div></div>
+  <div class="ctrl"><div class="dpad" id="dpad"><span></span><button data-d="1" aria-label="Su">▲</button><span></span><button data-d="2" aria-label="Sinistra">◀</button><span></span><button data-d="3" aria-label="Destra">▶</button><span></span><button data-d="0" aria-label="Giù">▼</button><span></span></div><button class="abtn" id="aBtn" aria-label="Azione">A</button></div>
+  <p class="whint">Frecce per muoverti · A per parlare, leggere ed entrare</p>
+</section>
+<div class="wdlg" id="wdlg" hidden><div class="wpor" id="wpor"></div><div class="wbody"><b id="wname"></b><p id="wtxt"></p></div><span class="more">▼</span></div>
+<div class="wipe" id="wipe"><div class="fl"></div></div><div class="fade" id="fade"></div>
+<div class="xcard" id="xcard" hidden><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>Appello finale</h1><p>Aula Magna</p></div>
+<div class="cut" id="cut" hidden><div id="cutBg"></div><div class="cutpor" id="cutPor"></div></div>
+<div class="credits" id="credits" hidden><div class="roll" id="roll"></div></div>
+<section class="screen" id="hub" hidden>
+  <div class="hero"><div id="heroPet"></div><div style="flex:1"><h2 id="heroName"></h2><p id="heroInfo"></p><div class="bar"><i id="xpBar"></i></div></div></div>
+  <button class="big" id="goBtn" style="font-size:18px;padding:14px"></button>
+  <button class="daily" id="dailyBtn"><span class="dnum" id="dailyN">10</span><span><b>Ripasso del giorno</b><small id="dailyTxt"></small></span></button>
+  <div class="acts">
+    <button id="gamesBtn">Minigiochi<small>cronologia, latino, V/F</small></button>
+    <button id="albumBtn">Album<small id="albN">carte dei giuristi</small></button>
+    <button id="trainBtn">Allenamento<small id="trainN">0 da rivedere</small></button>
+    <button id="oralBtn">Interrogazione<small>domande orali</small></button>
+    <button id="codexBtn">Codex<small>tutte le risposte</small></button>
+    <button id="breathBtn">Respira<small>1 minuto</small></button>
+  </div>
+  <button class="exam" id="examBtn"><span id="examIco"></span><span><b>Appello finale · Prof.ssa Galgano</b><small>15 domande da tutti i capitoli del libro, una sola possibilità ciascuna, voto in trentesimi. È solo una simulazione: serve a vedere a che punto sei.</small></span></button>
+  <div class="phrow"><span id="phInfo">Foto dell'esaminatrice per l'appello: nessuna</span><label class="phbtn">Carica foto<input type="file" id="phIn" accept="image/*" hidden></label><button class="phbtn" id="phDel" hidden>Togli</button></div>
+  <button class="lock" id="secBtn"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" width="28" height="20" rx="4" fill="#e8b130"/><path d="M12 16 v-5 a8 8 0 0 1 16 0 v5" stroke="#e8b130" stroke-width="4" fill="none"/><circle cx="20" cy="25" r="3" fill="#1d2b53"/></svg><span><b id="secTitle">Messaggio segreto</b><small id="secSub"></small></span></button>
+  <h3 style="font-size:20px;margin:22px 0 10px">Il percorso</h3>
+  <div class="regions" id="regions"></div>
+  <p class="note">Le domande seguono solo il libro: l'indice della seconda edizione e il testo disponibile del capitolo 1. Confrontale sempre con il libro e gli appunti, che hanno l'ultima parola. Progressi salvati solo su questo telefono. <button id="resetBtn" style="background:none;color:var(--mute);text-decoration:underline;min-height:0;padding:0;font-size:13px">Ricomincia da zero</button></p>
+</section>
+
+<style>
+.arena{position:relative;aspect-ratio:4/3;max-width:600px;margin:0 auto;border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.28);border:3px solid var(--gold)}
+.scene,.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spr{position:absolute;aspect-ratio:1}.spr svg{width:100%;height:100%;display:block}
+#foeSvg{left:52%;top:2%;width:38%}#meSvg{left:8%;top:40%;width:38%}
+#foeSvg svg{animation:bob 2.6s ease-in-out infinite}#meSvg svg{animation:bob 3.1s ease-in-out infinite .5s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.tag{position:absolute;background:rgba(12,15,34,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:6px 10px;width:min(50%,240px)}
+.foeTag{left:3%;top:4%}
+.bubble{position:absolute;left:4%;top:29%;max-width:50%;background:#fffdf7;color:#1d1a22;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.3;box-shadow:0 4px 12px rgba(0,0,0,.3)}.bubble::after{content:"";position:absolute;right:-8px;top:12px;border:8px solid transparent;border-left-color:#fffdf7;border-right:0}
+.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.nod{animation:nod .6s}@keyframes nod{30%{transform:rotate(-4deg) translateY(3px)}60%{transform:rotate(3deg)}}.meTag{right:3%;bottom:5%}
+.tag b{font-family:Cinzel,serif;display:block;font-size:15px;line-height:1.2}
+.tag small{opacity:.88;font-size:13px;display:block;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp{height:9px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:5px}.hp i{display:block;height:100%;background:linear-gradient(90deg,#4cc98a,#9ef0b8);transition:width .5s}
+.hit{animation:hit .5s}@keyframes hit{15%{transform:translateX(-9px) rotate(-5deg);filter:brightness(2.6)}45%{transform:translateX(9px);filter:brightness(1.6)}80%{transform:translateX(-3px);filter:none}}
+.jump{animation:jump .5s}@keyframes jump{40%{transform:translate(10px,-16px)}}
+.fxt{position:absolute;transform:translate(-50%,-50%);font:800 24px Cinzel,serif;color:#ffe27a;text-shadow:0 2px 0 #7a2216,0 0 14px rgba(0,0,0,.6);animation:rise 1.1s forwards;pointer-events:none;white-space:nowrap}
+.fxt.soft{color:#fff;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-170%)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;animation:spark .8s ease-out forwards;pointer-events:none}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.leaf{position:absolute;top:-8%;width:10px;height:18px;background:#5cc06a;border-radius:50% 0;animation:fall 3s linear forwards;transform:rotate(var(--r));pointer-events:none}
+@keyframes fall{to{top:108%;transform:rotate(calc(var(--r) + 400deg)) translateX(30px)}}
+.qbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.qbox h3{font-family:Nunito,sans-serif;font-size:18px;line-height:1.35}
+.qmeta{font-size:13px;color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;padding:10px 14px;font-size:16px;line-height:1.35}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.bad{border-color:var(--red2);background:color-mix(in srgb,var(--red2) 12%,transparent)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 16%,transparent);font-size:15px}
+.fb b{display:block;margin-bottom:2px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{flex:1}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;padding:8px 14px}
+.win{text-align:center;padding:10px 0}
+.win svg{width:150px;height:150px}
+</style>
+<section class="screen" id="battle" hidden>
+  <div class="arena" id="arena">
+    <div class="scene" id="scene"></div>
+    <div class="spr" id="foeSvg"></div><div class="bubble" id="bubble" hidden></div><div class="spr" id="meSvg"></div>
+    <div class="tag foeTag"><b id="foeName"></b><small id="foeSub"></small><div class="hp"><i id="foeHp"></i></div></div>
+    <div class="tag meTag"><b id="meName"></b><small id="meSub"></small><div class="hp"><i id="meXp" style="background:linear-gradient(90deg,#e8b130,#ffe27a)"></i></div></div>
+  </div>
+  <div class="qbox" id="qbox"></div>
+  <div class="row"><button class="ghost" id="fleeBtn">Torna alla mappa</button><button class="ghost" id="breath2">Respira</button></div>
+</section>
+
+<style>
+.cx h3{font-size:19px;margin:22px 0 8px;color:var(--red2)}
+.cx details{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.cx summary{cursor:pointer;font-weight:700;list-style-position:outside}
+.cx p{margin:8px 0 0;font-size:15px}
+.cx .ans{color:var(--ok);font-weight:800}
+.cx .m{font-size:13px;color:var(--mute)}
+.search{margin:12px 0}
+</style>
+<section class="screen cx" id="codex" hidden>
+  <div class="row" style="margin-top:0"><button class="ghost" id="cxBack">← Indietro</button></div>
+  <h2 style="font-size:26px;margin-top:14px">Codex</h2>
+  <p class="lead">Tutte le domande con risposta e spiegazione. Il segno ✓ indica quelle già indovinate.</p>
+  <input type="text" class="search" id="cxSearch" placeholder="Cerca: usucapio, Savigny, stipulatio…" autocomplete="off">
+  <div id="cxList"></div>
+</section>
+<style>
+.oral .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.oral h3{font-size:22px;margin:6px 0 10px}
+.oral ul{margin:12px 0 0;padding-left:20px}.oral li{margin:4px 0}
+.oral .tip{font-size:14px;color:var(--mute)}
+</style>
+<section class="screen oral" id="oral" hidden>
+  <div class="row" style="margin-top:0"><button class="ghost" id="orBack">← Indietro</button></div>
+  <h2 style="font-size:26px;margin-top:14px">Interrogazione</h2>
+  <p class="lead">L'esame è orale: rispondi <b>a voce</b>, come se fossi in aula. Poi apri la traccia e controlla se hai toccato i punti chiave. Se puoi, chiudi collegando l'istituto al diritto di oggi.</p>
+  <div class="card" id="orCard"></div>
+  <p class="tip" id="orStat"></p>
+</section>
+<style>
+.gmenu{display:grid;gap:10px}.gm{background:var(--card);color:var(--ink);border:2px solid var(--line);border-left:6px solid var(--gold);text-align:left;padding:14px;border-radius:16px}
+.gm b{font-family:Cinzel,serif;font-size:18px;display:block}.gm small{color:var(--mute);font-size:14px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1d1a22;font-weight:800;margin-right:6px}
+.yr{color:var(--mute);font-weight:700;margin-left:4px}
+.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+.lat{font-family:Cinzel,serif;font-weight:700}.opt.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,177,48,.35)}
+.mgrid .opt{font-size:15px;padding:8px 10px}
+.vfq{font-family:Nunito,sans-serif!important;font-size:18px}.vfa{font-size:17px;font-weight:800;background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:12px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--gold);border-radius:16px;overflow:hidden;text-align:center;padding-bottom:10px}
+.card svg{width:100%;height:auto;display:block}.card b{display:block;font-family:Cinzel,serif;margin-top:8px;font-size:15px;padding:0 6px}
+.card small{display:block;color:var(--mute);font-size:13px;padding:0 8px}.card p{font-size:14px;margin:6px 10px 0;line-height:1.35;text-align:left}
+.card.off{border-color:var(--line)}
+</style>
+<section class="screen" id="games" hidden>
+  <div class="row" style="margin-top:0"><button class="ghost" id="gmBack">← Indietro</button><button class="ghost" id="gmMenu" hidden>Altri giochi</button></div>
+  <h2 style="font-size:26px;margin:14px 0 10px">Minigiochi</h2>
+  <div id="gameArea"></div>
+</section>
+<section class="screen" id="album" hidden>
+  <div class="row" style="margin-top:0"><button class="ghost" id="alBack">← Indietro</button></div>
+  <h2 style="font-size:26px;margin-top:14px">Album dei giuristi</h2>
+  <p class="lead" id="albInfo"></p>
+  <div class="agrid" id="albGrid"></div>
+</section>
+</main>
+<style>
+.sec{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 30%,#2b3c74,#11152a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.sec svg{width:min(80vw,320px);height:auto}
+.sec h2{font-size:clamp(28px,8vw,44px);color:#ffe27a}
+.sec p{margin:0;opacity:.9;font-size:16px}
+.sec .from{font-family:Cinzel,serif;font-size:18px;opacity:1}
+</style>
+<div class="sec" id="secret" hidden><p>Un messaggio per te</p><div id="secArt"></div><h2 id="secTxt"></h2><p class="from">— Francesco</p><button class="big" id="secClose" style="width:auto;padding:12px 28px">Chiudi</button></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(17,21,42,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#fff;z-index:9;padding:20px;text-align:center}
+.circle{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold),var(--red));transform:scale(.6);transition:transform 4s ease-in-out}
+.circle.in{transform:scale(1)}
+.ov p{font-family:Cinzel,serif;font-size:24px;margin:0}
+.ov small{opacity:.8;max-width:320px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--lapis);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:8;max-width:90vw;text-align:center}
+</style>
+<div class="ov" id="breath" hidden><div class="circle" id="circle"></div><p id="bTxt">Inspira</p><small>Quattro secondi dentro, quattro fuori. Sai più di quanto pensi.</small><button class="ghost" id="bClose" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Ho finito</button></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const CH=[
+{t:"Le persone",a:"U. Vincenti",g:"Paterfamiliux",c:"#c0743a",q:[
+["Nella famiglia romana arcaica, chi era sui iuris?",["Il pater familias, non soggetto ad alcuna potestà","Il figlio maggiore","Tutti i maschi adulti della casa","La moglie sposata cum manu"],"Il pater era l'unico sui iuris: figli, nipoti e moglie in manu erano alieni iuris, soggetti al suo potere."],
+["Da cosa deriva la parola “persona”?",["Dalla maschera dell'attore teatrale","Dal termine greco per “cittadino”","Dal nome di un antico giurista","Dalla parola latina per “corpo”"],"Persona era la maschera che “fa risuonare” la voce dell'attore: un ruolo che si indossa, non l'essere umano in sé."],
+["Come veniva considerato lo schiavo dal diritto romano?",["Come res, pur essendo riconosciuto homo","Come cittadino senza diritti politici","Come figlio adottivo del padrone","Come persona giuridica autonoma"],"Lo schiavo era oggetto di proprietà (res mancipi), ma il diritto non ignorava la sua umanità: poteva ad esempio gestire un peculio."],
+["Cosa comportava la conventio in manum per la moglie?",["Entrava nella famiglia del marito, in posizione di figlia (loco filiae)","Restava sotto la potestà del proprio padre","Diventava sui iuris","Otteneva la tutela dei figli"],"Con la manus la donna usciva dalla famiglia d'origine; nel matrimonio sine manu invece restava legata ad essa."],
+["A chi era destinata la tutela mulierum?",["Alle donne adulte sui iuris","Alle donne minori di 12 anni sotto potestà","Alle schiave liberate soltanto","Alle vedove con figli"],"Le donne sui iuris, anche adulte, avevano un tutore per compiere certi atti; l'istituto si svuotò progressivamente."],
+["Qual è la differenza di fondo tra tutela e cura?",["La tutela riguarda impuberi e donne; la cura furiosi, prodighi e minori di 25 anni","Sono sinonimi","La cura riguarda solo i figli in potestà","La tutela riguarda solo gli schiavi"],"Tutela e cura proteggono patrimonio e interessi di chi non può agire da solo, ma per categorie diverse di persone."],
+["Che cos'era il peculium?",["Un patrimonio affidato dal pater al figlio o dallo schiavo in gestione","Una multa per i delitti privati","La dote della moglie","Il tributo pagato dai peregrini"],"Il peculio restava giuridicamente del pater o del padrone, ma era amministrato in modo autonomo da figlio o schiavo."],
+["La perdita della libertà comportava quale capitis deminutio?",["Maxima","Media","Minima","Nessuna"],"Maxima: perdita della libertà (e quindi di cittadinanza e famiglia); media: perdita della cittadinanza; minima: cambio di stato familiare."],
+["Le “persone incorporali” sono l'antenato di quale idea moderna?",["La persona giuridica (enti, collegia, municipia)","Il nascituro","Lo schiavo affrancato","Il tutore"],"Comunità ed enti (universitates, collegia, municipia) avevano una capacità propria: radice delle moderne persone giuridiche."],
+["Quale svolta moderna porta al soggetto di diritto unico ed eguale?",["Le codificazioni post‑rivoluzionarie, come il Code civil del 1804","Il Corpus iuris di Giustiniano","Le XII Tavole","La Glossa di Accursio"],"Dopo la Rivoluzione francese i codici superano le divisioni di status: ogni cittadino gode dei diritti civili (art. 8 Code civil)."]]},
+{t:"La difesa dei diritti",a:"A. Palma",g:"Formulone",c:"#5d7bd6",q:[
+["Cosa caratterizzava le legis actiones?",["Formule orali fisse (certa verba) da pronunciare senza errori","Formule scritte libere","Un processo davanti all'imperatore","L'assenza del magistrato"],"Erano riti verbali rigidi: la parola sbagliata poteva far perdere la causa."],
+["Secondo Gaio, chi agiva per viti tagliate dicendo “vites” invece di “arbores”…",["Perdeva la lite","Vinceva il doppio","Doveva pagare una multa al pretore","Poteva correggersi nella fase apud iudicem"],"La legge delle XII Tavole parlava di arbores: usare un'altra parola rompeva il formalismo dei certa verba."],
+["Con quali concepta verba si identifica il processo formulare?",["Una formula scritta, adattabile al caso, redatta in iure","Un giuramento sacramentale","Una sentenza imperiale","Un rito religioso"],"La formula era “cucita” sul caso concreto e istruiva il giudice privato su come decidere."],
+["Quali erano le due fasi del processo ordinario romano?",["In iure davanti al magistrato, apud iudicem davanti al giudice privato","Istruttoria e appello","Accusa e difesa davanti al Senato","Cognitio e appellatio"],"Nella prima fase si fissava la controversia (litis contestatio), nella seconda il giudice esaminava le prove e decideva."],
+["Quale parte della formula esprimeva la pretesa dell'attore?",["Intentio","Condemnatio","Demonstratio","Adiudicatio"],"L'intentio esponeva ciò che l'attore pretendeva; la condemnatio dava al giudice il potere di condannare o assolvere."],
+["Com'era sempre la condanna nel processo formulare?",["Pecuniaria, in una somma di denaro","Alla restituzione della cosa in natura","Corporale","All'esilio"],"Anche chi chiedeva una cosa otteneva una condanna in denaro (con la clausola arbitraria per favorire la restituzione)."],
+["A cosa serviva l'exceptio?",["A inserire una difesa del convenuto che paralizza la pretesa","Ad aumentare la pena","A chiamare testimoni","A rinviare l'udienza"],"Es. l'exceptio doli: anche se la pretesa è fondata in ius civile, il giudice assolve se il fatto eccepito è provato."],
+["Cosa significa iurisdictio del pretore?",["Il potere di “dire il diritto”, concedendo o negando azioni","Il potere di fare leggi comiziali","Il comando militare","La riscossione dei tributi"],"Il pretore, con l'editto, poteva creare nuovi rimedi: è il “fare cose con le parole” del diritto onorario."],
+["Chi diede forma definitiva all'editto del pretore sotto Adriano?",["Salvio Giuliano","Gaio","Ulpiano","Triboniano"],"Intorno al 130 d.C. Giuliano redasse l'edictum perpetuum, non più modificabile liberamente dai pretori."],
+["Cosa caratterizza la cognitio extra ordinem?",["Un'unica fase davanti a un funzionario statale, con possibilità di appello","Due fasi con giudice privato","L'assenza di sentenza","La sola presenza di arbitri scelti dalle parti"],"Con l'impero la giustizia diventa apparato pubblico: il funzionario istruisce e decide, e la sentenza è appellabile."]]},
+{t:"Forme di appartenenza",a:"I. Fargnoli",g:"Vindicorno",c:"#4c9a6a",q:[
+["Quale di queste NON era una res mancipi?",["Il denaro","Un fondo italico","Uno schiavo","Un bue da tiro"],"Res mancipi: fondi italici, schiavi, animali da tiro e da soma, servitù rustiche. Il denaro era res nec mancipi."],
+["Come si trasferivano le res mancipi?",["Con mancipatio o in iure cessio","Con la semplice consegna (traditio)","Con un contratto scritto","Con la stipulatio"],"La mancipatio richiedeva bilancia, bronzo, libripens e cinque testimoni; la in iure cessio era una finta rivendica davanti al magistrato."],
+["Quali erano i termini dell'usucapione nelle XII Tavole?",["1 anno per i mobili, 2 anni per gli immobili","10 e 20 anni","3 anni per tutto","30 anni per tutto"],"Giustiniano poi li allungò (3 anni mobili; 10 o 20 anni immobili), fondendo usucapio e praescriptio longi temporis."],
+["Quale di questi NON è un requisito dell'usucapione?",["L'atto pubblico notarile","La buona fede","Il giusto titolo (iusta causa)","Il possesso protratto nel tempo"],"Requisiti classici: res habilis, titulus, fides, possessio, tempus."],
+["Con quale azione il proprietario recupera la cosa da chi la possiede?",["Rei vindicatio","Actio negatoria","Actio furti","Actio Publiciana"],"La rei vindicatio è l'azione del proprietario non possessore contro il possessore non proprietario."],
+["A cosa serviva l'actio Publiciana?",["A tutelare chi stava usucapendo, fingendo compiuta l'usucapione","A negare una servitù","A punire il furto","A dividere la comunione"],"Era un'azione pretoria con fictio: proteggeva ad esempio chi aveva ricevuto una res mancipi con semplice traditio."],
+["Quale azione usava il proprietario contro chi vantava una servitù sul suo fondo?",["Actio negatoria","Actio confessoria","Rei vindicatio","Actio aquae pluviae arcendae"],"Con la negatoria il proprietario afferma che il suo fondo è libero da diritti altrui."],
+["Come era tutelato il possesso?",["Con gli interdetti pretori","Con la rei vindicatio","Con l'actio de dolo","Non era tutelato"],"Interdetti come uti possidetis, utrubi, unde vi proteggevano la situazione di fatto, indipendentemente dalla proprietà."],
+["Nella specificatio, chi diventava proprietario della cosa nuova secondo la media sententia accolta da Giustiniano?",["Lo specificatore, se la cosa non può tornare alla materia originaria","Sempre il proprietario della materia","Sempre lo specificatore","Entrambi in comunione"],"Sabiniani: al proprietario della materia; Proculiani: allo specificatore. Giustiniano distingue se la cosa è riducibile alla materia prima."],
+["Cos'è l'usufrutto?",["Il diritto di usare e trarre i frutti da una cosa altrui, salva la sua sostanza","La proprietà temporanea di un fondo","Un diritto di garanzia","Il diritto di passaggio sul fondo vicino"],"È un diritto reale di godimento, personale e temporaneo (al massimo vitalizio)."],
+["Qual è la differenza tra pegno e ipoteca?",["Il pegno comporta la consegna del possesso al creditore, l'ipoteca no","L'ipoteca riguarda solo i mobili","Il pegno è un diritto di godimento","Non c'è alcuna differenza in diritto romano"],"Nell'ipoteca il debitore resta nel possesso; i giuristi dicono che pegno e ipoteca differiscono “solo nel suono del nome”."]]},
+{t:"Successioni a causa di morte",a:"M. d'Orta",g:"Testamentauro",c:"#a0569a",q:[
+["Cosa significa che l'erede succede per universitatem?",["Subentra nell'intera posizione giuridica del defunto, debiti compresi","Riceve solo un bene determinato","Eredita solo i crediti","Diventa tutore dei figli"],"L'heres continua la persona del defunto (successio in ius): il legatario invece acquista a titolo particolare."],
+["Davanti a chi si faceva il testamento calatis comitiis?",["Ai comizi curiati convocati due volte l'anno","All'esercito schierato in battaglia","Al pretore","A cinque testimoni e un libripens"],"Il testamento in procinctu si faceva invece davanti all'esercito pronto a combattere."],
+["Su cosa si basava il testamento per aes et libram?",["Su una mancipatio del patrimonio a un familiae emptor","Su un atto davanti ai comizi","Su un codicillo","Su una stipulatio"],"Nato come espediente, divenne la forma civile ordinaria del testamento."],
+["Che cos'era la bonorum possessio?",["La successione concessa dal pretore","Il possesso di un bene rubato","Un legato di cose fungibili","La quota di legittima"],"Accanto all'hereditas civile, il pretore attribuiva i beni ereditari a chi riteneva giusto: bonorum possessor."],
+["Chi chiamavano per primi le XII Tavole nella successione senza testamento?",["I sui heredes","Gli agnati più prossimi","I gentili","La madre del defunto"],"L'ordine: sui heredes, poi l'adgnatus proximus, infine i gentiles."],
+["Su cosa si basa la riforma della successione legittima di Giustiniano (Novelle 118 e 127)?",["Sulla parentela di sangue (cognatio)","Sull'agnazione","Sull'appartenenza alla gens","Sulla volontà del pretore"],"Giustiniano supera l'agnazione: discendenti, poi ascendenti e fratelli, poi altri collaterali."],
+["Cos'era il testamentum tripertitum?",["Una forma che combinava requisiti civili, pretori e imperiali","Un testamento diviso tra tre eredi","Un testamento orale per tre giorni","Un testamento militare"],"Previsto nel 439 d.C.: unità dell'atto, sette testimoni con sigilli, sottoscrizioni."],
+["Cosa permetteva la querela inofficiosi testamenti?",["Ai parenti stretti ingiustamente esclusi di impugnare il testamento","Al pretore di annullare i legati","Agli schiavi di chiedere la libertà","Ai creditori di agire contro il legatario"],"È una vocatio contra testamentum: il testamento che dimentica i più vicini viene trattato come fatto da chi non era “sano di mente”."],
+["Cos'era il fedecommesso?",["Una preghiera all'erede di trasferire beni a un terzo, poi resa vincolante da Augusto","Un tipo di contratto reale","Un'azione penale","La nomina del tutore"],"Basato sulla fides, fu reso azionabile in cognitio extra ordinem: utile per beneficiare chi non poteva essere erede."],
+["Cosa caratterizza la donatio mortis causa?",["Ha effetto se il donante muore prima del donatario ed è revocabile","È irrevocabile in ogni caso","Si fa solo per testamento","Riguarda solo immobili"],"Sta a metà tra donazione e legato; la lex Cincia (204 a.C.) limitava invece le donazioni tra vivi oltre una certa misura."]]},
+{t:"Gli atti negoziali",a:"F. Fasolino",g:"Volontacolo",c:"#3aa3a8",q:[
+["Il “negozio giuridico” è una categoria…",["Elaborata dalla dottrina moderna (Pandettistica), non dai Romani","Definita da Gaio nelle Institutiones","Creata dalle XII Tavole","Inventata dai Glossatori"],"I Romani conoscevano singoli atti (contratti, testamenti); la categoria generale nasce dalla scienza tedesca dell'Ottocento."],
+["Comprare aceto credendolo vino è un esempio di…",["Error in substantia","Dolo","Violenza morale","Condizione impossibile"],"Error in substantia: errore sulla materia della cosa, rilevante per la validità della vendita."],
+["Chi introdusse l'actio e l'exceptio doli?",["Il pretore Aquilio Gallo","Salvio Giuliano","Giustiniano","Il pretore Publicio"],"Nel I sec. a.C.: il dolo diventa rilevante come vizio del consenso e come illecito."],
+["“Coactus volui, tamen volui”: cosa significa?",["Chi agisce per paura ha comunque voluto l'atto","La violenza fisica rende l'atto inesistente","La condizione impossibile si ha per non scritta","Il dolo rende nullo il contratto"],"Per il ius civile l'atto per metus resta valido; il pretore interviene con actio quod metus causa, exceptio e restitutio in integrum."],
+["Cosa sono gli actus legitimi?",["Atti che non tollerano condizione né termine (es. mancipatio, aditio hereditatis)","Atti compiuti solo da magistrati","Atti nulli per illiceità","Atti tra parenti"],"Se a un actus legitimus si apponeva una condizione o un termine, l'intero atto era viziato."],
+["Una condizione potestativa dipende…",["Dalla volontà di una delle parti","Dal caso","Dalla legge","Da un terzo estraneo e dal caso insieme"],"Casuale: dipende dal caso; mista: da volontà e caso insieme."],
+["Che effetto ha una condizione impossibile apposta a un testamento?",["Si considera non scritta","Rende nullo il testamento","Sospende il testamento per sempre","Trasforma l'erede in legatario"],"Prevalse la tesi sabiniana: nel testamento la condizione impossibile cade, mentre nei contratti rende nullo l'atto."],
+["Cos'è il modus?",["Un onere apposto a un atto di liberalità","Una condizione risolutiva","Un tipo di termine","Una forma di garanzia"],"Es. lascio un fondo a Tizio con l'onere di erigermi un monumento: il modus non sospende l'acquisto."],
+["Cosa sono i negotia turpia?",["Atti con causa illecita o contraria ai buoni costumi","Atti senza forma scritta","Atti fatti da schiavi","Atti sottoposti a termine"],"La causa illecita priva l'atto di tutela: rilevano anche i motivi quando diventano comuni alle parti."],
+["La condizione sospensiva…",["Rinvia gli effetti dell'atto al verificarsi di un evento futuro e incerto","Fa cessare gli effetti già prodotti","Fissa una data certa","È sempre impossibile"],"La risolutiva invece fa venir meno effetti già prodotti; il termine riguarda un evento futuro e certo."]]},
+{t:"Obbligazioni",a:"R. Cardilli",g:"Vinculox",c:"#d08a2b",q:[
+["Come definiscono l'obligatio le Istituzioni di Giustiniano?",["Iuris vinculum: vincolo giuridico che costringe ad adempiere","Un diritto sulla cosa","Un potere del pater","Un atto di liberalità"],"“Obligatio est iuris vinculum quo necessitate adstringimur alicuius solvendae rei…”."],
+["Secondo Gaio, da cosa nascono le obbligazioni?",["Dal contratto o dal delitto","Solo dal contratto","Dalla legge soltanto","Da contratto, quasi contratto, delitto e quasi delitto"],"La quadripartizione è giustinianea; in una fonte successiva compaiono anche le “variae causarum figurae”."],
+["Quali sono i contratti reali?",["Mutuo, comodato, deposito, pegno","Compravendita, locazione, società, mandato","Stipulatio e dotis dictio","Nomina transscripticia"],"Si perfezionano con la consegna della cosa (re)."],
+["Quali sono i contratti consensuali?",["Compravendita, locazione, società, mandato","Mutuo e comodato","Stipulatio","Deposito e pegno"],"Basta il consenso: sono contratti di buona fede, nati in gran parte nei rapporti con i peregrini."],
+["Qual è il contratto verbale per eccellenza?",["La stipulatio (domanda e risposta conformi)","La mancipatio","Il mutuo","La compravendita"],"“Spondesne? Spondeo”: domanda e risposta orali e congruenti, tra presenti."],
+["Cosa caratterizza un'obbligazione naturale?",["Non è azionabile, ma chi ha pagato non può ripetere (soluti retentio)","È azionabile solo dal pretore","Nasce solo da delitto","Si estingue col tempo automaticamente"],"Es. i debiti contratti dallo schiavo: nessuna azione, ma il pagamento è trattenuto."],
+["Cosa abolì la lex Poetelia Papiria (326 a.C.)?",["Il nexum e l'esecuzione sulla persona del debitore","La stipulatio","Le legis actiones","Il testamento orale"],"Da allora risponde il patrimonio, non il corpo del debitore."],
+["Quale tra questi è un quasi contratto?",["La negotiorum gestio","Il furto","La compravendita","La stipulatio"],"Quasi contratti: gestione d'affari, pagamento dell'indebito, tutela, comunione incidentale."],
+["Cosa sono i contratti innominati?",["Accordi del tipo do ut des, do ut facias, tutelati con actio praescriptis verbis","Contratti senza parti","Contratti nulli","Contratti tra parenti"],"Sono figure atipiche, che si affiancano ai tipi contrattuali tradizionali."],
+["Quale modo estingue l'obbligazione ipso iure?",["Solutio (adempimento)","Pactum de non petendo","Exceptio doli","Litis contestatio pretoria"],"Ipso iure: solutio, acceptilatio, novatio, confusio. Il pactum de non petendo opera invece ope exceptionis."],
+["Nei iudicia bonae fidei il giudice…",["Valuta tutto ciò che è dovuto secondo buona fede","È vincolato alla sola lettera del contratto","Non può considerare il dolo","Decide senza formula"],"Clausola “quidquid ob eam rem dare facere oportet ex fide bona”: grande libertà di valutazione."]]},
+{t:"I confini del divieto",a:"M. Miglietta",g:"Furtigatto",c:"#6a6f86",q:[
+["Qual è la differenza tra crimina e delicta?",["I crimina sono repressi con pena pubblica, i delicta con azione privata della vittima","Sono sinonimi","I delicta sono più gravi","I crimina riguardano solo gli schiavi"],"Nei delitti privati l'offeso agisce per una pena pecuniaria a suo favore."],
+["Quali sono i quattro delitti privati secondo Gaio?",["Furtum, rapina, damnum iniuria datum, iniuria","Perduellio, parricidium, furtum, iniuria","Furtum, dolo, metus, rapina","Omicidio, furto, adulterio, falso"],"Sono le figure “ex delicto” delle Institutiones di Gaio."],
+["Cosa prevedeva il primo capo della lex Aquilia?",["Il risarcimento per l'uccisione di uno schiavo o di un quadrupede da gregge","La pena per il furto","Il danno alle cose nei 30 giorni","L'ingiuria verbale"],"Si pagava il valore massimo raggiunto nell'anno precedente; il terzo capo riguardava altri danni (valore nei 30 giorni)."],
+["Che pena prevedeva il pretore per il furto manifesto?",["Il quadruplo","Il doppio","Il triplo","La morte"],"Furto manifesto (colto sul fatto): quadruplo; non manifesto: doppio. Nelle XII Tavole le pene erano più severe."],
+["Cosa permettevano le XII Tavole contro il ladro notturno?",["Di ucciderlo lecitamente","Solo di denunciarlo","Di confiscargli la casa","Di renderlo schiavo del pretore"],"Era una forma di legittima difesa privata; di giorno solo se si difendeva con armi."],
+["Per il membrum ruptum le XII Tavole prevedevano…",["Il taglione, se non c'era accordo","Una multa fissa di 25 assi","L'esilio","Nessuna sanzione"],"Os fractum: pena pecuniaria fissa; altre iniuriae: 25 assi. Poi il pretore introdusse la stima del danno."],
+["Cosa reprimeva l'actio servi corrupti?",["La corruzione morale dello schiavo altrui","Il furto di schiavi","La fuga dello schiavo","Il danno causato dallo schiavo"],"Chi peggiorava lo schiavo altrui (inducendolo a fuggire o a delinquere) era condannato al doppio."],
+["Cosa sono le azioni nossali?",["Azioni contro il padrone per il delitto dello schiavo, con possibilità di consegnarlo (noxae deditio)","Azioni per danni ai fondi","Azioni penali pubbliche","Azioni per l'eredità"],"Il padrone poteva pagare la pena o consegnare il colpevole alla vittima."],
+["Le azioni penali private erano trasmissibili contro gli eredi del colpevole?",["No, passivamente erano intrasmissibili","Sì, sempre","Solo per il furto","Solo se c'era sentenza"],"La pena colpiva il colpevole; contro gli eredi si poteva agire solo per l'arricchimento."],
+["Cosa erano le quaestiones perpetuae?",["Tribunali permanenti per specifici crimini, dalla tarda repubblica","Le domande dei giuristi","Le assemblee popolari","I tribunali dei pontefici"],"La prima fu istituita nel 149 a.C. per la concussione dei magistrati provinciali (repetundae)."]]},
+{t:"L'età tardoantica",a:"F. Galgano",g:"Codexaurus",c:"#8a5a3c",q:[
+["Cosa erano il Codex Gregorianus e l'Hermogenianus?",["Raccolte private di costituzioni imperiali, di età dioclezianea","Codici ufficiali di Giustiniano","Commenti all'editto","Leggi romano-barbariche"],"Fine III secolo: prime raccolte in forma di codex, nate per l'uso pratico."],
+["Quando fu promulgato il Codex Theodosianus?",["Nel 438 d.C., in vigore dal 1° gennaio 439","Nel 529 d.C.","Nel 395 d.C.","Nel 476 d.C."],"Voluto da Teodosio II: 16 libri con le costituzioni da Costantino in poi."],
+["Cosa stabiliva la legge delle citazioni (426 d.C.)?",["Quali giuristi citare in giudizio: Papiniano, Paolo, Ulpiano, Gaio, Modestino","Le pene per la falsa testimonianza","L'obbligo di citare l'imperatore","I tempi per citare in giudizio il convenuto"],"Prevaleva la maggioranza; a parità decideva Papiniano. Una risposta meccanica all'incertezza del diritto."],
+["Nel tardoantico, cosa si intende con leges e iura?",["Leges: costituzioni imperiali; iura: scritti dei giuristi classici","Leges: leggi comiziali; iura: editti","Sono la stessa cosa","Leges: diritto barbarico; iura: diritto romano"],"Il dualismo leges‑iura descrive il sistema delle fonti del tardo impero."],
+["Chi diventa la fonte principale del diritto nel tardo impero?",["L'imperatore, “legge vivente”","Il Senato","I comizi","I pretori"],"Le costituzioni imperiali dominano; dopo la divisione del 395 si pone il problema di leggi diverse in Oriente e Occidente."],
+["Cos'è la Lex Romana Wisigothorum?",["Il Breviario di Alarico II (506), per i sudditi romani dei Visigoti","Un codice di Giustiniano","Una raccolta di Gaio","Una legge delle XII Tavole"],"Raccoglie estratti del Teodosiano, di Gaio e di Paolo: fu la via principale del diritto romano in Occidente nell'alto medioevo."],
+["Quale di queste NON è una legge romano-barbarica?",["Il Digesto","Lex Romana Burgundionum","Edictum Theoderici","Lex Romana Wisigothorum"],"Il Digesto (533) fa parte della compilazione di Giustiniano."],
+["Il principio della personalità del diritto significa che…",["Ognuno viene giudicato secondo la legge del proprio popolo","Il diritto vale per tutti allo stesso modo","Solo i cittadini hanno diritti","La legge è fatta dalla persona del re"],"Nei regni barbarici i Romani seguivano il diritto romano, i Germani il proprio."],
+["Con “diritto romano volgare” si indica…",["Un diritto semplificato dalla prassi tardoantica, specie in Occidente","Il latino parlato dal popolo","Il diritto dei plebei","Il diritto delle XII Tavole"],"Concetti classici sfumano (es. tra proprietà e possesso) per esigenze pratiche."]]},
+{t:"Il diritto dopo Roma",a:"F. Fernández de Buján",g:"Glossardo",c:"#c2463a",q:[
+["Quali sono i tre pilastri della civiltà occidentale?",["Filosofia greca, diritto romano, pensiero giudaico-cristiano","Diritto romano, germanico, canonico","Arte, scienza, religione","Grecia, Egitto, Roma"],"Su queste tre radici il capitolo costruisce la persistenza del diritto romano."],
+["Chi è considerato il fondatore della scuola di Bologna?",["Irnerio, “lucerna iuris”","Bartolo da Sassoferrato","Accursio","Savigny"],"Fine XI secolo: dallo studio del Corpus iuris nasce l'università."],
+["Cosa facevano i Glossatori?",["Annotavano il testo giustinianeo con glosse interlineari e marginali","Scrivevano codici nazionali","Traducevano il diritto in tedesco","Applicavano solo il diritto canonico"],"Culmine: la Glossa ordinaria (Magna glossa) di Accursio, XIII secolo."],
+["Chi sono i grandi Commentatori?",["Bartolo da Sassoferrato e Baldo degli Ubaldi","Irnerio e Accursio","Alciato e Cuiacio","Grozio e Pufendorf"],"“Nemo iurista nisi bartolista”: adattano il diritto romano alla pratica del loro tempo."],
+["Cos'è il ius commune?",["Il diritto romano-canonico comune all'Europa, vigente in via sussidiaria","Il diritto inglese","Il diritto dei comuni medievali","Il codice napoleonico"],"Conviveva con i diritti locali (iura propria), colmandone le lacune."],
+["Cosa caratterizza l'Umanesimo giuridico (mos gallicus)?",["Lo studio storico-filologico dei testi romani","L'applicazione pratica nei tribunali","Il rifiuto del diritto romano","La codificazione"],"Alciato, Cuiacio: si cerca il diritto romano autentico, ripulito dalle interpolazioni."],
+["Quali autori sono legati alla Scuola del diritto naturale?",["Grozio e Pufendorf","Bartolo e Baldo","Irnerio e Azzone","Windscheid e Jhering"],"Il diritto si fonda sulla ragione; Domat e Pothier ne porteranno le idee verso il Code civil."],
+["Cos'è l'usus modernus Pandectarum?",["L'uso pratico del diritto romano in Germania tra XVII e XVIII secolo","La prima traduzione del Digesto","Un codice spagnolo","Una scuola francese"],"Il diritto romano recepito si adatta alle esigenze degli stati tedeschi."],
+["Chi guidò la Scuola storica, contraria alla codificazione immediata?",["Friedrich Carl von Savigny","Thibaut","Napoleone","Grozio"],"Polemica del 1814 con Thibaut: il diritto è espressione dello spirito del popolo. Dalla Scuola storica nasce la Pandettistica, poi il BGB (1900)."],
+["Quale codice del 1804 porta il diritto romano nella codificazione moderna?",["Il Code civil francese","Il BGB tedesco","Il codice civile italiano","Il codice spagnolo"],"Il BGB entra in vigore nel 1900; l'Italia ha codici civili del 1865 e del 1942."],
+["Quale differenza c'è tra civil law e common law?",["Civil law: sistemi codificati di radice romanistica; common law: diritto giurisprudenziale inglese","Nessuna","Il common law deriva dal Digesto","Il civil law non ha giudici"],"Il capitolo li presenta come sistemi “chiusi” (codificati) e “aperti” (casistici)."],
+["Quale codice civile asiatico viene letto come “seconda recezione” del diritto romano?",["Quello cinese","Quello indiano","Quello coreano","Quello vietnamita"],"Il libro dedica un paragrafo al progetto di codice civile cinese; anche il codice giapponese ha forte impronta romanistica."]]}
+];
+const ADD={
+0:[
+["Come definisce Ulpiano (D. 50.16.195) il pater familias?",["Chi ha il dominium nella casa, anche se non ha figli","Il padre biologico dei figli","Il più anziano della gens","Il marito della donna in manu"],"Per Ulpiano conta il potere, non la generazione: è pater chi ha il dominium nella domus, anche senza figli."],
+["Quale autore antico lega “persona” al verbo personare?",["Aulo Gellio, nelle Notti attiche","Gaio, nelle Institutiones","Cicerone, nel De officiis","Ulpiano, nel Digesto"],"La maschera faceva “risuonare” la voce dell'attore: da qui l'idea della persona come ruolo giuridico."],
+["Come Gaio divide tutto il diritto (Inst. 1.8)?",["Persone, cose, azioni","Pubblico e privato","Civile, onorario, delle genti","Leggi, editti, responsi"],"È lo schema delle Institutiones di Gaio, poi ripreso da Giustiniano e dai codici moderni."],
+["Qual è la summa divisio delle persone?",["Liberi e schiavi","Patrizi e plebei","Cittadini e stranieri","Uomini e donne"],"Accanto c'è l'altra divisione: persone sui iuris (il pater) e alieni iuris (chi è soggetto al suo potere)."],
+["Come considera la schiavitù il giurista Florentino (D. 1.5.4)?",["Un istituto del ius gentium, contrario alla natura","Un istituto di diritto naturale","Un istituto solo del ius civile","Una pena prevista dalle XII Tavole"],"Florentino definisce la libertà come facoltà naturale di fare ciò che si vuole, se non impedito dalla forza o dal diritto."],
+["Quali erano i modi civili di manomissione?",["Vindicta, censu, testamento","Inter amicos e per epistulam","Mancipatio e traditio","Adoptio e adrogatio"],"Le manomissioni pretorie (inter amicos, per epistulam) davano solo una libertà di fatto, tutelata dal pretore."],
+["Come si acquistava la manus sulla moglie?",["Confarreatio, coemptio, usus","Mancipatio, in iure cessio, traditio","Sponsalia e dote","Testamento"],"Confarreatio: rito religioso; coemptio: vendita simbolica; usus: convivenza protratta per un anno."],
+["A cosa serviva il trinoctium previsto dalle XII Tavole?",["Ad evitare la manus per usus, con l'assenza della moglie per tre notti l'anno","A celebrare le nozze","A divorziare","A emancipare il figlio"],"Allontanandosi tre notti consecutive ogni anno, la donna interrompeva l'usus e restava fuori dalla manus del marito."],
+["Cos'era il peculium castrense?",["I beni che il figlio in potestà acquistava come soldato, introdotto da Augusto","La paga del legionario","Il bottino di guerra dello Stato","La dote militare"],"È una prima breccia nell'incapacità patrimoniale dei filii familias."],
+["Qual è la differenza tra adoptio e adrogatio?",["L'adrogatio riguarda un sui iuris (con la sua famiglia), l'adoptio un alieno iuris","Sono la stessa cosa","L'adoptio riguarda solo le donne","L'adrogatio riguarda gli schiavi"],"L'adrogatio estingueva una famiglia confluendola in un'altra, perciò richiedeva un controllo pubblico (comizi curiati)."],
+["Cosa produceva l'emancipatio?",["L'uscita del figlio dalla patria potestas, che diventava sui iuris","La liberazione di uno schiavo","Il passaggio della moglie in manu","L'adozione di un estraneo"],"Si basava sulla regola delle XII Tavole: il padre che vende tre volte il figlio perde la potestà su di lui."],
+["Cosa osserva Gaio (1.55) sulla patria potestas?",["Che è propria dei cittadini romani: quasi nessun altro popolo ha un potere simile","Che è uguale presso tutti i popoli","Che spetta anche alla madre","Che dura fino ai 25 anni del figlio"],"La potestà paterna è un tratto caratteristico e originale del diritto romano."],
+["A quale età Giustiniano fissa la pubertà?",["14 anni per i maschi, 12 per le femmine","18 per tutti","12 per i maschi, 14 per le femmine","25 per i maschi"],"Prima alcuni giuristi preferivano l'inspectio corporis, cioè l'esame dello sviluppo fisico."],
+["Cosa limitava la lex Voconia (169 a.C.)?",["La capacità delle donne di essere istituite eredi dai cittadini più ricchi","Il numero degli schiavi manomessi","Le donazioni tra coniugi","Gli interessi sui prestiti"],"È uno dei segni della posizione patrimoniale subordinata della donna."],
+["Qual è la differenza tra agnatio e cognatio?",["Agnatio: parentela fondata sulla potestà; cognatio: parentela di sangue","Sono sinonimi","Agnatio: parentela per parte di madre","Cognatio: parentela tra schiavi"],"La famiglia romana arcaica si basava sulla potestas, non sul sangue: solo col tempo prevale la cognatio."],
+["Cosa significa dire che il diritto romano è un Juristenrecht?",["Che è un diritto elaborato soprattutto dai giuristi","Che è un diritto fatto solo di leggi","Che è un diritto dei giudici inglesi","Che è un diritto religioso"],"Palma lo ricorda nell'Introduzione: il cuore del diritto romano è l'opera interpretativa dei giuristi."]],
+1:[
+["Quali erano le legis actiones dichiarative?",["Sacramento, per iudicis arbitrive postulationem, per condictionem","Manus iniectio e pignoris capio","Rei vindicatio e actio Publiciana","Interdicta e restitutio in integrum"],"Le esecutive erano la manus iniectio e la pignoris capio."],
+["Quali leggi introdussero e generalizzarono il processo formulare?",["Lex Aebutia e leges Iuliae iudiciariae","Lex Aquilia e lex Falcidia","Lex Hortensia e lex Canuleia","XII Tavole"],"La lex Aebutia (II sec. a.C.) lo affiancò alle legis actiones; le leggi di Augusto (17 a.C.) lo resero ordinario."],
+["Cosa determinava la litis contestatio?",["La chiusura della fase in iure e l'impossibilità di riproporre la stessa azione","L'inizio dell'esecuzione","La nomina del pretore","La sentenza definitiva"],"Effetto consuntivo: “bis de eadem re ne sit actio”."],
+["Quando fu istituito il pretore peregrino?",["Nel 242 a.C.","Nel 367 a.C.","Nel 27 a.C.","Nel 449 a.C."],"Si occupava delle liti con stranieri: fu motore del ius gentium. Il pretore urbano risale al 367 a.C."],
+["Qual è la differenza tra actio in rem e actio in personam?",["In rem si fa valere un diritto su una cosa; in personam un'obbligazione verso una persona","Sono sinonimi","In rem è penale, in personam civile","In personam riguarda solo gli schiavi"],"Es. rei vindicatio (in rem) e actio empti (in personam)."],
+["Cos'erano le actiones ficticiae?",["Azioni in cui il pretore ordina al giudice di fingere esistente un elemento mancante","Azioni false","Azioni dei pontefici","Azioni senza giudice"],"Es. l'actio Publiciana finge compiuta l'usucapione: così il pretore estende la tutela."],
+["Cos'era la restitutio in integrum?",["Un provvedimento del pretore che rimette le cose come prima di un atto ingiusto","Il pagamento del doppio","Una forma di testamento","Il ritorno dall'esilio"],"Usata ad esempio per metus, dolo, minore età."],
+["Quando fu abolito il processo formulare?",["Nel 342 d.C., con una costituzione di Costanzo e Costante","Nel 17 a.C.","Nel 533 d.C.","Nel 212 d.C."],"Ormai la cognitio extra ordinem era diventata il processo ordinario."],
+["Cosa significa res iudicata?",["Una controversia decisa definitivamente, che non si può riproporre","Una cosa sequestrata","Un bene pignorato","Una sentenza appellata"],"“Res iudicata pro veritate accipitur”: il giudicato vale come verità."]],
+2:[
+["Cosa sono le res incorporales secondo Gaio?",["Cose che non si possono toccare, come eredità, usufrutto, obbligazioni","Cose senza proprietario","Cose sacre","Cose fuori commercio"],"Le res corporales invece si toccano (un fondo, uno schiavo, una veste)."],
+["Cos'è la proprietà bonitaria (in bonis habere)?",["La situazione di chi riceve una res mancipi con semplice traditio, protetta dal pretore","La proprietà quiritaria piena","La proprietà dei peregrini","La proprietà dello Stato"],"Il proprietario quiritario resta tale finché non si compie l'usucapione, ma il pretore tutela chi ha la cosa in bonis."],
+["Come si acquista per occupatio?",["Prendendo possesso di una res nullius con l'intenzione di tenerla","Ricevendo la cosa in consegna","Per testamento","Per usucapione"],"Es. animali selvatici catturati, cose abbandonate."],
+["Come regolò Adriano il ritrovamento del tesoro in un fondo altrui?",["Metà allo scopritore e metà al proprietario del fondo","Tutto allo Stato","Tutto allo scopritore","Tutto al proprietario"],"Il tesoro trovato nel proprio fondo spettava interamente a chi lo trovava."],
+["Cosa esprime la regola superficies solo cedit?",["Ciò che è costruito sul suolo appartiene al proprietario del suolo","La superficie è un diritto autonomo","Il suolo segue l'edificio","Si può vendere solo il suolo"],"È un caso di accessione: la cosa accessoria segue la principale."],
+["Quali sono le servitù prediali rustiche più antiche?",["Iter, actus, via, aquaeductus","Usufrutto, uso, abitazione","Pegno e ipoteca","Enfiteusi e superficie"],"Erano anche res mancipi; tra le urbane: servitù di luce, di veduta, di non sopraelevare."],
+["Cosa significa nemini res sua servit?",["Non si può avere una servitù su una cosa propria","Lo schiavo non può possedere","Nessuno serve due padroni","La servitù si estingue col tempo"],"Le servitù prediali richiedono due fondi di proprietari diversi."],
+["Qual è la differenza tra possesso e detenzione?",["Il possessore ha corpus e animus possidendi; il detentore ha solo la disponibilità materiale","Nessuna","Il detentore è sempre proprietario","Il possesso riguarda solo immobili"],"Es. il conduttore e il depositario sono detentori, non possessori: non hanno gli interdetti."],
+["A cosa serviva l'interdetto unde vi?",["A recuperare il possesso di un fondo da cui si è stati cacciati con violenza","A conservare il possesso dei mobili","A demolire un'opera nuova","A dividere un fondo comune"],"È un interdetto recuperatorio; uti possidetis e utrubi sono retinendae possessionis."],
+["A cosa serviva l'actio Serviana?",["A tutelare il locatore di un fondo sui beni del colono dati in garanzia","A rivendicare la proprietà","A punire il furto","A chiedere la divisione"],"È all'origine dell'ipoteca: la garanzia senza spossessamento."],
+["Chi definì l'enfiteusi come contratto autonomo?",["L'imperatore Zenone","Augusto","Gaio","Irnerio"],"Diritto reale di godimento perpetuo o di lunga durata su fondo altrui, con canone e obbligo di miglioria."],
+["Cos'era la fiducia cum creditore?",["Il trasferimento della proprietà al creditore con patto di restituzione dopo il pagamento","Una garanzia personale","Un deposito di denaro","Un legato"],"È la forma più antica di garanzia reale, poi superata da pegno e ipoteca."]],
+3:[
+["Quali erano i tipi di legato nel diritto classico?",["Per vindicationem, per damnationem, sinendi modo, per praeceptionem","Puro, condizionale, a termine","Reale, verbale, letterale","Fedecommesso e codicillo"],"Il legato per vindicationem trasferiva subito la proprietà; quello per damnationem obbligava l'erede."],
+["Cosa garantiva la lex Falcidia (40 a.C.)?",["Che all'erede restasse almeno un quarto dell'eredità, libero da legati","Che le donne potessero ereditare","Che i figli avessero la legittima","Che i legati fossero pagati per intero"],"Serviva a evitare che l'erede rifiutasse un'eredità svuotata dai legati."],
+["Cosa si intende per hereditas iacens?",["L'eredità nel periodo tra la morte e l'accettazione dell'erede","L'eredità rifiutata","L'eredità del soldato","L'eredità senza beni"],"Nel frattempo il patrimonio ereditario non ha titolare."],
+["Chi erano gli heredes sui et necessarii?",["I discendenti in potestà, che diventavano eredi automaticamente","Gli estranei istituiti nel testamento","I liberti","Gli agnati lontani"],"Gli heredes necessarii erano gli schiavi istituiti con libertà; gli estranei dovevano accettare (aditio)."],
+["Cosa introdusse Giustiniano con il beneficium inventarii?",["La responsabilità dell'erede limitata ai beni ereditari, se redige l'inventario","L'obbligo di fare testamento scritto","L'abolizione dei legati","La successione della madre"],"Lo scopo era di tutelare l'erede dai debiti del defunto superiori all'attivo."],
+["Cosa indica la transmissio delationis?",["Il passaggio agli eredi del chiamato, morto prima di accettare, del diritto di accettare","La rinuncia all'eredità","Il trasferimento di un legato","La sostituzione pupillare"],"Dalle soluzioni tardoantiche fino a quella di Giustiniano."],
+["Cosa stabilì il senatoconsulto Tertulliano?",["Il diritto della madre di succedere ai figli","Il diritto dei figli di succedere alla madre","Il divieto di testamento per le donne","La successione dei liberti"],"Il Senatoconsulto Orfiziano (178 d.C.) stabilì invece il diritto dei figli di succedere alla madre."],
+["Cos'era la sostituzione pupillare?",["La nomina, da parte del pater, di un erede per il figlio impubere che muore prima della pubertà","La sostituzione di un tutore","L'adozione di un orfano","Un legato a favore di un minore"],"Il padre faceva in pratica testamento anche per il figlio impubere."],
+["Cosa caratterizzava il testamento militare?",["Era libero da forme: bastava una volontà certa del soldato","Richiedeva i comizi","Si faceva solo per iscritto","Era vietato"],"Privilegio introdotto per chi era in servizio militare."],
+["Cos'è il ius adcrescendi?",["L'accrescimento della quota di un coerede quando un altro non acquista","L'aumento della dote","Il diritto agli interessi","La crescita di un fondo per alluvione"],"La quota vacante si espande sulle quote degli altri chiamati."]],
+4:[
+["Cosa dice la regola “plus valet quod agitur quam quod simulate concipitur”?",["Nella simulazione prevale l'atto realmente voluto","La forma prevale sulla volontà","Il negozio simulato è sempre valido","Conta solo ciò che è scritto"],"È il principio accolto in una costituzione del Codice di Giustiniano (C. 4.22)."],
+["Cos'è il dolus bonus?",["Le normali astuzie commerciali, non sanzionate","Il dolo del tutore","Il dolo dello schiavo","Il dolo grave"],"Il dolus malus invece è l'inganno vero e proprio, rilevante come vizio."],
+["Un termine “dies certus an, incertus quando” è…",["Un evento che accadrà di sicuro, ma non si sa quando (es. la morte)","Una condizione","Una data fissa","Un evento impossibile"],"Il termine riguarda un evento futuro e certo; la condizione un evento futuro e incerto."],
+["Quale di questi negozi era formale?",["La stipulatio","La compravendita","Il mandato","La società"],"I contratti consensuali sono non formali: basta l'accordo."],
+["Che rilievo ha la riserva mentale?",["Nessuno: conta ciò che si dichiara","Rende nullo il negozio","Lo rende annullabile","Lo trasforma in donazione"],"Chi dichiara una cosa e ne vuole segretamente un'altra resta vincolato a quanto dichiarato."],
+["Cosa significa che il diritto romano non aveva la distinzione moderna nullità/annullabilità?",["Il ius civile conosceva l'inutilitas; il pretore correggeva con rimedi propri","Che tutti gli atti erano validi","Che esisteva solo l'annullabilità","Che decideva il Senato"],"Spesso un atto valido per il ius civile veniva paralizzato con exceptio o restitutio in integrum."]],
+5:[
+["Qual era l'obbligo principale del venditore nella compravendita classica?",["Garantire al compratore il pacifico godimento della cosa (habere licere)","Trasferire immediatamente la proprietà","Pagare il prezzo","Costruire la cosa"],"Il trasferimento della proprietà richiedeva un atto distinto (mancipatio o traditio)."],
+["Cosa significa periculum est emptoris?",["Dopo la conclusione della vendita, il rischio di perimento fortuito ricade sul compratore","Il venditore risponde sempre","Il compratore paga solo se riceve la cosa","Il rischio è diviso a metà"],"Anche se la cosa perisce prima della consegna, il compratore deve il prezzo."],
+["Quali sono le forme della locatio conductio?",["Rei, operarum, operis","Mutuo, comodato, deposito","Reale e personale","Urbana e rustica soltanto"],"Locazione di cosa, di servizi, di opera (appalto)."],
+["Il mandato in diritto romano era…",["Gratuito","Sempre oneroso","Un contratto reale","Un contratto verbale"],"Nasceva dall'amicizia e dall'officium: il compenso lo avrebbe trasformato in locazione."],
+["Il mutuo produce interessi?",["Non di per sé: servivano una stipulatio separata","Sì, sempre il 12%","Sì, decisi dal pretore","Solo tra parenti"],"Il mutuo è gratuito; gli interessi nascevano da una stipulatio usurarum."],
+["Qual è la differenza tra mutuo e comodato?",["Nel mutuo si trasferisce la proprietà di cose fungibili, nel comodato si presta l'uso di una cosa da restituire","Nessuna","Il comodato riguarda denaro","Il mutuo è consensuale"],"Il comodatario deve restituire la stessa cosa; il mutuatario cose dello stesso genere."],
+["Per cosa rispondeva il depositario?",["Solo per dolo (e colpa grave), perché custodiva gratuitamente","Per qualsiasi colpa","Per il caso fortuito","Per nulla"],"Il criterio dell'utilità: chi non trae vantaggio risponde in misura minore."],
+["Quale modello di diligenza usavano i giuristi?",["Quello del diligens pater familias","Quello del pretore","Quello del soldato","Quello del pontefice"],"Il criterio è passato nei codici moderni, compreso quello italiano."],
+["Cosa caratterizzava la società romana?",["Un rapporto di fiducia (ius fraternitatis); l'actio pro socio comportava infamia","Una personalità giuridica autonoma","L'obbligo della forma scritta","Era un contratto reale"],"Si scioglieva anche per morte o recesso di un socio."]],
+6:[
+["Che azione introdusse il pretore per l'iniuria?",["L'actio iniuriarum aestimatoria, con stima del danno","L'actio furti","L'actio de dolo","La rei vindicatio"],"Le pene fisse delle XII Tavole erano superate dalla svalutazione della moneta."],
+["Cosa significa “iniuria” nella lex Aquilia?",["Danno arrecato senza diritto (non iure)","Offesa all'onore","Danno causato dal caso","Danno a cose sacre"],"Da qui l'elaborazione giurisprudenziale della colpa."],
+["Cos'è la litiscrescenza nella lex Aquilia?",["Il raddoppio della condanna contro chi nega ingiustamente il fatto","L'aumento degli interessi","L'estensione ad altri animali","La trasmissione agli eredi"],"“Adversus infitiantem in duplum”: negare costa il doppio."],
+["Come fu estesa la lex Aquilia oltre il danno corpore corpori?",["Con actiones utiles e in factum concesse dal pretore","Con nuove leggi comiziali","Non fu mai estesa","Con l'actio furti"],"Si tutelarono così danni non causati direttamente col corpo."],
+["Qual è la differenza tra actio furti e condictio furtiva?",["L'actio furti è penale (pena), la condictio furtiva recupera il valore della cosa","Sono la stessa azione","La condictio è penale","L'actio furti è contro gli eredi"],"Le due azioni si cumulano: pena più recupero."],
+["Cosa si intende per furtum usus?",["L'uso di una cosa altrui oltre quanto consentito (es. il comodatario che la usa diversamente)","Il furto di denaro","Il furto di schiavi","Il furto di possesso"],"La definizione di Paolo comprende furto della cosa, dell'uso e del possesso."]],
+7:[
+["Cosa prevedeva il primo progetto di codice di Teodosio II (429)?",["Una raccolta di leges e iura, poi abbandonata per un progetto più limitato","Solo i testi di Gaio","Le leggi romano-barbariche","Il Digesto"],"Nel 435 si ripiegò su una raccolta di sole costituzioni: il Teodosiano."],
+["Cosa contiene il Breviario di Alarico oltre a estratti del Teodosiano?",["L'Epitome di Gaio e le Pauli Sententiae, con una interpretatio","Il Digesto","Le Novelle di Giustiniano","Il Codice di Eurico"],"L'interpretatio spiegava i testi in modo semplificato per la prassi."],
+["Quando l'impero viene diviso tra Oriente e Occidente?",["Nel 395 d.C., alla morte di Teodosio I","Nel 330 d.C.","Nel 212 d.C.","Nel 476 d.C."],"I figli Arcadio e Onorio ricevono le due parti: nasce il problema delle leggi valide in una sola parte."]],
+8:[
+["Cosa diceva il brocardo “quidquid non agnoscit glossa, nec agnoscit curia”?",["Nei tribunali valeva solo ciò che la Glossa riconosceva","La curia papale prevale sulla Glossa","La Glossa era vietata","Le corti ignoravano il diritto romano"],"Segno dell'autorità enorme della Glossa di Accursio."],
+["Cos'era il mos italicus?",["Il metodo dei Commentatori, orientato alla pratica","Il metodo filologico francese","La codificazione italiana","Il diritto dei comuni"],"In contrapposizione al mos gallicus degli Umanisti, più storico e filologico."],
+["Chi è il principale esponente della Pandettistica, ispiratore del BGB?",["Bernhard Windscheid","Bartolo","Grozio","Cuiacio"],"La Pandettistica sistematizza il diritto romano in concetti astratti (es. negozio giuridico)."],
+["Con chi polemizzò Savigny nel 1814 sulla codificazione?",["Con Thibaut","Con Napoleone","Con Windscheid","Con Jhering"],"Thibaut voleva un codice unico per la Germania; Savigny riteneva i tempi non maturi."],
+["Quali giuristi francesi ispirarono il Code civil?",["Domat e Pothier","Bartolo e Baldo","Irnerio e Azzone","Savigny e Puchta"],"Pothier in particolare per obbligazioni e contratti."],
+["Quando entra in vigore il BGB tedesco?",["Il 1° gennaio 1900","Nel 1804","Nel 1865","Nel 1942"],"È il frutto maturo della Pandettistica."],
+["Cosa fu la recezione del diritto romano in Germania?",["L'adozione del diritto romano come diritto comune vigente, dal XV-XVI secolo","La traduzione delle XII Tavole","La conquista romana della Germania","Il codice napoleonico applicato in Germania"],"Il Reichskammergericht (1495) giudicava anche secondo il diritto comune."],
+["Che ruolo ha il diritto romano nel diritto europeo di oggi?",["Fornisce un linguaggio e principi comuni per l'armonizzazione","Nessuno","È direttamente vigente","Regola solo il diritto penale"],"Il capitolo ne sottolinea il ruolo nella formazione del diritto dell'Unione Europea."]]
+};
+
+const NEWCH=[];
+const ORAL=[
+["La patria potestas e la sua evoluzione",["Pater come unico sui iuris (D. 50.16.195)","Ius vitae ac necis, potere sui beni dei figli","Peculio, peculio castrense (Augusto)","Emancipatio e adozione/adrogatio","Attenuazione progressiva fino a Giustiniano","Collega a oggi: responsabilità genitoriale"]],
+["Il matrimonio romano: cum manu e sine manu",["Confarreatio, coemptio, usus","Trinoctium delle XII Tavole","Adfectio maritalis nel matrimonio libero","Dote e leggi augustee","Divorzio e influenza cristiana"]],
+["Gli status e la capitis deminutio",["Status libertatis, civitatis, familiae","Capitis deminutio maxima, media, minima","Manomissioni civili e pretorie","Favor libertatis"]],
+["Dalle legis actiones alla cognitio extra ordinem",["Certa verba e formalismo (caso vites/arbores)","Lex Aebutia e leges Iuliae","Formula: intentio, demonstratio, condemnatio, adiudicatio, exceptio","Fasi in iure e apud iudicem, litis contestatio","Cognitio: funzionario, fase unica, appello; abolizione formule 342"]],
+["Il pretore e il ius honorarium",["Pretore urbano (367) e peregrino (242)","Editto e iurisdictio","Azioni ficticiae e in factum, exceptiones, interdetti, restitutio in integrum","Edictum perpetuum di Salvio Giuliano","Rapporto con ius civile: adiuvare, supplere, corrigere"]],
+["Modi di acquisto della proprietà",["Originari: occupatio, accessione, specificatio, tesoro, frutti","Usucapio e requisiti","Derivativi: mancipatio, in iure cessio, traditio","Res mancipi e nec mancipi","Riforme di Giustiniano"]],
+["Il possesso e la sua tutela",["Corpus e animus; possesso e detenzione","Interdetti retinendae (uti possidetis, utrubi)","Interdetti recuperandae (unde vi)","Possesso ad usucapionem"]],
+["Servitù, usufrutto e diritti reali di garanzia",["Servitù prediali rustiche e urbane, requisiti","Nemini res sua servit","Usufrutto, uso, abitazione","Fiducia, pegno, ipoteca, actio Serviana"]],
+["Le forme del testamento",["Calatis comitiis e in procinctu","Per aes et libram (mancipatio familiae)","Testamento pretorio con sette sigilli","Tripertitum (439)","Testamento militare, codicilli"]],
+["La successione legittima da Roma a Giustiniano",["XII Tavole: sui heredes, adgnatus proximus, gentiles","Bonorum possessio pretoria (classi)","SC Tertulliano e Orfiziano","Novelle 118 e 127: cognatio","Collega al codice civile di oggi"]],
+["Legati, fedecommessi e tutela dell'erede",["Quattro tipi di legato","Lex Falcidia: quarta all'erede","Fedecommessi e cognitio augustea","Beneficium inventarii","Transmissio delationis"]],
+["I vizi della volontà",["Errore: in negotio, in persona, in corpore, in substantia (aceto/vino)","Dolo: Aquilio Gallo, actio ed exceptio doli","Metus: coactus volui tamen volui, actio quod metus causa","Vis absoluta","Rimedi pretori"]],
+["Elementi accidentali del negozio",["Condizione: tipi","Termine: certus/incertus an e quando","Modus","Actus legitimi","Condizione impossibile nel testamento"]],
+["Le fonti delle obbligazioni",["Definizione di obligatio (Inst. 3.13)","Gaio: contratto e delitto; variae causarum figurae","Quadripartizione giustinianea","Lex Poetelia Papiria","Obbligazioni naturali"]],
+["I contratti romani",["Reali: mutuo, comodato, deposito, pegno","Verbali: stipulatio","Letterali: nomina transscripticia","Consensuali: compravendita, locazione, società, mandato","Contratti innominati e actio praescriptis verbis"]],
+["La compravendita",["Consenso su cosa e prezzo","Obbligo di garantire l'habere licere","Periculum est emptoris","Garanzia per evizione e vizi","Differenza col codice civile odierno (effetto traslativo)"]],
+["La lex Aquilia",["Plebiscito del III sec. a.C.","Capo 1 e capo 3","Iniuria = non iure; nascita della colpa","Litiscrescenza","Estensioni pretorie"]],
+["Il furto e gli altri delitti privati",["Definizione di Paolo: rei, usus, possessionis","Manifesto e non manifesto","Rapina, iniuria","Azioni penali: cumulo e intrasmissibilità","Azioni nossali"]],
+["Il Codex Theodosianus",["Precedenti: Gregoriano ed Ermogeniano","Progetto del 429 e ripiego del 435","Promulgazione 438, vigore 439, 16 libri","Costituzioni da Costantino","Fortuna in Occidente col Breviario"]],
+["Leges e iura nel tardoantico",["L'imperatore unica fonte","Crisi della giurisprudenza","Legge delle citazioni (426)","Consuetudine e diritto volgare"]],
+["Le leggi romano-barbariche",["Personalità del diritto","Lex Romana Wisigothorum (506): contenuto","Lex Romana Burgundionum","Edictum Theoderici"]],
+["Il diritto romano nel Medioevo",["Bologna e Irnerio","Glossatori e Glossa di Accursio","Commentatori: Bartolo e Baldo","Ius commune e iura propria"]],
+["Dall'Umanesimo alle codificazioni",["Mos gallicus e mos italicus","Giusnaturalismo","Usus modernus Pandectarum","Scuola storica, Pandettistica, BGB","Code civil e codici italiani"]],
+];
+
+for(const k in ADD)CH[k].q.push(...ADD[k]);CH.push(...NEWCH);CH[7].prof=1;
+
+const PETS=[{k:"lupa",n:"Lupetta",d:"coraggiosa, non molla mai"},{k:"civ",n:"Civetta",d:"saggia come Minerva"},{k:"aq",n:"Aquilotto",d:"vola sopra l'ansia"}];
+const STAGE=["","","Laureata","Imperiale"];
+const K="giurista-viaggio-v1";
+const $=id=>document.getElementById(id);
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const lvl=xp=>Math.floor(Math.sqrt(xp/25))+1;
+const lvlXp=l=>25*(l-1)**2;
+const stage=l=>l>=12?3:l>=6?2:1;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const allIds=()=>CH.flatMap((c,i)=>c.q.map((_,j)=>i+"-"+j));
+const Q=id=>{const[i,j]=id.split("-").map(Number);return{ch:i,q:CH[i].q[j]}};
+const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)};
+
+function examSvg(){return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 38 L50 14 L90 38Z" fill="#e8b130"/><rect x="14" y="38" width="72" height="6" fill="#f5efe6"/>${[20,36,52,68].map(x=>`<rect x="${x}" y="46" width="10" height="34" fill="#f5efe6"/><rect x="${x}" y="46" width="3" height="34" fill="rgba(0,0,0,.12)"/>`).join("")}<rect x="10" y="80" width="80" height="8" fill="#f5efe6"/><rect x="6" y="88" width="88" height="5" fill="#e8b130"/></svg>`}
+function profSvg(mood){
+  const mouth=mood==="happy"?`<path d="M44 47 Q50 53 56 47" stroke="#7a2e2a" stroke-width="2.2" fill="#b8433a"/>`:mood==="kind"?`<path d="M45 49 Q50 51 55 49" stroke="#7a2e2a" stroke-width="2.2" fill="none"/>`:`<path d="M45 48 Q50 50.5 55 48" stroke="#7a2e2a" stroke-width="2" fill="none"/>`;
+  const brows=mood==="kind"?`<path d="M38 33 l7 -1.5 M55 31.5 l7 1.5" stroke="#4a2f22" stroke-width="2" stroke-linecap="round"/>`:`<path d="M38 32 l7 -2 M55 30 l7 2" stroke="#4a2f22" stroke-width="2" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="95" rx="30" ry="4" fill="rgba(0,0,0,.25)"/>
+<path d="M20 96 Q22 64 50 60 Q78 64 80 96Z" fill="#17171d"/><path d="M38 62 L34 96 M62 62 L66 96" stroke="#9b2c1f" stroke-width="6"/><path d="M38 62 L34 96 M62 62 L66 96" stroke="#e8b130" stroke-width="1.2"/>
+<path d="M45 60 h10 l-2 10 h-6z" fill="#fff"/><rect x="47" y="56" width="6" height="6" fill="#efcfb5"/>
+<path d="M28 80 Q34 72 44 76 L46 84 Q36 86 28 84Z" fill="#17171d"/><rect x="40" y="76" width="20" height="14" rx="1.5" fill="#f5efe6" transform="rotate(-6 50 83)"/><path d="M43 80 h14 M43 84 h12" stroke="#9b2c1f" stroke-width="1"/>
+<path d="M33 40 Q30 22 50 21 Q70 22 67 40 Q70 52 68 58 Q72 62 66 64 Q60 60 60 52 L40 52 Q40 60 34 64 Q28 62 32 58 Q30 52 33 40Z" fill="#4a2f22"/><ellipse cx="50" cy="40" rx="15" ry="17" fill="#efcfb5"/><path d="M35 40 Q34 24 50 24 Q60 24 65 34 Q56 28 46 31 Q40 33 35 40Z" fill="#4a2f22"/><path d="M44 27 Q52 25 60 30" stroke="#6b4433" stroke-width="1.5" fill="none"/>
+<circle cx="43.5" cy="39" r="5" fill="rgba(255,255,255,.2)" stroke="#2b2b33" stroke-width="1.6"/><circle cx="56.5" cy="39" r="5" fill="rgba(255,255,255,.2)" stroke="#2b2b33" stroke-width="1.6"/><path d="M48.5 39 h3" stroke="#2b2b33" stroke-width="1.6"/>
+<circle cx="43.5" cy="39.5" r="1.6" fill="#2b2b33"/><circle cx="56.5" cy="39.5" r="1.6" fill="#2b2b33"/>${brows}${mouth}
+<circle cx="40" cy="45" r="2.5" fill="#f0a3a0" opacity=".5"/><circle cx="60" cy="45" r="2.5" fill="#f0a3a0" opacity=".5"/>
+<path d="M30 18 L50 9 L70 18 L50 25Z" fill="#17171d"/><rect x="40" y="18" width="20" height="5" fill="#17171d"/><path d="M50 17 L68 22 V30" stroke="#e8b130" stroke-width="1.5" fill="none"/><circle cx="68" cy="31" r="2" fill="#e8b130"/></svg>`}
+const PROF={start:["Si accomodi. Cominciamo con calma.","Buongiorno. Partiamo quando vuole."],good:["Esatto, prosegua.","Molto bene.","Precisa, brava.","Ottimo, terminologia corretta.","Bene, ragionamento giusto."],bad:["Non si preoccupi, ci ragioni.","Quasi: rilegga la spiegazione.","Tranquilla, andiamo avanti.","Capita. La prossima andrà meglio."]};
+function say(t,mood){if(!B||!B.exam)return;$("foeSvg").innerHTML=getPhoto()?$("foeSvg").innerHTML:profSvg(mood);const bb=$("bubble");bb.textContent=t;bb.hidden=false;bb.classList.remove("pop");void bb.offsetWidth;bb.classList.add("pop");if(mood==="happy")anim("foeSvg","nod")}
+function petSvg(k,st){
+  const laurel=st>=2?`<g fill="none" stroke="#3f9a4a" stroke-width="5" stroke-linecap="round"><path d="M28 40 Q50 22 72 40"/></g><g fill="#5cc06a">${[30,38,46,54,62,70].map((x,i)=>`<ellipse cx="${x}" cy="${36-Math.sin(i/5*Math.PI)*8}" rx="4" ry="2.5" transform="rotate(${-40+i*16} ${x} ${36-Math.sin(i/5*Math.PI)*8})"/>`).join("")}</g>`:"";
+  const aura=st>=3?`<circle cx="50" cy="58" r="44" fill="none" stroke="#e8b130" stroke-width="3" stroke-dasharray="4 6"/>`:"";
+  const sash=st>=3?`<path d="M30 70 Q50 90 72 66" stroke="#9b2c1f" stroke-width="7" fill="none"/>`:"";
+  const eyes=(y,r)=>`<circle cx="40" cy="${y}" r="${r}" fill="#fff"/><circle cx="60" cy="${y}" r="${r}" fill="#fff"/><circle cx="41" cy="${y+1}" r="${r*.55}" fill="#1d1a22"/><circle cx="61" cy="${y+1}" r="${r*.55}" fill="#1d1a22"/><circle cx="42" cy="${y-1}" r="${r*.2}" fill="#fff"/><circle cx="62" cy="${y-1}" r="${r*.2}" fill="#fff"/>`;
+  let b="";
+  if(k==="lupa")b=`<ellipse cx="50" cy="92" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><path d="M24 50 L30 22 L44 40Z M76 50 L70 22 L56 40Z" fill="#7d6a5c"/><path d="M29 44 L32 30 L40 40Z M71 44 L68 30 L60 40Z" fill="#e9b9a6"/><ellipse cx="50" cy="62" rx="30" ry="28" fill="#9b8676"/><ellipse cx="50" cy="72" rx="16" ry="12" fill="#e9ddd0"/>${eyes(56,6)}<ellipse cx="50" cy="67" rx="5" ry="3.5" fill="#1d1a22"/><path d="M45 74 Q50 78 55 74" stroke="#1d1a22" stroke-width="2" fill="none"/>`;
+  if(k==="civ")b=`<ellipse cx="50" cy="92" rx="28" ry="5" fill="rgba(0,0,0,.18)"/><path d="M26 34 L32 20 L40 32Z M74 34 L68 20 L60 32Z" fill="#6b5236"/><ellipse cx="50" cy="60" rx="28" ry="31" fill="#8c6b45"/><ellipse cx="50" cy="70" rx="17" ry="18" fill="#e7cf9f"/><circle cx="40" cy="50" r="11" fill="#f2e3c0"/><circle cx="60" cy="50" r="11" fill="#f2e3c0"/>${eyes(50,7)}<path d="M46 58 L50 66 L54 58Z" fill="#e8b130"/><path d="M40 74 l3 3 3-3 M50 78 l3 3 3-3 M56 72 l3 3 3-3" stroke="#8c6b45" stroke-width="2" fill="none"/>`;
+  if(k==="aq")b=`<ellipse cx="50" cy="92" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><path d="M22 70 Q10 50 26 44 Q30 60 34 66Z M78 70 Q90 50 74 44 Q70 60 66 66Z" fill="#5a3b26"/><ellipse cx="50" cy="66" rx="24" ry="24" fill="#7a4e2f"/><circle cx="50" cy="44" r="20" fill="#f5efe6"/>${eyes(42,5.5)}<path d="M44 50 Q50 46 56 50 Q54 60 50 62 Q48 56 44 50Z" fill="#e8b130"/><path d="M40 86 l-4 6 M60 86 l4 6" stroke="#e8b130" stroke-width="4" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${aura}${b}${sash}${laurel}</svg>`;
+}
+function foeSvg(i,col){
+  const horns=[`<path d="M30 34 L22 12 L42 28Z M70 34 L78 12 L58 28Z" fill="#e8b130"/>`,`<circle cx="50" cy="16" r="7" fill="#e8b130"/><path d="M50 22 V30" stroke="#e8b130" stroke-width="4"/>`,`<path d="M28 36 Q18 14 36 22 M72 36 Q82 14 64 22" stroke="#f5efe6" stroke-width="7" fill="none" stroke-linecap="round"/>`][i%3];
+  const mouth=[`<path d="M40 70 Q50 78 60 70" stroke="#1d1a22" stroke-width="3" fill="none"/>`,`<path d="M40 70 h20" stroke="#1d1a22" stroke-width="3"/><path d="M44 70 v4 M56 70 v4" stroke="#fff" stroke-width="3"/>`,`<ellipse cx="50" cy="71" rx="6" ry="4" fill="#1d1a22"/>`][(i+1)%3];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="93" rx="32" ry="5" fill="rgba(0,0,0,.22)"/>${horns}<path d="M18 62 Q18 28 50 28 Q82 28 82 62 Q82 90 50 90 Q18 90 18 62Z" fill="${col}"/><path d="M26 56 Q30 36 50 34" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 50 l12 4 M70 50 l-12 4" stroke="#1d1a22" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="60" r="6" fill="#fff"/><circle cx="60" cy="60" r="6" fill="#fff"/><circle cx="41" cy="61" r="3" fill="#1d1a22"/><circle cx="59" cy="61" r="3" fill="#1d1a22"/>${mouth}<rect x="40" y="80" width="20" height="9" rx="3" fill="#f5efe6"/><text x="50" y="87" font-size="7" text-anchor="middle" font-family="Cinzel,serif" fill="#1d1a22">${["I","II","III","IV","V","VI","VII","VIII","IX","X","XI"][i]||"✦"}</text></svg>`;
+}
+
+
+/* ===== musica generativa: barocco da tribunale ===== */
+const MU={ctx:null,on:true,mode:"map",piece:null,i:0,t0:0,loops:0};
+try{MU.on=localStorage.getItem("giurista-audio")!=="0"}catch(e){}
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+function audio(){
+  if(!MU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    const c=MU.ctx=new C();const comp=c.createDynamicsCompressor();comp.connect(c.destination);
+    const m=c.createGain();m.gain.value=.55;m.connect(comp);
+    const conv=c.createConvolver(),len=Math.floor(c.sampleRate*2.4),buf=c.createBuffer(2,len,c.sampleRate);
+    for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+    conv.buffer=buf;const wet=c.createGain();wet.gain.value=.32;conv.connect(wet);wet.connect(comp);
+    MU.mus=c.createGain();MU.mus.connect(m);MU.mus.connect(conv);
+    MU.sfx=c.createGain();MU.sfx.gain.value=.9;MU.sfx.connect(m);const sw=c.createGain();sw.gain.value=.4;MU.sfx.connect(sw);sw.connect(conv);
+    const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;MU.noise=nb;
+  }
+  if(MU.ctx.state==="suspended")MU.ctx.resume();
+  return MU.ctx;
+}
+function gEnv(g,t,a,v,end){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,end)}
+function osc(type,f,t,end,dest,det){const o=MU.ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.value=det;o.connect(dest);o.start(t);o.stop(end+.05);return o}
+function noise(t,end,dest){const s=MU.ctx.createBufferSource();s.buffer=MU.noise;s.connect(dest);s.start(t);s.stop(end);return s}
+const INST={
+  harpsi(t,f,d,v,bus){const c=MU.ctx,g=c.createGain(),fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.setValueAtTime(6000,t);fl.frequency.exponentialRampToValueAtTime(900,t+.45);fl.connect(g);g.connect(bus);
+    const end=t+Math.min(d,1)+.3;gEnv(g,t,.003,v,end);osc("sawtooth",f,t,end,fl);const g2=c.createGain();g2.gain.value=.35;g2.connect(fl);osc("square",f*2,t,end,g2,4)},
+  pad(t,f,d,v,bus){const c=MU.ctx,g=c.createGain(),fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.value=1300;fl.connect(g);g.connect(bus);
+    const end=t+d+.7;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.4);g.gain.setValueAtTime(v,t+d);g.gain.linearRampToValueAtTime(0,end);
+    osc("sawtooth",f,t,end,fl,-7);osc("sawtooth",f,t,end,fl,7)},
+  organ(t,f,d,v,bus){const c=MU.ctx,g=c.createGain();g.connect(bus);const end=t+d+.25;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.setValueAtTime(v,t+d);g.gain.linearRampToValueAtTime(0,end);
+    [[1,1],[2,.5],[3,.25],[4,.15]].forEach(([m,a])=>{const h=c.createGain();h.gain.value=a;h.connect(g);osc("sine",f*m,t,end,h)})},
+  bass(t,f,d,v,bus){const c=MU.ctx,g=c.createGain(),fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.value=700;fl.connect(g);g.connect(bus);const end=t+d+.12;gEnv(g,t,.01,v,end);osc("triangle",f,t,end,fl);osc("sawtooth",f,t,end,fl,3)},
+  lead(t,f,d,v,bus){const c=MU.ctx,g=c.createGain(),fl=c.createBiquadFilter();fl.type="lowpass";fl.frequency.setValueAtTime(500,t);fl.frequency.exponentialRampToValueAtTime(2600,t+.07);fl.frequency.exponentialRampToValueAtTime(1500,t+.3);fl.connect(g);g.connect(bus);
+    const end=t+d+.15;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.025);g.gain.setValueAtTime(v*.8,t+d);g.gain.linearRampToValueAtTime(0,end);
+    const o=osc("sawtooth",f,t,end,fl);osc("sawtooth",f,t,end,fl,9);if(d>.3){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.3);l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(end)}},
+  bell(t,f,d,v,bus){const c=MU.ctx,g=c.createGain();g.connect(bus);const end=t+1.6;gEnv(g,t,.004,v,end);osc("sine",f,t,end,g);const h=c.createGain();h.gain.value=.25;h.connect(g);osc("sine",f*2.76,t,end,h)},
+  timp(t,f,d,v,bus){const c=MU.ctx,g=c.createGain();g.connect(bus);const end=t+1.3;gEnv(g,t,.005,v,end);const o=osc("sine",f*1.5,t,end,g);o.frequency.exponentialRampToValueAtTime(f,t+.07);
+    const ng=c.createGain(),bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=180;bp.connect(ng);ng.connect(bus);gEnv(ng,t,.002,v*.6,t+.12);noise(t,t+.15,bp)},
+  snare(t,f,d,v,bus){const c=MU.ctx,g=c.createGain(),hp=c.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;hp.connect(g);g.connect(bus);gEnv(g,t,.002,v,t+.13);noise(t,t+.15,hp)},
+  gavel(t,f,d,v,bus){const c=MU.ctx,g=c.createGain();g.connect(bus);gEnv(g,t,.002,v,t+.3);const o=osc("sine",190,t,t+.3,g);o.frequency.exponentialRampToValueAtTime(70,t+.09);
+    const ng=c.createGain(),lp=c.createBiquadFilter();lp.type="bandpass";lp.frequency.value=1400;lp.Q.value=2;lp.connect(ng);ng.connect(bus);gEnv(ng,t,.001,v*.9,t+.06);noise(t,t+.08,lp)}
+};
+function compose(mode){
+  const R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+  const CF={map:{b:[68,80],maj:0,reps:2},battle:{b:[124,140],maj:0,reps:2},exam:{b:[98,110],maj:0,reps:2},oral:{b:[60,70],maj:1,reps:2},win:{b:[96,108],maj:1,reps:1}}[mode]||{b:[70,78],maj:0,reps:2};
+  const bpm=CF.b[0]+Math.floor(R()*(CF.b[1]-CF.b[0])),key=pick([45,46,47,48,50,52,53]);
+  const SC=CF.maj?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10];
+  const P=CF.maj?[[0,3,4,0],[0,5,3,4],[0,4,5,3],[3,4,2,5],[0,1,4,0],[0,3,1,4],[5,3,4,0]]:[[0,3,4,0],[0,5,3,4],[0,6,5,4],[0,3,6,2],[0,5,2,4],[0,4,5,4],[5,3,0,4],[0,2,5,4],[0,3,0,4]];
+  const prog=mode==="win"?[0,3,4,0,5,3,4,0]:[...pick(P),...pick(P)];
+  const deg=(d,c)=>{const o=Math.floor(d/7),i=((d%7)+7)%7;let s=SC[i]+12*o;if(!CF.maj&&i===6&&c%7===4)s++;return s};
+  const tones=c=>[deg(c,c),deg(c+2,c),deg(c+4,c)];
+  const ev=[],add=(t,d,n,i,v)=>ev.push({t,d,f:NOTE(key+n),i,v});
+  const RH={map:[[2,2],[1,1,2],[3,1],[1.5,.5,2],[4],[2,1,1]],battle:[[.5,.5,.5,.5,1,1],[.75,.25,.5,.5,2],[.5,.5,1,.5,.5,1],[1,.5,.5,1,1],[.25,.25,.5,1,.5,.5,1]],exam:[[1,1,1,1],[1.5,.5,1,1],[2,1,1],[1,.5,.5,2]],oral:[[2,2],[3,1],[4],[1,1,2]],win:[[.5,.5,.5,.5,2],[1,1,2],[.5,.5,1,2]]}[mode]||[[2,2]];
+  const rA=[pick(RH),pick(RH)],rB=[pick(RH),pick(RH)];
+  let md=7+Math.floor(R()*3);
+  const inst={map:"harpsi",battle:"lead",exam:"lead",oral:"bell",win:"lead"}[mode],mv={map:.1,battle:.075,exam:.08,oral:.07,win:.085}[mode],oct=mode==="battle"||mode==="exam"||mode==="win"?12:12;
+  prog.forEach((c,b)=>{
+    const t0=b*4,ct=tones(c),root=ct[0];
+    if(mode==="exam")ct.forEach(n=>add(t0,4,n+12,"organ",.05));else ct.forEach(n=>add(t0,4,n+12,"pad",mode==="battle"?.035:.045));
+    if(mode==="battle"){for(let k=0;k<8;k++)add(t0+k*.5,.42,root+(k%2?12:0),"bass",.22);
+      [1.5,2.5,3.5].forEach(x=>ct.forEach(n=>add(t0+x,.2,n+12,"harpsi",.045)));
+      add(t0,.5,root-12+12,"timp",.32);add(t0+2,.5,root,"timp",.2);
+      if(b%4===3)for(let k=0;k<8;k++)add(t0+2+k*.25,.2,0,"snare",.03+k*.012);
+      if(b%4===0)ct.forEach(n=>add(t0,.6,n+24,"lead",.035));}
+    else if(mode==="exam"){[0,1,2,3].forEach(k=>add(t0+k,.9,k%2?ct[2]-12+12:root,"bass",.2));add(t0,.6,root,"timp",.4);add(t0+2,.4,root,"timp",.22);[1,3].forEach(k=>add(t0+k,.1,0,"snare",.05));if(b===7)for(let k=0;k<12;k++)add(t0+1+k/4,.2,root,"timp",.06+k*.015)}
+    else if(mode==="win"){add(t0,2,root,"bass",.25);add(t0+2,2,ct[2],"bass",.2);add(t0,.6,root,"timp",.35);if(b===0)[0,1,2].forEach((k,j)=>add(j*.5,1.5-j*.5,ct[k]+24,"lead",.06));}
+    else{add(t0,2,root,"bass",mode==="oral"?.12:.16);add(t0+2,2,ct[2],"bass",mode==="oral"?.1:.13);
+      const ar=[0,1,2,1,0,1,2,1];ar.forEach((k,j)=>add(t0+j*.5,.5,ct[k]+12,"harpsi",mode==="oral"?.045:.06));
+      if(mode==="map"&&b%4===0)add(t0,.5,root,"timp",.18);}
+    if(mode==="map"&&b%4===1)return;
+    const rh=(b<4?rA:rB)[b%2];let x=0;
+    rh.forEach((d,j)=>{const strong=Number.isInteger(x)&&x%2===0;
+      if(strong){const cand=[];for(let o=-7;o<=14;o+=7)[c,c+2,c+4].forEach(z=>cand.push(z+o));const ok=cand.filter(z=>z>=5&&z<=17);md=ok.reduce((a,z)=>Math.abs(z-md)<Math.abs(a-md)?z:a,ok[0])}
+      else md+=R()<.5?1:-1;md=Math.max(5,Math.min(17,md));
+      let dd=d;if(b===7&&j===rh.length-1){md=7;dd=d}
+      add(t0+x,dd*.92,deg(md,c)+oct,inst,mv);x+=d});
+  });
+  ev.sort((a,b)=>a.t-b.t);
+  return{bpm,ev,len:32,reps:CF.reps};
+}
+function music(mode,force){
+  if(mode)MU.mode=mode;
+  if(!MU.on||!MU.ctx)return;
+  if(!force&&MU.piece&&MU.piece.mode===MU.mode)return;
+  MU.piece=compose(MU.mode);MU.piece.mode=MU.mode;MU.i=0;MU.loops=0;MU.t0=MU.ctx.currentTime+.12;
+}
+function tick(){
+  if(!MU.on||!MU.piece||!MU.ctx)return;
+  const now=MU.ctx.currentTime;let p=MU.piece,spb=60/p.bpm,guard=0;
+  while(guard++<200){
+    if(MU.i>=p.ev.length){MU.loops++;MU.t0+=p.len*spb;MU.i=0;if(MU.loops>=p.reps){const t0=MU.t0,m=p.mode;p=MU.piece=compose(m);p.mode=m;MU.t0=t0;MU.loops=0;spb=60/p.bpm}}
+    const e=p.ev[MU.i],t=MU.t0+e.t*spb;if(t>now+.4)break;
+    if(t>now-.05)try{INST[e.i](t,e.f,e.d*spb,e.v,MU.mus)}catch(err){}
+    MU.i++;
+  }
+}
+setInterval(tick,70);
+function sfx(kind){
+  if(!MU.on||!audio())return;const t=MU.ctx.currentTime+.02,b=MU.sfx;
+  if(kind==="good"){INST.gavel(t,0,0,.7,b);INST.bell(t+.12,NOTE(76),0,.18,b);INST.bell(t+.24,NOTE(83),0,.16,b)}
+  if(kind==="bad"){INST.organ(t,NOTE(52),.25,.08,b);INST.organ(t+.22,NOTE(51),.4,.07,b)}
+  if(kind==="start")[0,.2,.4].forEach(d=>INST.gavel(t+d,0,0,.65,b));
+  if(kind==="win")[60,64,67,72].forEach((n,k)=>INST.bell(t+k*.13,NOTE(n+12),0,.16,b));
+  if(kind==="tap")INST.harpsi(t,NOTE(79),.1,.05,b);
+}
+function setAudio(on){MU.on=on;try{localStorage.setItem("giurista-audio",on?"1":"0")}catch(e){}
+  const b=$("audioBtn");b.setAttribute("aria-pressed",on);b.textContent=on?"♪ Musica":"♪ Spenta";
+  if(on){audio();if(MU.mus)MU.mus.gain.setValueAtTime(1,MU.ctx.currentTime);music(MU.mode,true)}else{MU.piece=null;if(MU.mus)MU.mus.gain.setValueAtTime(0,MU.ctx.currentTime)}}
+$("audioBtn").addEventListener("click",e=>{e.stopPropagation();setAudio(!MU.on)});
+document.addEventListener("pointerdown",()=>{if(MU.on&&(!MU.ctx||MU.ctx.state!=="running"||!MU.piece)){audio();music(MU.mode,!MU.piece)}},{passive:true});
+setAudio(MU.on);
+
+/* ===== scenari ===== */
+const TH={0:{s:["#ffd59a","#e98a5a"],h:"#b5523b",f:["#c9a27a","#a8805a"],d:"domus",sun:1},
+1:{s:["#24345f","#8a4f86"],h:"#2d2547",f:["#e2d4bc","#c4b294"],d:"basilica"},
+2:{s:["#8fd0f0","#fbe7ae"],h:"#6aa158",f:["#a9cc7a","#8bb35d"],d:"fields",sun:1},
+3:{s:["#2c2150","#e07c8c"],h:"#241a3a",f:["#a3948c","#857670"],d:"tombs",moon:1},
+4:{s:["#9fdbe6","#fcebc8"],h:"#d6c096",f:["#eadab9","#d2bd96"],d:"forum",sun:1},
+5:{s:["#1f6f8b","#f6b75e"],h:"#1d4258",f:["#dcbd8c","#c29f70"],d:"harbor",sun:1},
+6:{s:["#0c1229","#2c3566"],h:"#11172e",f:["#4f4f60","#3b3b4b"],d:"night",moon:1},
+7:{s:["#3b1c0c","#b0702e"],h:"#2a1309",f:["#c9a23e","#a8842e"],d:"byz"},
+8:{s:["#1b2a52","#f0a46c"],h:"#4a2f2a",f:["#c97a5a","#a9614a"],d:"bologna",moon:1},
+"-1":{s:["#5b6478","#b3bac9"],h:"#4a5164",f:["#8e94a2","#787e8c"],d:"mist"},
+"-2":{s:["#4a0c0c","#8f2a1e"],h:"#2a0606",f:["#eadcbc","#cdb991"],d:"aula"},
+"-3":{s:["#ffcf8a","#f39a6a"],h:"#b65a3c",f:["#e4cfa6","#c9b083"],d:"forum",sun:1}};
+function col(x,y,w,h,c){return `<g><rect x="${x-3}" y="${y-8}" width="${w+6}" height="8" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect x="${x}" y="${y}" width="${w*.28}" height="${h}" fill="rgba(0,0,0,.14)"/><rect x="${x+w*.62}" y="${y}" width="${w*.12}" height="${h}" fill="rgba(255,255,255,.22)"/><rect x="${x-3}" y="${y+h}" width="${w+6}" height="6" fill="${c}"/></g>`}
+function cypress(x,y,s){return `<g><ellipse cx="${x}" cy="${y}" rx="${7*s}" ry="${30*s}" fill="#1f4a30"/><ellipse cx="${x-2*s}" cy="${y-4*s}" rx="${3*s}" ry="${22*s}" fill="#2d6040"/></g>`}
+function deco(d,t){
+  let o="";const R=n=>Array.from({length:n},(_,i)=>i);
+  if(d==="domus")o=`<rect x="0" y="60" width="400" height="140" fill="#a8372a"/>${R(5).map(i=>`<rect x="${20+i*78}" y="80" width="56" height="90" fill="#7d2219" stroke="#e8b130" stroke-width="2"/><circle cx="${48+i*78}" cy="125" r="10" fill="none" stroke="#e8b130" stroke-width="1.5"/>`).join("")}<rect x="0" y="60" width="400" height="10" fill="#1d2b53"/>${col(60,70,18,130,"#f3e7d2")}${col(322,70,18,130,"#f3e7d2")}`;
+  if(d==="basilica")o=`${R(6).map(i=>`<path d="M${i*72-10} 200 V110 A36 36 0 0 1 ${i*72+62} 110 V200" fill="rgba(255,255,255,.08)" stroke="#e2d4bc" stroke-width="6"/>`).join("")}<rect x="150" y="120" width="100" height="40" fill="#5a3d2b"/><rect x="150" y="116" width="100" height="6" fill="#e8b130"/><path d="M185 120 v-24 h30 v24" fill="none" stroke="#e8b130" stroke-width="4"/><rect x="0" y="40" width="400" height="12" fill="#e2d4bc"/>`;
+  if(d==="fields")o=`<path d="M0 150 Q100 120 200 145 T400 135 V200 H0Z" fill="#7fb25f"/>${cypress(40,150,1)}${cypress(62,158,.8)}${cypress(350,145,1.1)}<path d="M0 175 H400" stroke="#8a6a44" stroke-width="2" stroke-dasharray="2 10"/><rect x="190" y="150" width="16" height="28" rx="3" fill="#cfc2a8"/><text x="198" y="168" font-size="6" text-anchor="middle" fill="#6b5a40" font-family="Cinzel,serif">FINIS</text>`;
+  if(d==="tombs")o=`${R(5).map(i=>`<rect x="${10+i*84}" y="${130-(i%2)*18}" width="${40+(i%3)*6}" height="${70+(i%2)*18}" fill="#cfc4b8"/><rect x="${6+i*84}" y="${124-(i%2)*18}" width="${48+(i%3)*6}" height="8" fill="#e8dfd2"/>`).join("")}${cypress(70,140,1)}${cypress(250,140,1.2)}${cypress(372,150,.9)}`;
+  if(d==="forum")o=`<path d="M110 70 L200 30 L290 70Z" fill="#f4ead6"/><rect x="104" y="70" width="192" height="10" fill="#e3d4b6"/>${R(6).map(i=>col(118+i*30,82,14,100,"#f4ead6")).join("")}<rect x="96" y="188" width="208" height="12" fill="#e3d4b6"/><g transform="translate(200,52)" stroke="#b08a2e" stroke-width="2" fill="none"><path d="M0 -10 V8 M-14 -6 H14"/><path d="M-14 -6 l-6 10 h12z M14 -6 l-6 10 h12z" fill="#e8b130"/></g>${col(20,100,14,100,"#efe3cc")}${col(366,100,14,100,"#efe3cc")}`;
+  if(d==="harbor")o=`<rect x="0" y="150" width="400" height="50" fill="#2e7ea0"/><path d="M0 160 q20 -4 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="rgba(255,255,255,.5)" fill="none"/><path d="M250 150 h70 l-10 14 h-50z" fill="#6b4226"/><path d="M285 150 V95 M285 100 L320 140 H285Z" stroke="#4a2e1a" stroke-width="3" fill="#f3e7d2"/><rect x="40" y="70" width="26" height="90" fill="#e8dcc2"/><path d="M36 70 h34 l-6 -16 h-22z" fill="#c9a27a"/><circle cx="53" cy="48" r="9" fill="#ffd66b"/>`;
+  if(d==="night")o=`${R(7).map(i=>`<rect x="${i*60-6}" y="${100-(i%3)*22}" width="54" height="${100+(i%3)*22}" fill="#1c2240"/>${R(2).map(k=>`<rect x="${i*60+8+k*20}" y="${118-(i%3)*22}" width="8" height="12" fill="${(i+k)%3?"#ffd36b":"#3a4270"}"/>`).join("")}`).join("")}<g><rect x="60" y="150" width="4" height="40" fill="#5a3d2b"/><ellipse cx="62" cy="146" rx="6" ry="10" fill="#ff9a3c"/><ellipse cx="62" cy="148" rx="3" ry="6" fill="#ffe27a"/></g><g><rect x="336" y="150" width="4" height="40" fill="#5a3d2b"/><ellipse cx="338" cy="146" rx="6" ry="10" fill="#ff9a3c"/><ellipse cx="338" cy="148" rx="3" ry="6" fill="#ffe27a"/></g>`;
+  if(d==="byz")o=`<rect x="0" y="40" width="400" height="160" fill="#c9a23e" opacity=".25"/>${R(5).map(i=>`<path d="M${10+i*80} 200 V100 A30 30 0 0 1 ${70+i*80} 100 V200" fill="#2a1309" opacity=".35"/>`).join("")}<path d="M120 110 A80 80 0 0 1 280 110Z" fill="#e8b130"/><rect x="120" y="108" width="160" height="8" fill="#a8842e"/><circle cx="200" cy="34" r="6" fill="#ffe7a0"/><path d="M200 40 V60 M192 50 h16" stroke="#ffe7a0" stroke-width="3"/>${R(14).map(i=>`<rect x="${12+i*28}" y="58" width="10" height="10" fill="${i%2?"#e8b130":"#1d6f8b"}" opacity=".7"/>`).join("")}`;
+  if(d==="bologna")o=`<rect x="150" y="10" width="34" height="190" fill="#7a4434"/><rect x="150" y="10" width="10" height="190" fill="rgba(0,0,0,.18)"/><rect x="200" y="60" width="30" height="140" fill="#8a4c3a" transform="rotate(4 215 200)"/>${R(8).map(i=>`<path d="M${i*52-10} 200 V160 A22 22 0 0 1 ${i*52+34} 160 V200" fill="#3a2420" stroke="#d98a5e" stroke-width="5"/>`).join("")}<rect x="0" y="130" width="400" height="10" fill="#c96f4f"/>`;
+  if(d==="mist")o=`${R(9).map(i=>`<ellipse cx="${i*50}" cy="${150-(i%3)*10}" rx="18" ry="${50+(i%2)*10}" fill="#4f5868" opacity=".55"/>`).join("")}<ellipse cx="200" cy="185" rx="260" ry="30" fill="#e6e9f0" opacity=".35"/>`;
+  if(d==="aula")o=`<path d="M0 0 H70 Q50 100 70 200 H0Z" fill="#7d1610"/><path d="M400 0 H330 Q350 100 330 200 H400Z" fill="#7d1610"/><path d="M0 0 H400 V26 Q300 46 200 26 Q100 46 0 26Z" fill="#a8261a"/><path d="M0 26 Q100 46 200 26 Q300 46 400 26" stroke="#e8b130" stroke-width="3" fill="none"/>${col(92,60,16,140,"#eadcbc")}${col(292,60,16,140,"#eadcbc")}<rect x="130" y="110" width="140" height="56" fill="#5a2a14"/><rect x="126" y="104" width="148" height="9" fill="#e8b130"/><path d="M190 104 v-26 h20 v26" fill="#3a1a0c" stroke="#e8b130" stroke-width="2"/><g transform="translate(200,140)" stroke="#e8b130" stroke-width="2" fill="none"><path d="M0 -14 V10 M-16 -10 H16"/><path d="M-16 -10 l-6 10 h12z M16 -10 l-6 10 h12z" fill="#e8b130"/></g>`;
+  return o;
+}
+function sceneSvg(i,noPlat){
+  const t=TH[i]||TH[0],id="g"+String(i).replace("-","m");
+  const stars=t.moon?Array.from({length:22},(_,k)=>`<circle cx="${(k*73)%400}" cy="${(k*37)%110}" r="${k%3?1:1.6}" fill="#fff" opacity="${.4+(k%4)*.15}"/>`).join(""):"";
+  const orb=t.moon?`<circle cx="330" cy="44" r="24" fill="#fff3cf"/><circle cx="340" cy="38" r="22" fill="${t.s[0]}" opacity=".35"/>`:t.sun?`<circle cx="320" cy="60" r="60" fill="#fff6c8" opacity=".25"/><circle cx="320" cy="60" r="26" fill="#fff2b0"/>`:"";
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.s[0]}"/><stop offset="1" stop-color="${t.s[1]}"/></linearGradient>
+<pattern id="${id}p" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="${t.f[0]}"/><rect width="7" height="7" fill="${t.f[1]}"/><rect x="8" y="8" width="7" height="7" fill="${t.f[1]}"/></pattern>
+<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".4" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#${id}s)"/>${stars}${orb}<path d="M0 120 Q60 90 120 112 T240 104 T400 110 V200 H0Z" fill="${t.h}" opacity=".55"/>${deco(t.d)}
+<rect y="198" width="400" height="102" fill="url(#${id}p)"/><rect y="198" width="400" height="102" fill="url(#${id}f)"/><rect y="196" width="400" height="4" fill="rgba(255,255,255,.25)"/>
+${noPlat?"":`<ellipse cx="290" cy="${i==-2?172:150}" rx="74" ry="15" fill="rgba(0,0,0,.28)"/><ellipse cx="290" cy="${i==-2?168:146}" rx="70" ry="13" fill="rgba(255,255,255,.18)"/>
+<ellipse cx="108" cy="268" rx="92" ry="20" fill="rgba(0,0,0,.3)"/><ellipse cx="108" cy="264" rx="88" ry="17" fill="rgba(255,255,255,.18)"/>`}</svg>`;
+}
+function fxText(txt,x,y,cls){const a=$("arena"),s=document.createElement("span");s.className="fxt "+(cls||"");s.textContent=txt;s.style.left=x+"%";s.style.top=y+"%";a.appendChild(s);setTimeout(()=>s.remove(),1100)}
+function sparks(x,y,n,colr){const a=$("arena");for(let k=0;k<n;k++){const s=document.createElement("i");s.className="spark";const ang=Math.random()*Math.PI*2,r=30+Math.random()*50;s.style.left=x+"%";s.style.top=y+"%";s.style.background=colr||(k%2?"#e8b130":"#fff6c8");s.style.setProperty("--dx",Math.cos(ang)*r+"px");s.style.setProperty("--dy",Math.sin(ang)*r+"px");a.appendChild(s);setTimeout(()=>s.remove(),800)}}
+function leaves(){const a=$("arena");for(let k=0;k<22;k++){const s=document.createElement("i");s.className="leaf";s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*.8+"s";s.style.setProperty("--r",(Math.random()*360)+"deg");a.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+
+function show(id){for(const s of["title","setup","map","battle","codex","oral","games","album"])$(s).hidden=s!==id;window.scrollTo(0,0);if(id==="oral")music("oral",true);else if(id!=="battle")music("map");document.querySelector(".top").hidden=id==="title";if(id==="map")setTimeout(worldShow,0)}
+function head(){$("lvlChip").textContent=S?"Lv "+lvl(S.xp):"Lv 1"}
+
+/* setup */
+let pick=null;
+$("petPick").innerHTML=PETS.map(p=>`<button class="pet" data-k="${p.k}" aria-pressed="false">${petSvg(p.k,1)}<b>${p.n}</b><span>${p.d}</span></button>`).join("");
+$("petPick").addEventListener("click",e=>{const b=e.target.closest(".pet");if(!b)return;pick=b.dataset.k;for(const x of $("petPick").children)x.setAttribute("aria-pressed",x===b);chk()});
+const chk=()=>$("startBtn").disabled=!pick;
+/* titolo e introduzione */
+function mentorSvg(){return `<svg class="mentor" viewBox="0 0 100 110" aria-hidden="true"><ellipse cx="50" cy="106" rx="34" ry="4" fill="rgba(0,0,0,.25)"/><path d="M16 108 Q18 70 50 64 Q82 70 84 108Z" fill="#f3e7d2"/><path d="M30 70 Q44 90 76 108" stroke="#9b2c1f" stroke-width="9" fill="none"/><circle cx="50" cy="40" r="19" fill="#e9c9a8"/><path d="M31 38 Q30 20 50 19 Q70 20 69 38 Q64 28 50 30 Q36 28 31 38Z" fill="#e7e3dc"/><path d="M33 46 Q34 72 50 74 Q66 72 67 46 Q60 54 50 53 Q40 54 33 46Z" fill="#f2efe9"/><path d="M42 50 Q50 54 58 50" stroke="#c9b8a6" stroke-width="2" fill="none"/><circle cx="43" cy="40" r="2.2" fill="#2b2b33"/><circle cx="57" cy="40" r="2.2" fill="#2b2b33"/><path d="M38 35 l8 -1 M54 34 l8 1" stroke="#e7e3dc" stroke-width="2.5" stroke-linecap="round"/><path d="M33 26 Q50 12 67 26" stroke="#3f9a4a" stroke-width="3" fill="none"/>${[36,42,48,54,60,66].map((x,k)=>`<ellipse cx="${x}" cy="${24-Math.sin(k/5*Math.PI)*7}" rx="3.4" ry="1.8" fill="#5cc06a" transform="rotate(${-40+k*16} ${x} ${24-Math.sin(k/5*Math.PI)*7})"/>`).join("")}<rect x="66" y="76" width="22" height="9" rx="4" fill="#e8d3a6" transform="rotate(-25 77 80)"/><circle cx="66" cy="84" r="4" fill="#c9a27a"/></svg>`}
+let DL=[],DI=0,DT=null,DFull="",DNext=null;
+function talk(lines,then){DL=lines;DI=0;DNext=then;$("stName").hidden=true;$("stPet").hidden=true;$("stLook").hidden=true;$("more").hidden=false;type(DL[0])}
+function type(t){clearInterval(DT);DFull=t;let n=0;const el=$("dlgTxt");el.textContent="";DT=setInterval(()=>{n+=2;el.textContent=t.slice(0,n);if(n>=t.length)clearInterval(DT)},28)}
+$("dlg").addEventListener("click",()=>{const el=$("dlgTxt");if(el.textContent.length<DFull.length){clearInterval(DT);el.textContent=DFull;return}
+  if(DI<DL.length-1){DI++;type(DL[DI]);sfx("tap");return}if(DNext){const f=DNext;DNext=null;$("more").hidden=true;f()}});
+function intro(){pick=null;$("nm").value="";for(const x of $("petPick").children)x.setAttribute("aria-pressed","false");$("startBtn").disabled=true;$("nameOk").disabled=true;
+  $("banner").innerHTML=sceneSvg(-3,1)+mentorSvg();show("setup");
+  talk(["Ah, eccoti! Benvenuta nel mondo del diritto romano… e di tutto ciò che è venuto dopo Roma.","Il mio nome non conta: qui tutti mi chiamano il Maestro. Ho visto passare generazioni di giuristi.","Nove guardiani custodiscono i nove capitoli del libro. Ognuno ti sfiderà a colpi di domande.","Non temere: qui non si perde mai. Ogni errore è solo un'occasione per ripassare.","Ma prima dimmi: come ti chiami?"],()=>{$("stName").hidden=false;$("nm").focus()})}
+$("nm").addEventListener("input",()=>$("nameOk").disabled=!$("nm").value.trim());
+$("nameOk").addEventListener("click",()=>{const n=$("nm").value.trim();if(!n)return;
+  talk([`${n}… un nome da grande giurista!`,"Prima di partire, lascia che ti guardi bene: come ti presenterai in aula?"],()=>{LK={...LOOK0};$("stLook").hidden=false;lookUI();lookLoop()})});
+$("lookOk").addEventListener("click",()=>{talk(["Splendido! Pronta per il foro.","Ma nessun giurista viaggia da solo. Scegli il compagno che ti seguirà in ogni aula e in ogni foro."],()=>{$("stPet").hidden=false})});
+$("startBtn").addEventListener("click",()=>{S={name:$("nm").value.trim(),pet:pick,xp:0,beaten:{},ok:{},wrong:{},best:0,look:{...LK}};save();$("stPet").hidden=true;
+  talk([`${petName()}! Ottima scelta: ti seguirà ovunque.`,"Nove guardiani ti aspettano lungo la Via del Diritto, ognuno nella sua palestra.","Il tuo viaggio comincia adesso. In bocca al lupo!"],enterWorld)});
+function enterWorld(){W.inited=1;W.m="world";Object.assign(W.p,{x:16,y:60,fx:16,fy:60,dir:1,mv:false,t:1});Object.assign(W.fo,{x:16,y:61,fx:16,fy:61});S.pos={m:"world",x:16,y:60,d:1};save();show("map");setTimeout(()=>wsay(["Eccoci nella Piazza del Foro!","Usa le frecce per muoverti e il tasto A per parlare, leggere i cartelli ed entrare negli edifici.","La prima palestra, la Domus del Pater, è qui a destra, lungo la Via del Diritto.","A sinistra della piazza c'è l'Accademia dei Giuristi: lì potrai allenarti con i minigiochi quando vuoi.","Se ti perdi, vieni a parlare con me. Buon viaggio!"],{name:"Il Maestro",por:mentorPor()}),500)}
+function titleScreen(){$("tbox").innerHTML=sceneSvg(-3,1)+`<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,10,6,.55),rgba(60,10,6,0) 55%)"></div><h1 class="logo">Il Viaggio del Giurista<small>un'avventura nel diritto romano dopo Roma</small></h1><div class="tpets">${PETS.map(p=>petSvg(p.k,1)).join("")}</div>`;
+  $("tBtns").hidden=true;$("tapTxt").hidden=false;show("title")}
+$("title").addEventListener("click",e=>{if(e.target.closest("button"))return;if($("tBtns").hidden){sfx("start");if(S&&S.pet){$("tBtns").hidden=false;$("tapTxt").hidden=true;$("newBtn").textContent="Nuova partita";delete $("newBtn").dataset.sure}else intro()}});
+$("contBtn").addEventListener("click",()=>{drawMap();show("map")});
+$("newBtn").addEventListener("click",()=>{if($("newBtn").dataset.sure){try{localStorage.removeItem(K)}catch(e){}S=null;intro()}else{$("newBtn").dataset.sure=1;$("newBtn").textContent="Cancella e ricomincia?"}});
+
+/* map */
+function petName(){return PETS.find(p=>p.k===S.pet).n}
+function drawMap(){
+  head();phUI();$("examIco").innerHTML=examSvg();const l=lvl(S.xp),st=stage(l);
+  $("heroPet").innerHTML=petSvg(S.pet,st);
+  $("heroName").textContent=S.name+" e "+petName()+(STAGE[st]?" "+STAGE[st]:"");
+  const okN=Object.keys(S.ok).length,tot=allIds().length,med=Object.keys(S.beaten).length;
+  $("heroInfo").textContent=`Livello ${l} · ${med}/${CH.length} medaglie${S.bestVoto?" · miglior voto "+(S.bestVoto>30?"30L":S.bestVoto):""} · ${okN}/${tot} concetti fissati`;
+  $("xpBar").style.width=Math.round((S.xp-lvlXp(l))/(lvlXp(l+1)-lvlXp(l))*100)+"%";
+  const w=Object.keys(S.wrong).filter(id=>S.wrong[id]>0).length;
+  $("trainN").textContent=w?w+" da rivedere":"nulla da rivedere";
+  const dl=dailyIds(),doneT=S.dailyDone===today();$("dailyN").textContent=doneT?"✓":dl.ids.length;
+  $("dailyTxt").textContent=doneT?`Fatto per oggi${S.dayStreak>1?" · "+S.dayStreak+" giorni di fila":""}. Puoi rifarlo quando vuoi.`:dl.due?`${dl.due} domande tornano oggi per fissarle nella memoria. Bastano 5 minuti.`:"10 domande per iniziare. Quelle giuste torneranno dopo 1, 3, 7 giorni.";
+  S.cards=S.cards||{};$("albN").textContent=CARDS.filter(c=>S.cards[c.n]).length+"/"+CARDS.length+" carte";
+  const nx=CH.findIndex((_,i)=>!S.beaten[i]);$("goBtn").textContent=nx>=0?`Continua l'avventura · Cap. ${nx+1}: ${CH[nx].t}`:S.passed?"Rigioca l'Appello finale":"Verso l'Appello finale!";
+  const allM=!!S.passed;$("secTitle").textContent=allM?"Messaggio segreto sbloccato!":"Messaggio segreto";$("secSub").textContent=allM?"Tocca per leggerlo":"Si apre superando l'Appello finale";
+  const exOpen=med>=CH.length;$("examBtn").classList.toggle("locked",!exOpen);$("examBtn").querySelector("small").textContent=exOpen?"15 domande da tutti i capitoli del libro, una sola possibilità ciascuna, voto in trentesimi.":`Si apre dopo aver conquistato tutte le ${CH.length} medaglie (${med}/${CH.length}).`;
+  $("regions").innerHTML=CH.map((c,i)=>{const n=c.q.filter((_,j)=>S.ok[i+"-"+j]).length;const d=S.beaten[i];
+    const th=TH[i]||TH[0],lk=i>0&&!S.beaten[i-1]&&!d;return `<button class="reg${d?" done":""}${lk?" locked":""}" data-i="${i}" style="border-left-color:${c.c}"><span class="av" style="background:linear-gradient(180deg,${th.s[0]},${th.s[1]})">${foeSvg(i,c.col||c.c)}</span><div><b>${c.src?"Extra":i+1+"."} ${c.t}</b><span>${c.g} · ${c.prof?"<b style=\"display:inline;color:var(--red2)\">capitolo della Prof.ssa Galgano</b>":c.src?"dal programma del corso":c.a}</span><span>${d?'<span class="medal">★ Medaglia ottenuta</span>':lk?"Bloccato: prima sconfiggi "+CH[i-1].g:n+"/"+c.q.length+" concetti"}</span><div class="pb"><i style="width:${n/c.q.length*100}%"></i></div></div></button>`}).join("");
+}
+$("regions").addEventListener("click",e=>{const b=e.target.closest(".reg");if(!b)return;const i=+b.dataset.i;if(i>0&&!S.beaten[i-1]&&!S.beaten[i]){toast("Prima sconfiggi "+CH[i-1].g);return}startBattle(i)});
+$("trainBtn").addEventListener("click",()=>{const w=Object.keys(S.wrong).filter(id=>S.wrong[id]>0);if(!w.length){toast("Niente da rivedere: ottimo lavoro!");return}startBattle(-1,shuf(w).slice(0,12))});
+$("codexBtn").addEventListener("click",()=>{drawCodex();show("codex")});
+$("cxBack").addEventListener("click",()=>{drawMap();show("map")});
+$("resetBtn").addEventListener("click",()=>{if($("resetBtn").dataset.sure){try{localStorage.removeItem(K)}catch(e){}S=null;pick=null;head();intro();$("resetBtn").textContent="Ricomincia da zero";delete $("resetBtn").dataset.sure}else{$("resetBtn").dataset.sure=1;$("resetBtn").textContent="Tocca di nuovo per confermare"}});
+
+/* battle */
+const CHEER=["Colpo perfetto!","Esatto!","Bravissima!","Lo sapevi!","Che memoria!","Dritta al punto!"];
+const SOFT=["Nessun problema: ora lo sai.","Tornerà tra poco, sarai pronta.","Ogni errore qui è un punto in più all'esame.","Respira: è proprio così che si impara."];
+let B=null;
+const GL0=["«In questa domus comando io. Sai davvero chi è persona e chi no?»","«Una parola sbagliata e la lite è persa! Conosci le formule?»","«Questo fondo è mio… o forse no? Dimostra di sapere chi è proprietario.»","«Lungo la via dei sepolcri si decide chi eredita. Sei pronta?»","«Errore, dolo, violenza: saprai riconoscere una volontà viziata?»","«Ogni vincolo si scioglie solo con la risposta giusta.»","«Di notte rubo concetti. Riuscirai a riprenderteli?»","«Custodisco i codici dell'età tardoantica, da Teodosio ad Alarico.»","«Da Bologna ai codici moderni: il diritto romano non è mai morto!»"];
+function startBattle(ch,ids,opts){
+  const queue=ids||shuf(CH[ch].q.map((_,j)=>ch+"-"+j));
+  B={ch,queue,total:queue.length,streak:0,done:false,exam:ch===-2,right:0};
+  const foe=ch===-3?{g:"Ripasso del giorno",t:"Ripetizione a intervalli",c:"#2f6f8f"}:ch===-2?{g:"L'Esaminatrice",t:"Corso della Prof.ssa F. Galgano",c:"#4a4f6a"}:ch<0?{g:"Ombra del Dubbio",t:"Allenamento sugli errori",c:"#4a4f6a"}:CH[ch];
+  $("foeName").textContent=foe.g;$("foeSub").textContent=ch<0?foe.t:"Cap. "+(ch+1)+" · "+foe.t;
+  $("foeSvg").innerHTML=ch===-2?(getPhoto()?`<img class="exphoto" alt="Esaminatrice" src="${getPhoto()}">`:profSvg("calm")):foeSvg(ch<0?99:ch,foe.c);$("bubble").hidden=true;B.daily=ch===-3;
+  $("scene").innerHTML=sceneSvg(ch===-3?-3:ch===-2?-2:ch<0?-1:ch);
+  show("battle");music(B.exam?"exam":"battle",true);sfx("start");meBar();
+  if(opts&&opts.direct){next();if(ch===-2)setTimeout(()=>say(PROF.start[Math.floor(Math.random()*2)],"calm"),500)}
+  else if(ch>=0||ch===-2){const line=ch===-2?"L'Esaminatrice ti attende in aula. È il momento di dimostrare tutto ciò che hai imparato.":GL0[ch];
+    $("qbox").innerHTML=`<div class="win" style="padding:4px 0"><h2 style="font-size:24px">${ch===-2?"L'Appello finale!":"Il guardiano "+CH[ch].g+" ti sfida!"}</h2><p class="lead" style="margin:10px 0 0"></p><button class="big" id="fight">${ch===-2?"Entra in aula":"Combatti!"}</button></div>`;$("qbox").querySelector("p").textContent=line}
+  else next();
+}
+function meBar(){const l=lvl(S.xp);$("meName").textContent=petName()+" · Lv "+l;$("meSub").textContent="Serie: "+B.streak;$("meSvg").innerHTML=petSvg(S.pet,stage(l));$("meXp").style.width=Math.round((S.xp-lvlXp(l))/(lvlXp(l+1)-lvlXp(l))*100)+"%";$("foeHp").style.width=(B.queue.length/B.total*100)+"%";head()}
+function next(){
+  if(!B.queue.length)return win();
+  const id=B.queue[0],{ch,q}=Q(id),opts=shuf(q[1].map((t,k)=>({t,ok:k===0})));
+  B.cur={id,opts};
+  $("qbox").innerHTML=`<div class="qmeta"><span>${B.ch<0?(CH[ch].src?"":"Cap. ")+(ch+1)+" · "+CH[ch].t:"Domanda"}</span><span>${B.exam?"Domanda "+(B.total-B.queue.length+1)+"/"+B.total:(B.total-B.queue.length)+"/"+B.total+" colpi"}</span></div><h3></h3><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"></button>`).join("")}</div>`;
+  $("qbox").querySelector("h3").textContent=q[0];
+  [...$("qbox").querySelectorAll(".opt")].forEach((b,k)=>b.textContent=opts[k].t);
+}
+$("qbox").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");
+  if(b&&!B.answered){answer(+b.dataset.k);return}
+  if(e.target.id==="fight"){next();if(B.exam)setTimeout(()=>say(PROF.start[Math.floor(Math.random()*2)],"calm"),300)}
+  if(e.target.id==="nextCh"){const n=+e.target.dataset.n;if(n>=0)startBattle(n);else startExam()}
+  if(e.target.id==="goOn"){B.answered=false;next()}
+  if(e.target.id==="toMap"){drawMap();show("map")}
+});
+function answer(k){
+  B.answered=true;const {id,opts}=B.cur,{q}=Q(id),good=opts[k].ok,lvBefore=lvl(S.xp);
+  const btns=[...$("qbox").querySelectorAll(".opt")];btns.forEach((x,i)=>{x.disabled=true;if(opts[i].ok)x.classList.add("good")});
+  let msg;
+  if(good){
+    srs(id,true);B.streak++;S.best=Math.max(S.best||0,B.streak);const gain=10+(B.streak>=3?5:0);S.xp+=gain;S.ok[id]=1;if(S.wrong[id])S.wrong[id]=0;
+    B.right++;B.queue.shift();msg=`<b>${CHEER[Math.floor(Math.random()*CHEER.length)]} +${gain} XP${B.streak>=3?" (serie!)":""}</b>`;
+    if(B.exam){anim("meSvg","jump");sfx("good");say(PROF.good[Math.floor(Math.random()*PROF.good.length)],"happy");sparks(30,70,10)}else{anim("foeSvg","hit");anim("meSvg","jump");sfx("good");fxText(B.streak>=3?"Serie ×"+B.streak+"!":"Colpito!",70,22);sparks(70,26,12)}
+  }else{
+    srs(id,false);btns[k].classList.add("bad");B.streak=0;S.xp+=2;S.wrong[id]=(S.wrong[id]||0)+1;
+    const it=B.queue.shift();if(!B.exam)B.queue.splice(Math.min(3,B.queue.length),0,it);
+    sfx("bad");if(B.exam)say(PROF.bad[Math.floor(Math.random()*PROF.bad.length)],"kind");else fxText("Schivato!",70,22,"soft");
+    msg=`<b>${SOFT[Math.floor(Math.random()*SOFT.length)]} +2 XP per il coraggio</b>`;
+  }
+  save();meBar();
+  const fb=document.createElement("div");fb.className="fb";fb.innerHTML=msg+'<span></span>';fb.querySelector("span").textContent=q[2];
+  $("qbox").appendChild(fb);
+  const r=document.createElement("div");r.className="row";r.innerHTML=`<button class="big" id="goOn" style="margin-top:0">${B.queue.length?"Avanti":"Colpo finale!"}</button>`;$("qbox").appendChild(r);
+  if(lvl(S.xp)>lvBefore){const st=stage(lvl(S.xp));toast(stage(lvBefore)<st?petName()+" si è evoluta: "+STAGE[st]+"!":"Livello "+lvl(S.xp)+"!")}
+  r.querySelector("button").focus({preventScroll:true});
+}
+function anim(id,c){const el=$(id);el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function win(){
+  let t,s;
+  if(B.exam){if(Math.round(B.right/B.total*30)>=18)grant("exam");const v0=Math.round(B.right/B.total*30);setTimeout(()=>say(v0>=27?"Complimenti, davvero un'ottima preparazione.":v0>=18?"Bene, l'esame è superato.":"Ci rivediamo al prossimo appello: è sulla buona strada.",v0>=18?"happy":"kind"),300);const v=Math.round(B.right/B.total*30),lode=B.right===B.total;if(v>=18)S.passed=1;W.pending={t:"exam",pass:v>=18,v};S.xp+=B.right*2;S.voti=(S.voti||[]).concat(v).slice(-10);S.bestVoto=Math.max(S.bestVoto||0,v+(lode?1:0));
+    t=lode?"30 e lode!":v>=18?"Voto simulato: "+v+"/30":"Voto simulato: "+v+"/30";
+    s=(v>=27?"Preparazione solidissima. ":v>=18?"Esame superato! ":"Questa volta no, ma è solo una prova: ")+`${B.right} risposte giuste su ${B.total}. Le sbagliate ti aspettano nell'Allenamento.`}
+  else if(B.daily){S.dailyDone=today();dayStreak();S.xp+=20;t="Ripasso del giorno completato!";s=(S.dayStreak>1?S.dayStreak+" giorni di fila. ":"")+"Le risposte giuste torneranno tra qualche giorno, proprio quando stanno per sfuggire. +20 XP";grant("daily");if(S.dayStreak>=3)grant("streak3")}
+  else if(B.ch>=0){W.pending={t:"post",i:B.ch,first:!S.beaten[B.ch]};S.beaten[B.ch]=1;grant("m"+B.ch);S.xp+=30;t=`Medaglia: ${CH[B.ch].t}!`;s=`${CH[B.ch].g} si inchina: “${CH[B.ch].t}” è tuo. +30 XP`}
+  else{t="Dubbi dissolti!";s="Gli errori di prima ora sono risposte giuste. Che progresso."}
+  save();meBar();$("foeHp").style.width="0%";music("win",true);sfx("win");leaves();
+  const all=Object.keys(S.beaten).length===CH.length&&B.ch>=0;
+  const nx=B.ch>=0?CH.findIndex((_,i)=>!S.beaten[i]):null;
+  const nextBtn="";
+  $("qbox").innerHTML=`<div class="win">${petSvg(S.pet,stage(lvl(S.xp)))}<h2 style="font-size:26px">${all?"Tutte le medaglie!":t}</h2><p></p>${nextBtn}<button class="${nextBtn?"ghost":"big"}" id="toMap" style="width:100%;margin-top:10px">${B.exam||B.ch>=0?"Continua":"Torna alla mappa"}</button></div>`;
+  $("qbox").querySelector("p").textContent=all?"Hai attraversato tutto il libro. Il cancello dell'Aula Magna si sta aprendo…":s;
+
+}
+$("fleeBtn").addEventListener("click",()=>{drawMap();show("map")});
+
+function startExam(direct){const pool=[];CH.forEach((c,i)=>{const ids=shuf(c.q.map((_,j)=>i+"-"+j));pool.push(...ids.slice(0,c.src?1:2))});startBattle(-2,shuf(pool).slice(0,15),{direct})}
+$("examBtn").addEventListener("click",()=>{if(Object.keys(S.beaten).length<CH.length){toast("L'aula si apre dopo tutte le medaglie");return}startExam()});
+
+/* oral */
+let OI=0,OS=false;
+function drawOral(){
+  const o=ORAL[OI],r=(S.or2||{})[OI];
+  $("orCard").innerHTML=`<div class="qmeta"><span>Domanda ${OI+1} di ${ORAL.length}</span><span>${r===1?"✓ la sapevi":r===0?"da ripassare":""}</span></div><h3></h3>${OS?`<b>Punti chiave da toccare</b><ul>${o[1].map(()=>"<li></li>").join("")}</ul><div class="row"><button class="ghost" data-r="0">Da ripassare</button><button class="big" style="margin-top:0" data-r="1">La sapevo</button></div>`:`<div class="row"><button class="big" style="margin-top:0" id="orShow">Ho risposto: mostra la traccia</button></div>`}<div class="row"><button class="ghost" id="orPrev">← Precedente</button><button class="ghost" id="orNext">Altra domanda →</button></div>`;
+  $("orCard").querySelector("h3").textContent=o[0];
+  if(OS)[...$("orCard").querySelectorAll("li")].forEach((li,k)=>li.textContent=o[1][k]);
+  const v=Object.values(S.or2||{});$("orStat").textContent=`Sapute: ${v.filter(x=>x===1).length} · da ripassare: ${v.filter(x=>x===0).length} · su ${ORAL.length} domande orali`;
+}
+$("orCard").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.id==="orShow"){OS=true;drawOral()}
+  else if(t.dataset.r){S.or2=S.or2||{};S.or2[OI]=+t.dataset.r;S.xp+=t.dataset.r==="1"?8:3;save();head();toast(t.dataset.r==="1"?"Ottimo, si vede che l'hai studiato!":"Segnata: la ritroverai presto.");OI=(OI+1)%ORAL.length;OS=false;drawOral()}
+  else if(t.id==="orNext"){OI=(OI+1)%ORAL.length;OS=false;drawOral()}
+  else if(t.id==="orPrev"){OI=(OI-1+ORAL.length)%ORAL.length;OS=false;drawOral()}});
+$("oralBtn").addEventListener("click",()=>{const o=S.or2||{};const todo=ORAL.map((_,i)=>i).filter(i=>o[i]!==1);OI=todo.length?todo[Math.floor(Math.random()*todo.length)]:0;OS=false;drawOral();show("oral")});
+$("orBack").addEventListener("click",()=>{drawMap();show("map")});
+
+/* ===== ripetizione spaziata ===== */
+const today=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+const GAPS=[1,3,7,14,30];
+function srs(id,good){S.srs=S.srs||{};const r=S.srs[id]||{b:0,d:0};
+  if(good){r.b=Math.min(r.b+1,5);r.d=today()+GAPS[r.b-1]}else{r.b=0;r.d=today()}S.srs[id]=r}
+function dailyIds(){S.srs=S.srs||{};const t=today();
+  const due=Object.keys(S.srs).filter(id=>S.srs[id].d<=t&&Q(id).q);
+  let ids=shuf(due).slice(0,10);
+  if(ids.length<10){const fresh=shuf(allIds().filter(id=>!S.srs[id]));ids=ids.concat(fresh.slice(0,10-ids.length))}
+  return{ids,due:due.length}}
+function dayStreak(){const t=today();if(S.lastDay===t)return;S.dayStreak=S.lastDay===t-1?(S.dayStreak||0)+1:1;S.lastDay=t}
+
+/* ===== album dei giuristi ===== */
+const CARDS=[
+{n:"Gaio",e:"II sec. d.C.",d:"Autore delle Institutiones: divide il diritto in persone, cose e azioni.",u:"m0",h:"Medaglia: Le persone"},
+{n:"Ulpiano",e:"età dei Severi",d:"Definisce il pater familias come chi ha il dominium nella casa.",u:"m0",h:"Medaglia: Le persone"},
+{n:"Salvio Giuliano",e:"età di Adriano",d:"Redige l'edictum perpetuum, l'editto ormai stabile del pretore.",u:"m1",h:"Medaglia: La difesa dei diritti"},
+{n:"Sabiniani e Proculiani",e:"I-II sec. d.C.",d:"Le due scuole di giuristi che si divisero, tra l'altro, sulla specificatio.",u:"m2",h:"Medaglia: Forme di appartenenza"},
+{n:"Augusto",e:"27 a.C. - 14 d.C.",d:"Rende vincolanti fedecommessi e codicilli e introduce il peculio castrense.",u:"m3",h:"Medaglia: Successioni"},
+{n:"Aquilio Gallo",e:"I sec. a.C.",d:"Il pretore che introduce l'actio e l'exceptio doli.",u:"m4",h:"Medaglia: Gli atti negoziali"},
+{n:"Giustiniano",e:"imperatore 527-565",d:"Nelle sue Institutiones definisce l'obligatio come iuris vinculum.",u:"m5",h:"Medaglia: Obbligazioni"},
+{n:"Paolo",e:"età dei Severi",d:"Definisce il furto: della cosa, del suo uso o del suo possesso.",u:"m6",h:"Medaglia: I confini del divieto"},
+{n:"Teodosio II",e:"imperatore 408-450",d:"Promulga il Codex Theodosianus nel 438.",u:"m7",h:"Medaglia: L'età tardoantica"},
+{n:"Alarico II",e:"re dei Visigoti",d:"Nel 506 emana il Breviario per i sudditi romani del suo regno.",u:"m7",h:"Medaglia: L'età tardoantica"},
+{n:"Irnerio",e:"fine XI sec.",d:"La “lucerna iuris”, all'origine della scuola di Bologna.",u:"m8",h:"Medaglia: Il diritto dopo Roma"},
+{n:"Accursio",e:"XIII sec.",d:"Autore della Glossa ordinaria al Corpus iuris.",u:"m8",h:"Medaglia: Il diritto dopo Roma"},
+{n:"Bartolo da Sassoferrato",e:"XIV sec.",d:"Il più celebre dei Commentatori: “nemo iurista nisi bartolista”.",u:"vf",h:"Almeno 8/10 a Vero o falso"},
+{n:"Andrea Alciato",e:"XVI sec.",d:"Maestro dell'Umanesimo giuridico e del mos gallicus.",u:"match",h:"Abbinamenti senza errori"},
+{n:"Robert-Joseph Pothier",e:"XVIII sec.",d:"Giurista francese le cui opere ispirano il Code civil.",u:"chrono",h:"Cronologia perfetta"},
+{n:"Ugo Grozio",e:"XVII sec.",d:"Tra i padri della Scuola del diritto naturale.",u:"daily",h:"Completa un Ripasso del giorno"},
+{n:"Papiniano",e:"età dei Severi",d:"Nella legge delle citazioni, il suo parere decide in caso di parità.",u:"exam",h:"Almeno 18 all'Appello finale"},
+{n:"Savigny",e:"XIX sec.",d:"Guida la Scuola storica e nel 1814 si oppone a Thibaut sulla codificazione.",u:"streak3",h:"Ripassa 3 giorni di fila"}];
+function bust(i,on){const hues=["#9b2c1f","#1d2b53","#2f6f8f","#6a4c93","#8a5a3c","#1f7a4d"],c=hues[i%hues.length];
+  return `<svg viewBox="0 0 100 110" aria-hidden="true"><rect width="100" height="110" fill="${on?c:"#5a5f70"}"/><circle cx="50" cy="40" r="34" fill="rgba(255,255,255,.12)"/><path d="M22 110 Q22 74 50 72 Q78 74 78 110Z" fill="${on?"#f3e7d2":"#3d4150"}"/><path d="M30 110 Q40 84 66 78" stroke="${on?"#c9a27a":"#2f3240"}" stroke-width="7" fill="none"/><circle cx="50" cy="46" r="18" fill="${on?"#e9dccb":"#3d4150"}"/>${on?`<path d="M32 40 Q50 18 68 40" stroke="#3f9a4a" stroke-width="4" fill="none"/>${[34,40,46,54,60,66].map((x,k)=>`<ellipse cx="${x}" cy="${36-Math.sin(k/5*Math.PI)*9}" rx="3.6" ry="2" fill="#5cc06a" transform="rotate(${-40+k*16} ${x} ${36-Math.sin(k/5*Math.PI)*9})"/>`).join("")}`:`<text x="50" y="54" text-anchor="middle" font-family="Cinzel,serif" font-size="22" fill="#8a8fa0">?</text>`}</svg>`}
+function grant(key){S.cards=S.cards||{};const got=CARDS.filter(c=>c.u===key&&!S.cards[c.n]);
+  got.forEach(c=>S.cards[c.n]=1);if(got.length){save();setTimeout(()=>{toast("Nuova carta nell'album: "+got.map(c=>c.n).join(" e ")+"!");sfx("win")},900)}}
+function drawAlbum(){S.cards=S.cards||{};const n=CARDS.filter(c=>S.cards[c.n]).length;
+  $("albInfo").textContent=`${n} carte su ${CARDS.length}. Ogni carta si sblocca con una medaglia o un minigioco.`;
+  $("albGrid").innerHTML=CARDS.map((c,i)=>{const on=!!S.cards[c.n];return `<div class="card${on?"":" off"}">${bust(i,on)}<b>${on?c.n:"???"}</b><small>${on?c.e:c.h}</small>${on?`<p>${c.d}</p>`:""}</div>`}).join("")}
+
+/* ===== minigiochi ===== */
+const TL=[[-450,"Legge delle XII Tavole","451-450 a.C."],[-286,"Lex Aquilia","III sec. a.C."],[-242,"Nasce il pretore peregrino","242 a.C."],[-66,"Aquilio Gallo e l'actio de dolo","I sec. a.C."],[130,"Edictum perpetuum di Salvio Giuliano","circa 130 d.C."],[292,"Codex Gregorianus","fine III sec. d.C."],[395,"Divisione dell'impero","395 d.C."],[426,"Legge delle citazioni","426 d.C."],[438,"Codex Theodosianus","438 d.C."],[506,"Breviario di Alarico","506 d.C."],[533,"Digesto di Giustiniano","533 d.C."],[1088,"Irnerio e la scuola di Bologna","fine XI sec."],[1235,"Glossa di Accursio","XIII sec."],[1340,"Bartolo da Sassoferrato","XIV sec."],[1530,"Umanesimo giuridico","XVI sec."],[1625,"Grozio e il diritto naturale","XVII sec."],[1804,"Code civil","1804"],[1814,"Polemica Savigny-Thibaut","1814"],[1865,"Primo codice civile italiano","1865"],[1900,"BGB tedesco","1900"],[1942,"Codice civile italiano vigente","1942"]];
+const GL=[["usucapio","acquisto della proprietà col possesso protratto nel tempo"],["mancipatio","trasferimento solenne con bilancia e bronzo"],["traditio","semplice consegna della cosa"],["stipulatio","promessa orale con domanda e risposta"],["possessio","potere di fatto sulla cosa"],["usufructus","uso e frutti di una cosa altrui"],["hypotheca","garanzia senza consegna della cosa"],["heres","chi succede nell'intero patrimonio del defunto"],["legatum","attribuzione a titolo particolare nel testamento"],["fideicommissum","preghiera all'erede di trasmettere beni a un terzo"],["furtum","sottrazione fraudolenta di cosa, uso o possesso"],["iniuria","offesa alla persona"],["dolus","inganno"],["metus","timore causato da minacce"],["modus","onere apposto a una liberalità"],["obligatio","vincolo giuridico tra debitore e creditore"],["mutuum","prestito di cose fungibili"],["commodatum","prestito gratuito d'uso"],["depositum","consegna di una cosa in custodia"],["mandatum","incarico gratuito"],["intentio","parte della formula con la pretesa dell'attore"],["exceptio","difesa del convenuto inserita nella formula"],["iurisdictio","potere di dire il diritto"],["manus","potere del marito sulla moglie"],["peculium","patrimonio affidato a figlio o schiavo"],["emancipatio","uscita del figlio dalla patria potestas"],["adrogatio","adozione di un sui iuris"],["ius commune","diritto romano-canonico comune in Europa"]];
+let G=null;
+function gameMenu(){G=null;$("gameArea").innerHTML=`<div class="gmenu">
+<button class="gm" data-g="chrono"><b>Cronologia</b><small>Metti in ordine cinque tappe, dalle XII Tavole al codice civile.</small></button>
+<button class="gm" data-g="match"><b>Abbinamenti latini</b><small>Collega ogni termine latino al suo significato.</small></button>
+<button class="gm" data-g="vf"><b>Vero o falso</b><small>Dieci affermazioni a raffica dalle domande del libro.</small></button></div>`}
+function chrono(){let pick;do{pick=shuf(TL).slice(0,5)}while(new Set(pick.map(x=>x[0])).size<5);
+  G={k:"chrono",items:shuf(pick),order:[]};drawChrono()}
+function drawChrono(done){const g=G;
+  $("gameArea").innerHTML=`<p class="lead" style="margin-top:0">Tocca le tappe dalla più antica alla più recente.</p><div class="opts">${g.items.map((it,k)=>{const pos=g.order.indexOf(k);let cls="opt";if(done)cls+=g.order[pos]===g.sorted[pos]?" good":" bad";return `<button class="${cls}" data-k="${k}" ${done?"disabled":""}><span class="num">${pos>=0?pos+1:"·"}</span> ${it[1]}${done?` <small class="yr">${it[2]}</small>`:""}</button>`}).join("")}</div>
+  <div class="row">${done?`<button class="big" style="margin-top:0" data-a="again">Altra cronologia</button>`:`<button class="ghost" data-a="undo">Annulla</button><button class="big" style="margin-top:0" data-a="check" ${g.order.length<5?"disabled":""}>Verifica</button>`}</div>${done?`<div class="fb"><b>${g.score===5?"Perfetto, tutte al posto giusto!":g.score+" su 5 al posto giusto."}</b>Ordine corretto: ${g.sorted.map(k=>g.items[k][1]+" ("+g.items[k][2]+")").join(" → ")}</div>`:""}`}
+function match(){const p=shuf(GL).slice(0,4);G={k:"match",pairs:p,left:shuf(p.map((_,i)=>i)),right:shuf(p.map((_,i)=>i)),sel:null,done:{},err:0,round:(G&&G.k==="match"?G.round:0)+1};drawMatch()}
+function drawMatch(){const g=G,fin=Object.keys(g.done).length===4;
+  $("gameArea").innerHTML=`<p class="lead" style="margin-top:0">Tocca un termine, poi il suo significato.</p><div class="mgrid"><div class="opts">${g.left.map(i=>`<button class="opt lat${g.done[i]?" good":""}${g.sel===i?" sel":""}" data-l="${i}" ${g.done[i]?"disabled":""}>${g.pairs[i][0]}</button>`).join("")}</div><div class="opts">${g.right.map(i=>`<button class="opt${g.done[i]?" good":""}" data-r="${i}" ${g.done[i]?"disabled":""}>${g.pairs[i][1]}</button>`).join("")}</div></div>
+  ${fin?`<div class="fb"><b>${g.err?"Fatto! Errori: "+g.err:"Nessun errore, bravissima!"}</b>Ogni termine giusto è un pezzo di lessico tecnico in più per l'orale.</div><div class="row"><button class="big" style="margin-top:0" data-a="again">Altri quattro termini</button></div>`:""}`}
+function vf(){const ids=shuf(allIds()).slice(0,10).map(id=>{const{q}=Q(id),tr=Math.random()<.5;return{q:q[0],a:tr?q[1][0]:q[1][1+Math.floor(Math.random()*3)],tr,ex:q[1][0]}});G={k:"vf",list:ids,i:0,ok:0,ans:null};drawVf()}
+function drawVf(){const g=G;if(g.i>=g.list.length){$("gameArea").innerHTML=`<div class="win"><h2 style="font-size:26px">${g.ok}/10</h2><p>${g.ok>=8?"Che raffica!":"Ogni giro ti rende più veloce."}</p><button class="big" data-a="again">Altre dieci</button></div>`;return}
+  const it=g.list[g.i];$("gameArea").innerHTML=`<div class="qmeta"><span>Vero o falso</span><span>${g.i+1}/10 · ${g.ok} giuste</span></div><h3 class="vfq"></h3><p class="vfa"></p><div class="row">${g.ans===null?`<button class="big" style="margin-top:0;background:var(--ok)" data-v="1">Vero</button><button class="big" style="margin-top:0" data-v="0">Falso</button>`:`<button class="big" style="margin-top:0" data-a="next">Avanti</button>`}</div>${g.ans!==null?`<div class="fb"><b>${g.ans===it.tr?"Giusto!":"Non proprio."}</b><span class="vfx"></span></div>`:""}`;
+  $("gameArea").querySelector(".vfq").textContent=it.q;$("gameArea").querySelector(".vfa").textContent="Risposta proposta: "+it.a;
+  const x=$("gameArea").querySelector(".vfx");if(x)x.textContent="La risposta corretta è: "+it.ex}
+$("gameArea").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g){({chrono,match,vf})[b.dataset.g]();sfx("tap");return}
+  const g=G;if(!g)return;
+  if(b.dataset.a==="again"){({chrono,match,vf})[g.k]();return}
+  if(g.k==="chrono"){
+    if(b.dataset.a==="undo"){g.order.pop();drawChrono();return}
+    if(b.dataset.a==="check"){g.sorted=g.items.map((_,k)=>k).sort((a,c)=>g.items[a][0]-g.items[c][0]);g.score=g.order.filter((k,p)=>k===g.sorted[p]).length;S.xp+=g.score*3;save();head();sfx(g.score===5?"win":g.score>=3?"good":"bad");if(g.score===5)grant("chrono");drawChrono(true);return}
+    if(b.dataset.k!==undefined){const k=+b.dataset.k;if(!g.order.includes(k)){g.order.push(k);sfx("tap")}drawChrono();return}}
+  if(g.k==="match"){
+    if(b.dataset.l!==undefined){g.sel=+b.dataset.l;sfx("tap");drawMatch();return}
+    if(b.dataset.r!==undefined&&g.sel!==null){const r=+b.dataset.r;if(r===g.sel){g.done[r]=1;S.xp+=3;sfx("good")}else{g.err++;sfx("bad");toast("Non è questo: riprova")}g.sel=null;save();head();if(Object.keys(g.done).length===4&&!g.err)grant("match");drawMatch();return}}
+  if(g.k==="vf"){
+    if(b.dataset.v!==undefined){g.ans=b.dataset.v==="1";const ok=g.ans===g.list[g.i].tr;if(ok){g.ok++;S.xp+=3}sfx(ok?"good":"bad");save();head();drawVf();return}
+    if(b.dataset.a==="next"){g.i++;g.ans=null;if(g.i>=10&&g.ok>=8)grant("vf");drawVf();return}}
+});
+
+/* ===== messaggio segreto ===== */
+const SECRET="Ora preparati per il sushi!";
+function sushiSvg(){return `<svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="100" rx="90" ry="12" fill="rgba(0,0,0,.25)"/><rect x="14" y="78" width="172" height="18" rx="9" fill="#2a2a2a"/><rect x="14" y="78" width="172" height="5" rx="2.5" fill="#444"/>
+<g transform="translate(30 40)"><rect x="0" y="16" width="44" height="24" rx="10" fill="#fbf7f2"/><path d="M-2 18 Q22 -4 46 18 Q22 10 -2 18Z" fill="#f2784b"/><path d="M6 12 Q22 4 38 12" stroke="#ffd2bf" stroke-width="2" fill="none"/></g>
+<g transform="translate(86 36)"><rect x="0" y="0" width="30" height="42" rx="6" fill="#1d3b2a"/><circle cx="15" cy="21" r="12" fill="#fbf7f2"/><circle cx="15" cy="21" r="6" fill="#f2784b"/></g>
+<g transform="translate(128 40)"><rect x="0" y="16" width="44" height="24" rx="10" fill="#fbf7f2"/><path d="M-2 18 Q22 -2 46 18 Q22 10 -2 18Z" fill="#e8b130"/><rect x="18" y="8" width="8" height="30" fill="#1d3b2a"/></g>
+<path d="M150 14 L60 70 M158 18 L68 74" stroke="#c9a27a" stroke-width="4" stroke-linecap="round"/></svg>`}
+function secret(){S.secret=1;save();$("secTxt").textContent=SECRET;$("secArt").innerHTML=sushiSvg();$("secret").hidden=false;sfx("win")}
+$("secClose").addEventListener("click",()=>{$("secret").hidden=true});
+
+$("gamesBtn").addEventListener("click",()=>{gameMenu();show("games")});
+$("gmMenu").addEventListener("click",gameMenu);
+$("gmBack").addEventListener("click",()=>{drawMap();show("map")});
+$("albumBtn").addEventListener("click",()=>{drawAlbum();show("album")});
+$("alBack").addEventListener("click",()=>{drawMap();show("map")});
+$("dailyBtn").addEventListener("click",()=>{const{ids}=dailyIds();startBattle(-3,ids)});
+$("secBtn").addEventListener("click",()=>{if(S.passed)secret();else toast("Si apre quando supererai l'Appello finale")});
+$("goBtn").addEventListener("click",()=>{const nx=CH.findIndex((_,i)=>!S.beaten[i]);if(nx>=0)startBattle(nx);else startExam()});
+
+/* foto esaminatrice: caricata dall'utente, resta solo su questo dispositivo */
+const PK="giurista-esaminatrice";
+function getPhoto(){try{return localStorage.getItem(PK)}catch(e){return null}}
+function phUI(){const p=getPhoto();$("phInfo").textContent=p?"Foto dell'esaminatrice: caricata (solo su questo telefono)":"Foto dell'esaminatrice per l'appello: nessuna";$("phDel").hidden=!p}
+$("phIn").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const M=420,k=Math.min(1,M/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+    const d=x.getImageData(0,0,w,h),a=d.data;
+    for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2],m=Math.max(r,b),gr=g-m;
+      if(gr>40&&g>80)a[i+3]=0;else if(gr>12){a[i+3]=Math.round(255*(1-(gr-12)/28));a[i+1]=m}}
+    x.putImageData(d,0,0);URL.revokeObjectURL(url);
+    try{localStorage.setItem(PK,c.toDataURL("image/png"));toast("Foto caricata: la vedrai all'Appello finale")}catch(err){toast("Foto troppo grande per essere salvata")}
+    phUI()};img.src=url;e.target.value=""});
+$("phDel").addEventListener("click",()=>{try{localStorage.removeItem(PK)}catch(e){}phUI();toast("Foto tolta")});
+
+/* ===================== MONDO ESPLORABILE ===================== */
+const LOOK0={h:0,hc:1,ec:0,sk:1,tg:0};
+const HCS=["#1f1612","#4a2f22","#7a4a26","#a8552c","#d9b06a","#8f8a84"],HCN=["Nero","Castano scuro","Castano","Ramato","Biondo","Grigio"];
+const ECS=["#4a2e1c","#2f6f4f","#2b5d9b","#5a5f6a","#8a6a2a"],ECN=["Marroni","Verdi","Azzurri","Grigi","Nocciola"];
+const SKS=["#f8dcc6","#efc39f","#d39a6c","#a8714a","#74472c"],SKN=["Chiara","Rosata","Olivastra","Ambrata","Scura"];
+const TGS=["#f3ece0","#2b3c74","#24242c","#8a2418","#2f6f4f"],TGN=["Bianca","Blu","Nera","Porpora","Verde"];
+const HSN=["Caschetto","Lunghi","Coda","Chignon","Ricci","Corti"];
+const GN=["Domus del Pater","Basilica del Tribunale","Ufficio dell'Agrimensore","Mausoleo delle Successioni","Tempio del Foro","Banco dell'Argentario","Carcere Tulliano","Basilica dei Codici","Studium di Bologna"];
+const GM=["Medaglia del Pater","Medaglia della Formula","Medaglia del Cippo","Medaglia del Sigillo","Medaglia della Bilancia","Medaglia del Vincolo","Medaglia della Lex Aquilia","Medaglia del Codex","Medaglia della Glossa"];
+const GD=[
+{pre:["Benvenuta nella mia domus. Qui il pater familias è l'unico sui iuris.","Figli, moglie in manu, schiavi: tutti sotto la sua potestà. E tu, sai distinguere chi è persona e chi no?","Mettiamo alla prova ciò che sai su «Le persone»!"],post:["Incredibile… conosci la domus meglio di me.","Prendi la Medaglia del Pater. La prossima prova ti aspetta nella Basilica del Tribunale, sul lato sinistro della via."]},
+{pre:["Silenzio in aula! Qui si recitano le formule.","Certa verba, concepta verba, cognitio extra ordinem… una parola sbagliata e la lite è persa!","Vediamo se sai difendere i tuoi diritti."],post:["La tua intentio era fondata. Ecco la Medaglia della Formula.","Prosegui verso l'Ufficio dell'Agrimensore: là si misura chi è proprietario di cosa."]},
+{pre:["Vedi questi cippi di confine? Ognuno segna un dominium.","Mancipatio, usucapio, servitù, ipoteca… a chi appartiene cosa?","Rivendica la vittoria, se ci riesci!"],post:["Hai rivendicato tutto. Medaglia del Cippo per te.","La via ti porta ora al Mausoleo: lì si decide chi eredita."]},
+{pre:["Tra queste tombe si decide il destino dei patrimoni.","Testamenti, legati, fedecommessi: l'erede succede in universum ius.","Sarai degna dell'eredità?"],post:["Hai accettato l'eredità… con beneficio di vittoria! Medaglia del Sigillo.","Ora va' al Tempio del Foro: la bilancia degli atti negoziali ti aspetta."]},
+{pre:["Errore, dolo, violenza morale… la volontà è fragile come un piatto della bilancia.","Coactus volui, tamen volui! Riuscirai a non farti ingannare?"],post:["La tua volontà è limpida. Medaglia della Bilancia.","Il Banco dell'Argentario ti aspetta: lì ogni promessa diventa un vincolo."]},
+{pre:["Obligatio est iuris vinculum! Qui ogni promessa è una catena.","Spondesne? Rispondi bene e il vincolo si scioglierà."],post:["Solutio! Il vincolo è sciolto. Medaglia del Vincolo.","Attenta ora: il Carcere Tulliano è il regno dei delitti."]},
+{pre:["Furto manifesto, non manifesto, d'uso… li conosco tutti.","La lex Aquilia non mi fa paura. E a te?"],post:["Mi hai colta in flagrante! Medaglia della Lex Aquilia.","La Basilica dei Codici ti attende: là regna l'età tardoantica."]},
+{pre:["Gregoriano, Ermogeniano, Teodosiano… custodisco ogni codice.","Per la legge delle citazioni, a parità vince Papiniano. Qui invece vince chi risponde giusto!"],post:["Degna di Teodosio II! Medaglia del Codex.","Ultima palestra: lo Studium di Bologna, dove il diritto romano rinacque."]},
+{pre:["Irnerio, Accursio, Bartolo… e poi Savigny e i codici moderni.","Il diritto romano non è mai morto. Dimostrami che vive anche in te!"],post:["Quidquid non agnoscit glossa… ma io riconosco te! Medaglia della Glossa.","Hai tutte e nove le medaglie. Il cancello dell'Aula Magna, a nord, ora è aperto.","Qualcuno ti sta aspettando lassù…"]}];
+const MAX=[["Dura lex, sed lex.","La legge è dura, ma è la legge."],["Ubi societas, ibi ius.","Dove c'è una società, lì c'è il diritto."],["Pacta sunt servanda.","I patti vanno rispettati."],["Honeste vivere, alterum non laedere, suum cuique tribuere.","Vivere onestamente, non danneggiare gli altri, dare a ciascuno il suo (Ulpiano)."],["Summum ius, summa iniuria.","Il massimo del diritto può diventare la massima ingiustizia (Cicerone)."],["Nemo plus iuris ad alium transferre potest quam ipse haberet.","Nessuno può trasferire più diritti di quanti ne abbia (Ulpiano)."],["Ius est ars boni et aequi.","Il diritto è l'arte del buono e dell'equo (Celso)."]];
+
+function shade(hex,a){const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+function hairDraw(r,d,h,C,Lt){const H=(x,y,w,hh)=>r(x,y,w,hh,C);
+  if(h===0){if(d===0){H(3,1,10,3);H(3,3,2,6);H(11,3,2,6)}else if(d===1)H(3,1,10,8);else{H(4,1,9,3);H(8,3,5,6)}}
+  if(h===1){if(d===0){H(3,1,10,3);H(3,3,2,9);H(11,3,2,9)}else if(d===1)H(3,1,10,10);else{H(4,1,9,3);H(8,3,5,10)}}
+  if(h===2){if(d===0){H(3,1,10,3);H(3,3,1,3);H(12,3,1,3);H(13,2,2,3)}else if(d===1){H(3,1,10,7);H(7,8,2,5)}else{H(4,1,9,3);H(9,3,3,4);H(12,3,2,7)}}
+  if(h===3){if(d===0){H(3,1,10,3);H(3,3,1,4);H(12,3,1,4);H(6,-1,4,2)}else if(d===1){H(3,1,10,8);H(6,-2,4,3)}else{H(4,1,9,3);H(9,3,3,5);H(11,-1,3,3)}}
+  if(h===4){if(d===0){H(2,0,12,4);H(2,4,2,7);H(12,4,2,7)}else if(d===1)H(2,0,12,11);else{H(3,0,11,4);H(8,4,6,7)}
+    const D=shade(C,-30);[[4,1],[8,0],[11,2],[3,6],[13,8]].forEach(([x,y])=>r(x,y,1,1,D))}
+  if(h===5){if(d===0){H(4,1,8,2);H(3,2,1,3);H(12,2,1,3)}else if(d===1)H(3,1,10,6);else{H(4,1,9,2);H(9,3,3,3)}}
+  r(d===2?6:5,1,3,1,Lt)}
+function person(c,px,py,dir,f,L,o){o=o||{};L=L||LOOK0;
+  const mir=dir===3,d=mir?2:dir;c.save();if(mir){c.translate(2*px+16,0);c.scale(-1,1)}
+  const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(px+x,py+y,w,h)};
+  const SK=SKS[L.sk]||SKS[1],HC=o.hc||HCS[L.hc]||HCS[1],EC=ECS[L.ec]||ECS[0],TG=o.tg||TGS[L.tg]||TGS[0],ST=o.st||"#c0392b";
+  c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.ellipse(px+8,py+15.3,5,1.6,0,0,7);c.fill();
+  r(5,12,2,f===1?4:3,"#3b2a20");r(9,12,2,f===2?4:3,"#3b2a20");
+  r(4,8,8,5,shade(TG,-45));r(5,8,6,5,TG);
+  if(d===0)r(7,8,2,5,ST);else if(d===1)r(5,8,1,5,ST);else r(6,8,2,5,ST);
+  if(d!==2){r(3,9,1,3,SK);r(12,9,1,3,SK)}else r(f===1?6:f===2?8:7,9,2,3,SK);
+  r(4,2,8,7,SK);
+  if(d===0){r(5,5,2,2,"#fff");r(9,5,2,2,"#fff");r(6,5,1,2,EC);r(9,5,1,2,EC);r(7,7,2,1,shade(SK,-55))}
+  else if(d===2){r(4,5,2,2,"#fff");r(4,5,1,2,EC);r(4,7,2,1,shade(SK,-55))}
+  if(o.beard&&d!==1)r(4,7,d===0?8:5,3,"#eeeae2");
+  hairDraw(r,d,L.h||0,HC,shade(HC,45));
+  if(o.glasses&&d===0){r(5,4,2,1,"#2b2b33");r(9,4,2,1,"#2b2b33");r(7,5,2,1,"#2b2b33")}
+  c.restore()}
+
+/* --- mappe --- */
+function mkMap(w,h,fill){const g=[];for(let y=0;y<h;y++)g.push(Array(w).fill(fill));return{w,h,g,bl:[],npcs:[],signs:{},st:{},doors:{},foun:[],name:""}}
+function buildWorld(){const M=mkMap(34,64,".");M.name="world";let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+  const set=(x,y,c)=>{if(x>=0&&y>=0&&x<M.w&&y<M.h)M.g[y][x]=c},rect=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)set(i,j,c)};
+  for(let k=0;k<300;k++)set(1+Math.floor(rr()*32),1+Math.floor(rr()*62),",");
+  rect(15,7,4,56,"p");rect(12,56,9,7,"P");rect(9,7,16,3,"P");
+  rect(1,10,32,1,"W");rect(15,10,4,1,"G");rect(0,0,34,1,"T");rect(0,63,34,1,"T");rect(0,0,1,64,"T");rect(33,0,1,64,"T");
+  const pathRows=[];
+  for(let i=0;i<9;i++){const R=i%2===0,x=R?21:4,y=52-i*5,dx=R?25:8;
+    rect(x,y-1,9,5,"B");set(dx,y+3,"D");M.doors[dx+","+(y+3)]={k:"gym",i};M.bl.push({t:i,x,y:y-1,w:9,h:5,dx});
+    const pr=y+4;pathRows.push(pr);if(R){rect(19,pr,7,1,"p");set(26,pr,"S");M.signs["26,"+pr]={g:i}}else{rect(8,pr,7,1,"p");set(7,pr,"S");M.signs["7,"+pr]={g:i}}}
+  rect(2,57,9,5,"B");set(6,61,"D");M.doors["6,61"]={k:"acad"};M.bl.push({t:"acad",x:2,y:57,w:9,h:5,dx:6});rect(6,62,6,1,"p");set(11,61,"S");M.signs["11,61"]={txt:["Accademia dei Giuristi.","Tavoli di gioco, biblioteca, album e ripasso: sempre aperta."]};
+  rect(10,2,14,5,"B");set(16,6,"D");set(17,6,"D");M.doors["16,6"]={k:"aula"};M.doors["17,6"]={k:"aula"};M.bl.push({t:"aula",x:10,y:2,w:14,h:5,dx:16});
+  set(20,8,"S");M.signs["20,8"]={txt:["Aula Magna.","Qui si svolge l'Appello finale."]};
+  set(14,11,"S");M.signs["14,11"]={txt:["Cancello dell'Aula Magna.","Si apre soltanto per chi possiede tutte e nove le medaglie."]};
+  [[14,44],[19,39],[14,34],[19,29],[14,24],[19,19],[14,15]].forEach(([x,y],k)=>{set(x,y,"S");M.signs[x+","+y]={max:k}});
+  for(let y=12;y<56;y++){if(pathRows.some(p=>Math.abs(p-y)<1))continue;if(y%3===0){if(M.g[y][13]===".."[0]||M.g[y][13]===",")set(13,y,"T");if(M.g[y][20]==="."||M.g[y][20]===",")set(20,y,"T")}}
+  for(let y=1;y<63;y++)for(const x of [1,32]){if(M.g[y][x]!=="B"&&M.g[y][x]!=="W"&&rr()<.45)set(x,y,"T")}
+  for(let x=2;x<32;x++)if(M.g[1][x]!=="B"&&rr()<.6)set(x,1,"T");
+  for(let k=0;k<18;k++){const x=2+Math.floor(rr()*30),y=12+Math.floor(rr()*44);if((M.g[y][x]==="."||M.g[y][x]===",")&&M.g[y+1]&&M.g[y+1][x]!=="p"&&M.g[y-1][x]!=="p"&&!pathRows.includes(y))set(x,y,"T")}
+  rect(12,57,2,2,"F");M.foun.push([12,57]);set(20,57,"U");set(12,56,"L");set(20,62,"L");set(9,8,"L");set(24,8,"L");set(22,59,"b");set(25,59,"b");set(28,61,"U");set(27,58,"b");
+  [[10,9],[23,9]].forEach(([x,y])=>set(x,y,"U"));
+  rect(22,60,2,1,",");rect(29,57,3,2,",");
+  M.npcs=[
+    {id:"maestro",x:14,y:59,dir:0,look:{h:5,hc:5,ec:0,sk:1,tg:0},o:{beard:1,st:"#3f9a4a"},name:"Il Maestro"},
+    {id:"stud",x:12,y:45,dir:3,look:{h:2,hc:3,ec:1,sk:2,tg:3},name:"Una studentessa",lines:["Dicono che nel Carcere Tulliano si nasconda un ladro di concetti…","Io ripasso sempre all'Accademia, a sinistra della piazza. Ci sono tavoli di gioco per ogni cosa!"]},
+    {id:"avv",x:21,y:49,dir:2,look:{h:5,hc:0,ec:0,sk:3,tg:2},name:"Un avvocato",lines:["La Basilica del Tribunale? Là contano le formule.","Una parola sbagliata nelle legis actiones e la lite era persa!"]},
+    {id:"not",x:12,y:29,dir:3,look:{h:5,hc:5,ec:3,sk:0,tg:1},o:{beard:1},name:"Un vecchio notaio",lines:["Al Mausoleo si parla solo di testamenti.","Ricorda: l'erede succede in universum ius, debiti compresi!"]},
+    {id:"bimba",x:24,y:61,dir:1,look:{h:2,hc:4,ec:2,sk:0,tg:4},name:"Una bambina",lines:["Lo sai che la statua in piazza è la Giustizia?","Ha la bilancia per pesare le ragioni e gli occhi bendati per essere imparziale!"]},
+    {id:"exam",x:13,y:8,dir:0,look:{h:0,hc:1,ec:0,sk:1,tg:2},o:{glasses:1,st:"#9b2c1f"},name:"?"}];
+  M.npcs.forEach(n=>{if(M.g[n.y][n.x]!=="p"&&M.g[n.y][n.x]!=="P")set(n.x,n.y,".")});
+  return M}
+function buildAcad(){const M=mkMap(15,12,"m");M.name="acad";const set=(x,y,c)=>{M.g[y][x]=c},rect=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)set(i,j,c)};
+  rect(0,0,15,2,"K");rect(0,0,1,12,"W");rect(14,0,1,12,"W");rect(0,11,15,1,"W");set(7,11,"E");rect(6,3,3,8,"r");
+  const S0=[["chrono",3,4,"Tavolo della Cronologia","Sul tavolo ci sono pergamene con date confuse. Rimettiamole in ordine!"],["match",7,4,"Tavolette latine","Tavolette di cera con termini latini e significati da abbinare."],["vf",11,4,"Bilancia del Vero o Falso","Una bilancia d'oro: pesa ogni affermazione, vera o falsa?"],["album",2,7,"Galleria dei busti","I busti dei grandi giuristi. Ogni medaglia ne illumina qualcuno."],["oral",7,7,"Leggio dell'Interrogazione","Il leggio dell'orale: rispondi a voce, poi controlla la traccia."],["codex",12,7,"Biblioteca del Codex","Tutte le domande del libro, con risposte e spiegazioni."],["daily",3,9,"Cattedra del Ripasso del giorno","Dieci domande scelte per oggi: tornano proprio quando stanno per sfuggire."],["train",11,9,"Lavagna degli errori","Qui ritornano le domande sbagliate, per fissarle una volta per tutte."],["breath",7,1,"Fontana del respiro","L'acqua scorre lenta. Un minuto per respirare con calma?"]];
+  S0.forEach(([k,x,y,l,t])=>{set(x,y,"X");M.st[x+","+y]={k,l,t}});
+  M.npcs=[{id:"bibl",x:4,y:2,dir:0,look:{h:3,hc:5,ec:3,sk:1,tg:1},o:{glasses:1,st:"#e8b130"},name:"La Bibliotecaria",lines:["Benvenuta all'Accademia dei Giuristi!","Qui puoi allenarti quando vuoi: ogni tavolo è un gioco diverso.","Avvicinati a un tavolo e premi A per usarlo."]}];
+  M.doors["7,11"]={k:"exit"};return M}
+
+/* --- disegno statico --- */
+function hsh(x,y,k){return((x*73856093)^(y*19349663)^(k*83492791))>>>0}
+function drawTiles(M){const cv=document.createElement("canvas");cv.width=M.w*16;cv.height=M.h*16;const c=cv.getContext("2d");
+  const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  const grass=(px,py,x,y)=>{r(px,py,16,16,"#7fb75c");for(let k=0;k<3;k++){const h=hsh(x,y,k);r(px+h%14,py+(h>>4)%13,1,2,"#6aa24a")}};
+  const plaza=(px,py)=>{for(let j=0;j<2;j++)for(let i=0;i<2;i++)r(px+i*8,py+j*8,8,8,(i+j)%2?"#e6d6b4":"#d8c39b");r(px,py,16,1,"rgba(255,255,255,.15)")};
+  const marble=(px,py,x,y)=>{r(px,py,16,16,(x+y)%2?"#efe6d6":"#e2d5bd");r(px,py,16,1,"rgba(0,0,0,.04)")};
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
+    if(M.name==="acad"){marble(px,py,x,y);if(t==="r"){r(px,py,16,16,"#8a2418");r(px+2,py,1,16,"#e8b130");r(px+13,py,1,16,"#e8b130")}continue}
+    if(t==="p"){r(px,py,16,16,"#d8c7a2");const o=y%2?4:0;for(let i=0;i<3;i++)r(px+((i*8+o)%16),py+((i*5)%16),6,4,"#cbb790");r(px,py+15,16,1,"#c4b18a")}
+    else if(t==="P"||t==="F"||t==="U"||t==="L"||t==="G")plaza(px,py);
+    else grass(px,py,x,y);
+    if(t===","){[[3,4,"#f3d36b"],[10,9,"#e86a6a"],[6,12,"#fff"]].forEach(([a,b,col],k)=>{const h=hsh(x,y,k+9);r(px+(a+h%3),py+(b+(h>>3)%3),2,2,col)})}
+    if(t==="W"){r(px,py+4,16,12,"#cbbfa6");r(px,py+2,16,3,"#e8dfcc");for(let k=0;k<2;k++)r(px+k*8+(y%2)*4,py+9,1,7,"#a99d84");r(px,py+9,16,1,"#a99d84")}
+  }
+  return{cv,c,r}}
+function drawProps(M,c,r){
+  const tree=(px,py)=>{c.fillStyle="rgba(0,0,0,.22)";c.beginPath();c.ellipse(px+8,py+15,5,2,0,0,7);c.fill();r(px+7,py+11,2,4,"#6b4a2e");c.fillStyle="#1f4a30";c.beginPath();c.ellipse(px+8,py+3,5.5,11,0,0,7);c.fill();c.fillStyle="#2d6a43";c.beginPath();c.ellipse(px+6.5,py+1,2.5,8,0,0,7);c.fill()};
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
+    if(t==="S"){r(px+7,py+8,2,8,"#6b4a2e");r(px+2,py+3,12,7,"#c9a27a");r(px+2,py+3,12,1,"#e2c29a");r(px+4,py+5,8,1,"#8a6a44");r(px+4,py+7,6,1,"#8a6a44")}
+    if(t==="L"){r(px+7,py+5,2,11,"#3a3a44");r(px+5,py+2,6,4,"#3a3a44");r(px+6,py+3,4,2,"#ffd36b")}
+    if(t==="b"){r(px+1,py+8,14,3,"#d6cab4");r(px+1,py+8,14,1,"#efe6d6");r(px+2,py+11,2,4,"#a99d84");r(px+12,py+11,2,4,"#a99d84")}
+    if(t==="U"){r(px+3,py+11,10,5,"#cfc4b0");r(px+3,py+11,10,1,"#efe6d6");r(px+6,py+2,4,9,"#f3ece0");r(px+6,py+0,4,3,"#f3ece0");r(px+6,py+1,4,1,"#5a5f70");r(px+2,py+4,12,1,"#e8b130");r(px+1,py+5,3,2,"#e8b130");r(px+12,py+5,3,2,"#e8b130")}
+  }
+  M.foun.forEach(([x,y])=>{const px=x*16,py=y*16;c.fillStyle="#b9ad96";c.beginPath();c.ellipse(px+16,py+18,15,11,0,0,7);c.fill();c.fillStyle="#5fb0d6";c.beginPath();c.ellipse(px+16,py+17,12,8,0,0,7);c.fill();r(px+14,py+4,4,12,"#e6dccb");r(px+12,py+4,8,3,"#e6dccb")});
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(M.g[y][x]==="T")tree(x*16,y*16);
+}
+function drawBuilding(c,r,b){const X=b.x*16,Y=b.y*16,Wd=b.w*16,Hd=b.h*16,dx=b.dx*16,DY=Y+Hd-16;
+  const door=(col,arch)=>{r(dx+3,DY+2,10,14,col||"#4a2e1c");if(arch){c.fillStyle=col||"#4a2e1c";c.beginPath();c.arc(dx+8,DY+3,5,Math.PI,0);c.fill()}r(dx+3,DY+15,10,1,"rgba(0,0,0,.3)")};
+  const cols=(xs,y0,h,col)=>xs.forEach(x=>{r(x,y0,4,h,col||"#f3ece0");r(x,y0,1,h,"rgba(0,0,0,.12)");r(x-1,y0,6,2,col||"#f3ece0")});
+  const shadow=()=>{r(X+2,Y+Hd-1,Wd-4,2,"rgba(0,0,0,.18)")};
+  const txt=(s,x,y,col,sz)=>{c.fillStyle=col;c.font=`bold ${sz||6}px Georgia,serif`;c.textAlign="center";c.fillText(s,x,y)};
+  shadow();
+  switch(b.t){
+  case 0:r(X+4,Y+22,Wd-8,Hd-22,"#e9c48a");r(X+4,Y+22,Wd-8,2,"#c9a06a");c.fillStyle="#b5523b";c.beginPath();c.moveTo(X,Y+24);c.lineTo(X+18,Y+4);c.lineTo(X+Wd-18,Y+4);c.lineTo(X+Wd,Y+24);c.fill();for(let k=0;k<5;k++)r(X+8,Y+8+k*3,Wd-16,1,"#9a3f2c");r(X+16,Y+36,12,10,"#7d1f16");r(X+Wd-28,Y+36,12,10,"#7d1f16");cols([dx-8,dx+20],Y+30,Hd-30);door("#5a2e1c",1);break;
+  case 1:r(X+2,Y+16,Wd-4,Hd-16,"#ece4d4");r(X,Y+8,Wd,10,"#6b7a99");r(X,Y+16,Wd,3,"#e8b130");for(let k=0;k<6;k++){const ax=X+8+k*22;if(Math.abs(ax+7-dx-8)<10)continue;c.fillStyle="#8a8070";c.beginPath();c.arc(ax+7,Y+38,7,Math.PI,0);c.fill();r(ax,Y+38,14,24,"#8a8070")}txt("TRIBVNAL",X+Wd/2,Y+15,"#fff",7);door("#3a2a1a",1);break;
+  case 2:r(X+6,Y+26,Wd-12,Hd-26,"#b88a5a");for(let k=0;k<6;k++)r(X+6,Y+30+k*8,Wd-12,1,"#9a7046");c.fillStyle="#e2c26a";c.beginPath();c.moveTo(X+2,Y+28);c.lineTo(X+Wd/2,Y+6);c.lineTo(X+Wd-2,Y+28);c.fill();r(X+Wd/2-1,Y,2,14,"#5a3d2b");r(X+Wd/2-8,Y+2,16,2,"#5a3d2b");r(X+Wd/2-9,Y+4,2,4,"#c0392b");r(X+Wd/2+7,Y+4,2,4,"#c0392b");[X+12,X+Wd-20].forEach(x=>{r(x,Y+52,8,12,"#cfc2a8");r(x,Y+52,8,2,"#efe6d6")});door("#5a3d2b");break;
+  case 3:c.fillStyle="#d8d0c4";c.beginPath();c.ellipse(X+Wd/2,Y+30,Wd/2-10,12,0,0,7);c.fill();r(X+10,Y+30,Wd-20,Hd-30,"#d8d0c4");c.fillStyle="#efe8dc";c.beginPath();c.ellipse(X+Wd/2,Y+28,Wd/2-14,8,0,0,7);c.fill();for(let k=0;k<9;k++)r(X+14+k*13,Y+20,6,5,"#c4b9a8");r(X+10,Y+46,Wd-20,3,"#bfb3a0");[X+2,X+Wd-14].forEach(x=>{c.fillStyle="#1f4a30";c.beginPath();c.ellipse(x+6,Y+40,6,22,0,0,7);c.fill()});door("#2a2230",1);break;
+  case 4:r(X+6,Y+Hd-8,Wd-12,8,"#e2d5bd");r(X+10,Y+Hd-12,Wd-20,4,"#eadfc9");c.fillStyle="#f3ece0";c.beginPath();c.moveTo(X+6,Y+22);c.lineTo(X+Wd/2,Y+2);c.lineTo(X+Wd-6,Y+22);c.fill();r(X+6,Y+22,Wd-12,5,"#e2d5bd");cols([X+12,X+30,X+48,X+90,X+108,X+126],Y+27,Hd-39);r(X+16,Y+27,Wd-32,Hd-39,"rgba(120,90,60,.25)");c.strokeStyle="#c9a23e";c.lineWidth=1.5;c.beginPath();c.moveTo(X+Wd/2,Y+9);c.lineTo(X+Wd/2,Y+19);c.moveTo(X+Wd/2-9,Y+11);c.lineTo(X+Wd/2+9,Y+11);c.stroke();r(X+Wd/2-12,Y+13,6,2,"#e8b130");r(X+Wd/2+6,Y+13,6,2,"#e8b130");door("#4a2e1c");break;
+  case 5:r(X+4,Y+20,Wd-8,Hd-20,"#e7d2ae");for(let k=0;k<12;k++)r(X+4+k*12,Y+20,6,10,k%2?"#c0392b":"#fbf7f2");r(X+4,Y+30,Wd-8,2,"rgba(0,0,0,.15)");r(X+10,Y+44,40,8,"#8a5a3c");[X+16,X+26,X+36].forEach(x=>{c.fillStyle="#e8b130";c.beginPath();c.arc(x,Y+42,3,0,7);c.fill()});r(X+Wd/2-14,Y+6,28,12,"#6b4a2e");c.fillStyle="#e8b130";c.beginPath();c.arc(X+Wd/2,Y+12,4,0,7);c.fill();r(X+Wd-48,Y+40,16,14,"#7d6040");door("#5a3d2b");break;
+  case 6:r(X+4,Y+10,Wd-8,Hd-10,"#6b6f7a");for(let j=0;j<6;j++)for(let i=0;i<10;i++)r(X+4+i*14+(j%2)*7,Y+10+j*11,13,1,"#575b66");r(X+4,Y+10,Wd-8,3,"#868a96");[X+18,X+Wd-34].forEach(x=>{r(x,Y+28,16,12,"#1c1f2a");for(let k=0;k<4;k++)r(x+2+k*4,Y+28,1,12,"#9aa0ad")});[dx-10,dx+22].forEach(x=>{r(x,Y+38,3,8,"#5a3d2b");c.fillStyle="#ff9a3c";c.beginPath();c.ellipse(x+1.5,Y+35,3,5,0,0,7);c.fill();c.fillStyle="#ffe27a";c.beginPath();c.ellipse(x+1.5,Y+36,1.5,3,0,0,7);c.fill()});door("#2a2a32");for(let k=0;k<3;k++)r(dx+5+k*3,DY+2,1,14,"#9aa0ad");break;
+  case 7:r(X+4,Y+26,Wd-8,Hd-26,"#e7c873");r(X+4,Y+26,Wd-8,3,"#c9a23e");[[X+Wd/2,Y+26,22],[X+26,Y+30,12],[X+Wd-26,Y+30,12]].forEach(([cx,cy,rad])=>{c.fillStyle="#2b5d9b";c.beginPath();c.arc(cx,cy,rad,Math.PI,0);c.fill();c.fillStyle="#e8b130";c.fillRect(cx-1,cy-rad-5,2,5)});for(let k=0;k<10;k++)r(X+10+k*13,Y+36,6,6,k%2?"#e8b130":"#2b5d9b");door("#5a3d2b",1);break;
+  case 8:r(X+4,Y+26,Wd-8,Hd-26,"#a8513a");for(let k=0;k<7;k++){const ax=X+8+k*19;if(Math.abs(ax+7-dx-8)<10)continue;c.fillStyle="#5a2a1e";c.beginPath();c.arc(ax+7,Y+50,7,Math.PI,0);c.fill();r(ax,Y+50,14,14,"#5a2a1e")}r(X+16,Y-22,14,48,"#8a4434");r(X+16,Y-22,4,48,"rgba(0,0,0,.15)");r(X+Wd-34,Y-10,12,36,"#9a4c3a");r(X+4,Y+26,Wd-8,3,"#c96f4f");txt("STVDIVM",X+Wd/2,Y+40,"#f3e7d2",7);door("#3a2420",1);break;
+  case "acad":r(X+4,Y+24,Wd-8,Hd-24,"#ece4d4");c.fillStyle="#2b3c74";c.beginPath();c.moveTo(X,Y+26);c.lineTo(X+Wd/2,Y+4);c.lineTo(X+Wd,Y+26);c.fill();r(X+2,Y+24,Wd-4,4,"#e8b130");cols([X+12,X+28,X+Wd-32,X+Wd-16],Y+30,Hd-34);txt("ACADEMIA",X+Wd/2,Y+22,"#e8b130",7);r(dx-1,DY-10,18,6,"#f3e7d2");r(dx+1,DY-9,14,1,"#9b2c1f");door("#3a2a1a",1);break;
+  case "aula":r(X+8,Y+Hd-10,Wd-16,10,"#e2d5bd");r(X+14,Y+Hd-14,Wd-28,4,"#eadfc9");c.fillStyle="#f6f0e4";c.beginPath();c.moveTo(X+4,Y+24);c.lineTo(X+Wd/2,Y-4);c.lineTo(X+Wd-4,Y+24);c.fill();r(X+4,Y+24,Wd-8,6,"#e2d5bd");r(X+4,Y+28,Wd-8,2,"#e8b130");
+    cols([X+14,X+38,X+62,X+Wd-66,X+Wd-42,X+Wd-18],Y+31,Hd-45);r(X+20,Y+31,Wd-40,Hd-45,"rgba(140,30,20,.25)");[X+26,X+Wd-32].forEach(x=>{r(x,Y+34,10,22,"#9b2c1f");r(x,Y+34,10,2,"#e8b130")});
+    c.strokeStyle="#c9a23e";c.lineWidth=2;c.beginPath();c.moveTo(X+Wd/2,Y+4);c.lineTo(X+Wd/2,Y+18);c.moveTo(X+Wd/2-12,Y+8);c.lineTo(X+Wd/2+12,Y+8);c.stroke();r(X+Wd/2-16,Y+11,8,3,"#e8b130");r(X+Wd/2+8,Y+11,8,3,"#e8b130");
+    r(dx+3,DY,26,16,"#5a3a10");r(dx+4,DY+1,11,15,"#c9a23e");r(dx+17,DY+1,11,15,"#c9a23e");r(dx+15,DY,2,16,"#5a3a10");txt("AVLA MAGNA",X+Wd/2,Y+27.5,"#7d1f16",6);break;}
+}
+function drawStations(M,c,r){
+  for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++){const t=M.g[y][x],px=x*16,py=y*16;
+    if(t==="K"){r(px,py,16,16,y===0?"#8a2418":"#6b4226");if(y===1){r(px,py+2,16,1,"#4a2e1c");r(px,py+9,16,1,"#4a2e1c");for(let k=0;k<4;k++){r(px+1+k*4,py+3,3,6,["#c0392b","#2b5d9b","#e8b130","#3f9a4a"][(x+k)%4]);r(px+1+k*4,py+10,3,5,["#2b5d9b","#e8b130","#c0392b","#f3e7d2"][(x+k)%4])}}else{r(px,py+12,16,4,"#e8b130");r(px+3,py+3,10,7,"#7d1f16");r(px+4,py+4,8,5,"#a8372a")}}
+    if(t==="W"){r(px,py,16,16,"#a8372a");r(px,py,16,2,"#1d2b53");r(px+3,py+4,10,9,"#7d1f16")}
+    if(t==="E"){r(px,py,16,16,"#5a3d2b");r(px+2,py+2,12,14,"#3a2a1a");r(px+4,py+10,8,1,"#e8b130")}
+  }
+  Object.keys(M.st).forEach(key=>{const[x,y]=key.split(",").map(Number),px=x*16,py=y*16,k=M.st[key].k;
+    c.fillStyle="rgba(0,0,0,.2)";c.fillRect(px+1,py+13,14,3);
+    if(k==="chrono"){r(px+1,py+6,14,7,"#8a5a3c");r(px+1,py+6,14,2,"#a8724e");r(px+3,py+3,5,4,"#f3e7d2");r(px+8,py+2,5,5,"#efe0c0");r(px+3,py+13,2,3,"#6b4226");r(px+11,py+13,2,3,"#6b4226")}
+    if(k==="match"){r(px+2,py+3,5,9,"#c9a27a");r(px+9,py+3,5,9,"#c9a27a");r(px+3,py+4,3,7,"#e8b84a");r(px+10,py+4,3,7,"#e8b84a");r(px+3,py+6,3,1,"#8a6a44");r(px+10,py+8,3,1,"#8a6a44")}
+    if(k==="vf"){r(px+7,py+3,2,11,"#c9a23e");r(px+2,py+4,12,1,"#c9a23e");r(px+1,py+7,5,2,"#e8b130");r(px+10,py+6,5,2,"#e8b130");r(px+5,py+13,6,2,"#8a6a2a")}
+    if(k==="album"){r(px+4,py+9,8,7,"#cfc4b0");r(px+5,py+2,6,6,"#f3ece0");r(px+4,py+7,8,3,"#f3ece0");r(px+4,py+2,8,1,"#3f9a4a")}
+    if(k==="oral"){r(px+7,py+7,2,8,"#6b4226");r(px+3,py+3,10,5,"#8a5a3c");r(px+4,py+3,8,3,"#f3e7d2");r(px+5,py+14,6,2,"#6b4226")}
+    if(k==="codex"){r(px+1,py+1,14,14,"#6b4226");for(let j=0;j<3;j++)for(let i=0;i<4;i++)r(px+2+i*3,py+2+j*4,2,3,["#c0392b","#2b5d9b","#e8b130","#3f9a4a"][(i+j)%4])}
+    if(k==="daily"){r(px+1,py+5,14,8,"#7d1f16");r(px+1,py+5,14,2,"#a8372a");r(px+5,py+2,6,4,"#f3e7d2");r(px+6,py+3,4,1,"#9b2c1f")}
+    if(k==="train"){r(px+1,py+1,14,10,"#2f4a3a");r(px,py,16,1,"#8a5a3c");r(px+3,py+4,6,1,"#fff");r(px+3,py+7,9,1,"#fff");r(px+4,py+11,2,5,"#8a5a3c");r(px+10,py+11,2,5,"#8a5a3c")}
+    if(k==="breath"){r(px+1,py+8,14,7,"#cfc4b0");r(px+2,py+9,12,4,"#5fb0d6");r(px+7,py+2,2,7,"#e6dccb")}
+  })}
+function renderMap(M){const{cv,c,r}=drawTiles(M);c.imageSmoothingEnabled=false;if(M.name==="acad")drawStations(M,c,r);else{drawProps(M,c,r);M.bl.slice().sort((a,b)=>a.y-b.y).forEach(b=>drawBuilding(c,r,b))}M.off=cv}
+
+/* --- stato e ciclo --- */
+const W={m:"world",maps:{},p:{x:16,y:61,dir:1,fx:16,fy:61,t:1,mv:false,par:0},fo:{x:16,y:62,fx:16,fy:62},hold:null,busy:false,pending:null,k:3,vw:176,vh:220,raf:0,lt:0,petImg:null,tick:0};
+function maps(){if(!W.maps.world){W.maps.world=buildWorld();renderMap(W.maps.world);W.maps.acad=buildAcad();renderMap(W.maps.acad)}return W.maps[W.m]}
+const walk=new Set([".",",","p","P","m","r"]);
+function npcAt(M,x,y){return M.npcs.find(n=>!n.hidden&&n.x===x&&n.y===y)}
+function allMedals(){return Object.keys(S.beaten).length>=CH.length}
+function free(M,x,y){if(x<0||y<0||x>=M.w||y>=M.h)return false;const t=M.g[y][x];if(t==="G")return allMedals();return walk.has(t)&&!npcAt(M,x,y)}
+function look(){return S.look||LOOK0}
+function petImage(){const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(petSvg(S.pet,stage(lvl(S.xp))).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" '));return im}
+function sizeCanvas(){const cv=$("wc"),rc=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(rc.width*dpr);cv.height=Math.round(rc.height*dpr);W.vw=11*16;W.k=cv.width/W.vw;W.vh=cv.height/W.k}
+function locName(){if(W.m==="acad")return"Accademia dei Giuristi";const y=W.p.y;if(y<=9)return"Aula Magna";if(y>=56)return"Piazza del Foro";let best=0,bd=99;for(let i=0;i<9;i++){const d=Math.abs(52-i*5+2-y);if(d<bd){bd=d;best=i}}return GN[best]}
+function hud(){if(!S)return;$("whMed").innerHTML=CH.map((_,i)=>`<i class="${S.beaten[i]?"on":""}" title="${GM[i]}"></i>`).join("");$("whLv").textContent="Lv "+lvl(S.xp);$("whLoc").textContent=locName()}
+function worldShow(){if(!S)return;S.look=S.look||{...LOOK0};const M=maps();
+  if(S.pos&&W.maps[S.pos.m]&&!W.inited){W.m=S.pos.m;W.p.x=W.p.fx=S.pos.x;W.p.y=W.p.fy=S.pos.y;W.p.dir=S.pos.d||0;W.fo.x=W.fo.fx=W.p.x;W.fo.y=W.fo.fy=W.p.y+1}
+  W.inited=1;const ex=W.maps.world.npcs.find(n=>n.id==="exam");if(ex&&!W.cut){ex.hidden=false;ex.x=13;ex.y=8;ex.dir=0}
+  W.petImg=petImage();sizeCanvas();hud();if(W.m==="acad")music("oral");
+  if(!W.raf){W.lt=0;W.raf=requestAnimationFrame(frame)}
+  const P=W.pending;W.pending=null;
+  if(P&&P.t==="post")setTimeout(()=>{const i=P.i;wsay(P.first?[...GD[i].post]:[`Bella rivincita! «${CH[i].t}» ora è ancora più tuo.`],{name:CH[i].g,por:foeSvg(i,CH[i].c)},()=>{hud();if(P.first&&i===8){W.gateFx=1;sfx("win")}})},350);
+  if(P&&P.t==="exam")setTimeout(()=>congrats(P),300)}
+function frame(ts){if($("map").hidden){W.raf=0;return}const dt=W.lt?Math.min(.05,(ts-W.lt)/1000):0;W.lt=ts;W.tick+=dt;update(dt);render();W.raf=requestAnimationFrame(frame)}
+function update(dt){const M=maps(),p=W.p;
+  if(p.mv){p.t+=dt*5;if(p.t>=1){p.t=1;p.mv=false;S.pos={m:W.m,x:p.x,y:p.y,d:p.dir};save();const nl=locName();if(nl!==$("whLoc").textContent)$("whLoc").textContent=nl}}
+  if(W.path&&!p.mv){}
+  if(!p.mv&&W.hold!==null&&!W.busy){tryMove(W.hold)}
+  M.npcs.forEach(n=>{if(n.tw){n.tw.t+=dt*4.5;if(n.tw.t>=1){n.x=n.tw.to[0];n.y=n.tw.to[1];n.tw=null;if(n.q&&n.q.length){const nx=n.q.shift();stepNpc(n,nx)}else if(n.done){const f=n.done;n.done=null;f()}}}})}
+function stepNpc(n,[x,y]){n.dir=y<n.y?1:y>n.y?0:x<n.x?2:3;n.tw={fx:n.x,fy:n.y,to:[x,y],t:0}}
+const DV=[[0,1],[0,-1],[-1,0],[1,0]];
+function tryMove(d){const M=maps(),p=W.p;p.dir=d;const nx=p.x+DV[d][0],ny=p.y+DV[d][1];
+  const t=M.g[ny]&&M.g[ny][nx];
+  if(t==="D"){enterDoor(M.doors[nx+","+ny]);return}
+  if(t==="E"){enterDoor({k:"exit"});return}
+  if(t==="G"&&!allMedals()){W.hold=null;wsay(["Il cancello è chiuso.","Si aprirà solo quando avrai tutte e nove le medaglie."],{name:""});return}
+  if(!free(M,nx,ny))return;
+  W.fo.fx=W.fo.x;W.fo.fy=W.fo.y;W.fo.x=p.x;W.fo.y=p.y;p.fx=p.x;p.fy=p.y;p.x=nx;p.y=ny;p.t=0;p.mv=true;p.par^=1}
+function facing(){const p=W.p;return[p.x+DV[p.dir][0],p.y+DV[p.dir][1]]}
+function interact(){if(W.busy||W.p.mv)return;const M=maps(),[x,y]=facing(),t=M.g[y]&&M.g[y][x],key=x+","+y;
+  const n=npcAt(M,x,y);if(n){n.dir=[1,0,3,2][W.p.dir];talkNpc(n);return}
+  if(t==="S"){const s=M.signs[key];if(!s)return;if(s.g!==undefined)wsay([`Palestra n. ${s.g+1}: ${GN[s.g]}.`,`Guardiano: ${CH[s.g].g}. Capitolo: «${CH[s.g].t}».`],{name:"Cartello"});else if(s.max!==undefined)wsay([`«${MAX[s.max][0]}»`,MAX[s.max][1]],{name:"Iscrizione"});else wsay(s.txt,{name:"Cartello"});return}
+  if(t==="X"){const s=M.st[key];wsay([s.t],{name:s.l},()=>openStation(s.k));return}
+  if(t==="D"){enterDoor(M.doors[key]);return}
+  if(t==="U"){wsay(W.m==="world"&&y<12?["Una statua di marmo: un giurista con il rotolo della legge."]:["La statua della Giustizia: la bilancia pesa le ragioni, la benda garantisce l'imparzialità."],{name:"Statua"});return}
+  if(t==="F"){wsay(["L'acqua della fontana scorre limpida.","Un buon posto per una pausa: all'Accademia c'è anche la Fontana del respiro."],{name:""});return}
+  if(t==="G"&&!allMedals()){wsay(["Il cancello è chiuso.","Si aprirà solo quando avrai tutte e nove le medaglie."],{name:""})}}
+function talkNpc(n){
+  if(n.id==="maestro"){const nx=CH.findIndex((_,i)=>!S.beaten[i]);
+    if(nx>=0)wsay([`${S.name}! Come procede il viaggio?`,`La prossima palestra è ${GN[nx]}, custodita da ${CH[nx].g}.`,nx%2?"La trovi lungo la Via del Diritto, sul lato sinistro.":"La trovi lungo la Via del Diritto, sul lato destro.","E ricorda: l'Accademia, a sinistra della piazza, è sempre aperta per allenarti."],{name:n.name,por:mentorPor()});
+    else wsay(S.passed?["Hai superato l'Appello finale. Sono fiero di te!","Torna quando vuoi: il diritto romano ha sempre qualcosa da insegnare."]:["Nove medaglie! Il cancello a nord è aperto.","Qualcuno ti aspetta davanti all'Aula Magna…"],{name:n.name,por:mentorPor()});return}
+  if(n.id==="exam"){examinerTalk();return}
+  wsay(n.lines,{name:n.name})}
+function mentorPor(){return mentorSvg().replace('class="mentor"','')}
+function enterDoor(d){if(!d||W.busy)return;W.hold=null;
+  if(d.k==="acad"){sfx("tap");fadeTo(()=>{W.m="acad";Object.assign(W.p,{x:7,y:10,fx:7,fy:10,dir:1,mv:false,t:1});Object.assign(W.fo,{x:7,y:10,fx:7,fy:10});W.fo.y=W.fo.fy=10;S.pos={m:"acad",x:7,y:10,d:1};save();hud();music("oral",true);if(!S.acadSeen){S.acadSeen=1;save();setTimeout(()=>wsay(["Benvenuta all'Accademia dei Giuristi!","Qui puoi allenarti quando vuoi: ogni tavolo è un gioco diverso.","Avvicinati a un tavolo e premi A per usarlo."],{name:"La Bibliotecaria"}),500)}})}
+  else if(d.k==="exit"){sfx("tap");fadeTo(()=>{W.m="world";Object.assign(W.p,{x:6,y:62,fx:6,fy:62,dir:0,mv:false,t:1});Object.assign(W.fo,{x:6,y:62,fx:6,fy:62});S.pos={m:"world",x:6,y:62,d:0};save();hud();music("map",true)})}
+  else if(d.k==="gym"){const i=d.i;
+    if(i>0&&!S.beaten[i-1]&&!S.beaten[i]){wsay([`La porta del ${GN[i]} è sigillata.`,`Una targa recita: «Prima affronta ${CH[i-1].g}».`],{name:""});return}
+    const lines=S.beaten[i]?[`Bentornata, ${S.name}! Vuoi una rivincita per ripassare «${CH[i].t}»?`,"In guardia!"]:GD[i].pre;
+    wsay(lines,{name:CH[i].g,por:foeSvg(i,CH[i].c)},()=>{W.pendingGym=i;wipe(()=>startBattle(i,null,{direct:true}))})}
+  else if(d.k==="aula")examinerTalk()}
+function openStation(k){
+  if(k==="chrono"){chrono();show("games")}else if(k==="match"){match();show("games")}else if(k==="vf"){vf();show("games")}
+  else if(k==="album"){drawAlbum();show("album")}else if(k==="codex"){drawCodex();show("codex")}else if(k==="oral")$("oralBtn").click();
+  else if(k==="daily"){drawMap();if(S.dailyDone===today())wsay(["Il ripasso di oggi è già fatto. Brava!","Puoi rifarlo lo stesso, se vuoi."],{name:"Cattedra"},()=>$("dailyBtn").click());else $("dailyBtn").click()}
+  else if(k==="train"){const w=Object.keys(S.wrong).filter(id=>S.wrong[id]>0);if(!w.length)wsay(["La lavagna è pulita: nessun errore da rivedere!"],{name:"Lavagna"});else wipe(()=>startBattle(-1,shuf(w).slice(0,12)))}
+  else if(k==="breath")breath()}
+
+/* --- disegno dinamico --- */
+function render(){const cv=$("wc"),c=cv.getContext("2d"),M=maps(),k=W.k,p=W.p;
+  c.setTransform(1,0,0,1,0,0);c.fillStyle=W.m==="acad"?"#3a1a12":"#1f4a30";c.fillRect(0,0,cv.width,cv.height);
+  const e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,tt=p.mv?p.t:1;
+  const ppx=(p.fx+(p.x-p.fx)*tt)*16,ppy=(p.fy+(p.y-p.fy)*tt)*16,mw=M.w*16,mh=M.h*16;
+  let cx=ppx+8-W.vw/2,cy=ppy+8-W.vh/2;cx=mw<=W.vw?(mw-W.vw)/2:Math.max(0,Math.min(mw-W.vw,cx));cy=mh<=W.vh?(mh-W.vh)/2:Math.max(0,Math.min(mh-W.vh,cy));
+  cx=Math.round(cx*k)/k;cy=Math.round(cy*k)/k;
+  c.setTransform(k,0,0,k,-cx*k,-cy*k);c.imageSmoothingEnabled=false;c.drawImage(M.off,0,0);
+  if(W.m==="world"){const op=allMedals();for(let x=15;x<19;x++){const px=x*16,py=160;if(op){c.fillStyle="#3a3a44";c.fillRect(px+(x===15?0:14),py,2,16)}else{c.fillStyle="#3a3a44";for(let i=0;i<5;i++)c.fillRect(px+1+i*3,py+2,2,14);c.fillRect(px,py+2,16,2);c.fillRect(px,py+9,16,2);c.fillStyle="#e8b130";c.fillRect(px+7,py+4,2,2)}}
+    M.foun.forEach(([x,y])=>{c.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<3;i++){const a=(W.tick*2+i/3)%1;c.fillRect(x*16+16+Math.sin(i*2.1)*a*8,y*16+6+a*10,1.5,1.5)}})}
+  const ents=[];
+  M.npcs.forEach(n=>{if(n.hidden)return;let nx=n.x,ny=n.y,f=0;if(n.tw){nx=n.tw.fx+(n.tw.to[0]-n.tw.fx)*n.tw.t;ny=n.tw.fy+(n.tw.to[1]-n.tw.fy)*n.tw.t;f=n.tw.t<.5?1:2}ents.push({y:ny,d:()=>{person(c,nx*16,ny*16,n.dir,f,n.look,n.o);if(n.id==="exam"&&!S.passed){c.fillStyle="#fffdf7";c.fillRect(nx*16+5,ny*16-9,7,8);c.fillStyle="#9b2c1f";c.font="bold 7px Georgia";c.textAlign="center";c.fillText("?",nx*16+8.5,ny*16-2.5)}}})});
+  const fx=(W.fo.fx+(W.fo.x-W.fo.fx)*tt),fy=(W.fo.fy+(W.fo.y-W.fo.fy)*tt);
+  if(W.petImg&&W.petImg.complete&&W.petImg.naturalWidth)ents.push({y:fy,d:()=>{const b=Math.sin(W.tick*6)*.6;c.drawImage(W.petImg,fx*16+1,fy*16+1+b,14,14)}});
+  const wf=p.mv?(p.t<.5?(p.par?1:2):0):0;ents.push({y:ppy/16,d:()=>person(c,ppx,ppy-(p.mv?Math.abs(Math.sin(p.t*Math.PI))*1:0),p.dir,wf,look(),{st:"#e8b130"})});
+  ents.sort((a,b)=>a.y-b.y).forEach(x=>x.d());
+  if(W.gateFx&&W.m==="world"){W.gateFx+=.02;c.fillStyle=`rgba(255,226,122,${Math.max(0,.6-W.gateFx*.3)})`;c.fillRect(15*16,150,64,36);if(W.gateFx>2)W.gateFx=0}
+}
+
+/* --- dialoghi --- */
+let WD=null,WT=null;
+function wsay(lines,opt,cb){W.busy=true;W.hold=null;opt=opt||{};WD={lines:lines.map(l=>Array.isArray(l)?l:[opt.name||"",l]),i:0,opt,cb};$("wdlg").hidden=false;wshow()}
+function wshow(){const[n,t]=WD.lines[WD.i];$("wname").textContent=n;$("wname").hidden=!n;$("wpor").innerHTML=WD.opt.por||"";$("wpor").hidden=!WD.opt.por;
+  clearInterval(WT);let k=0;const el=$("wtxt");el.textContent="";const txt=t.replace(/\{name\}/g,S?S.name:"");WD.full=txt;WT=setInterval(()=>{k+=2;el.textContent=txt.slice(0,k);if(k>=txt.length)clearInterval(WT)},24)}
+function wnext(){if(!WD)return;const el=$("wtxt");if(el.textContent.length<WD.full.length){clearInterval(WT);el.textContent=WD.full;return}
+  if(WD.i<WD.lines.length-1){WD.i++;sfx("tap");wshow();return}
+  const cb=WD.cb;WD=null;$("wdlg").hidden=true;W.busy=false;if(cb)cb()}
+$("wdlg").addEventListener("click",wnext);
+
+/* --- transizioni --- */
+function wipe(cb){const w=$("wipe");w.className="wipe on";setTimeout(()=>{cb();w.className="wipe off";setTimeout(()=>w.className="wipe",650)},700)}
+function fadeTo(cb){const f=$("fade");f.className="fade in";W.busy=true;setTimeout(()=>{cb();f.className="fade out";setTimeout(()=>{f.className="fade";W.busy=false},400)},380)}
+function card(cb){const x=$("xcard");x.hidden=false;x.classList.remove("go");void x.offsetWidth;x.classList.add("go");sfx("start");setTimeout(()=>{x.hidden=true;cb()},3400)}
+
+/* --- esaminatrice ed esame --- */
+function examinerTalk(){if(W.busy)return;
+  if(!allMedals()){wsay(["…"],{name:"?"});return}
+  const P={name:"?",por:profSvg("calm")};
+  if(S.passed)wsay([`Bentornata, ${S.name}.`,"L'aula è sempre aperta, se desidera ripetere l'appello.","Mi segua."],{name:"L'Esaminatrice",por:profSvg("happy")},examWalk);
+  else wsay([`Lei dev'essere ${S.name}. La stavo aspettando.`,"Nove medaglie: un percorso completo. Non capita spesso.","Chi sono? Lo scoprirà presto.","Ora mi segua: l'aula è pronta per l'appello finale."],P,examWalk)}
+function examWalk(){const M=W.maps.world,ex=M.npcs.find(n=>n.id==="exam");W.busy=true;W.cut=1;
+  const route=[];let x=ex.x,y=ex.y;while(x<16){x++;route.push([x,y])}while(y>7){y--;route.push([x,y])}route.push([16,6]);
+  ex.q=route.slice(1);stepNpc(ex,route[0]);ex.done=()=>{ex.hidden=true;sfx("good");setTimeout(()=>{card(()=>{W.cut=0;W.busy=false;startExam(true)})},500)}}
+function congrats(P){const c=$("cut");c.hidden=false;$("cutBg").innerHTML=sceneSvg(-2,1);$("cutPor").innerHTML=profSvg(P.pass?"happy":"kind");music(P.pass?"win":"oral",true);
+  const end=()=>{c.hidden=true};
+  if(P.pass)wsay([["?",`Complimenti, ${S.name}.`],["?","Ah, è vero: non mi sono ancora presentata. Mi chiami pure l'Esaminatrice."],["L'Esaminatrice",P.v>=27?"Una preparazione davvero eccellente. È stato un piacere ascoltarla.":"Una preparazione solida e un ragionamento chiaro: l'esame è superato."],["L'Esaminatrice","Ah, quasi dimenticavo: qualcuno ha lasciato un messaggio per lei."]],{por:""},()=>{end();credits()});
+  else wsay([["?",`Non si scoraggi, ${S.name}: oggi non è andata, ma la strada è quella giusta.`],["L'Esaminatrice","Ripassi all'Accademia e torni quando vuole. La aspetto qui fuori."]],{por:""},end)}
+function credits(){const c=$("credits");$("roll").innerHTML=`<h2>Il Viaggio del Giurista</h2><p>un'avventura per ${esc(S.name)}</p><div class="cmed">${GM.map(m=>`<span><i></i>${m}</span>`).join("")}</div><p>Nove palestre conquistate</p><p>Un Appello finale superato</p><p>Con ${esc(petName())} sempre al tuo fianco</p><h2 style="margin-top:40px">Fine</h2>`;
+  c.hidden=false;c.classList.remove("go");void c.offsetWidth;c.classList.add("go");music("win",true);leavesFix();const done=()=>{if(c.hidden)return;c.hidden=true;secret()};setTimeout(done,11500);c.onclick=done}
+function esc(t){return String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function leavesFix(){const a=$("credits");for(let k=0;k<30;k++){const s=document.createElement("i");s.className="leaf";s.style.left=Math.random()*100+"%";s.style.animationDelay=Math.random()*4+"s";s.style.animationDuration=(4+Math.random()*3)+"s";s.style.setProperty("--r",Math.random()*360+"deg");a.appendChild(s);setTimeout(()=>s.remove(),12000)}}
+
+/* --- controlli --- */
+function press(d){W.hold=d;if(!W.p.mv&&!W.busy)tryMove(d)}
+document.querySelectorAll("#dpad [data-d]").forEach(b=>{const d=+b.dataset.d;
+  b.addEventListener("pointerdown",e=>{e.preventDefault();if(WD){wnext();return}press(d);if(MU.on)audio()});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{if(W.hold===d)W.hold=null}))});
+$("aBtn").addEventListener("pointerdown",e=>{e.preventDefault();if(WD)wnext();else interact()});
+const KM={ArrowDown:0,ArrowUp:1,ArrowLeft:2,ArrowRight:3,s:0,w:1,a:2,d:3};
+document.addEventListener("keydown",e=>{if($("map").hidden&&!WD)return;if(e.target.tagName==="INPUT")return;
+  if(KM[e.key]!==undefined){e.preventDefault();if(!WD&&!e.repeat)press(KM[e.key])}else if(e.key===" "||e.key==="Enter"||e.key==="z"){e.preventDefault();if(WD)wnext();else interact()}});
+document.addEventListener("keyup",e=>{if(KM[e.key]!==undefined&&W.hold===KM[e.key])W.hold=null});
+window.addEventListener("resize",()=>{if(!$("map").hidden)sizeCanvas()});
+
+/* --- personalizzazione --- */
+let LK={...LOOK0},LKT=0;
+function lookUI(){const chips=(id,arr,key,isCol,names)=>{$(id).innerHTML=arr.map((v,i)=>`<button class="chip2${isCol?" sw":""}${LK[key]===i?" on":""}" data-k="${key}" data-i="${i}" ${isCol?`style="background:${v}" aria-label="${names[i]}"`:""}>${isCol?"":v}</button>`).join("")};
+  chips("lkH",HSN,"h");chips("lkC",HCS,"hc",1,HCN);chips("lkE",ECS,"ec",1,ECN);chips("lkS",SKS,"sk",1,SKN);chips("lkT",TGS,"tg",1,TGN);
+  $("lkName").textContent=`${HSN[LK.h]} · capelli ${HCN[LK.hc].toLowerCase()} · occhi ${ECN[LK.ec].toLowerCase()} · toga ${TGN[LK.tg].toLowerCase()}`}
+$("stLook").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;LK[b.dataset.k]=+b.dataset.i;sfx("tap");lookUI()});
+function lookLoop(){if($("stLook").hidden){LKT=0;return}const cv=$("lookCv"),c=cv.getContext("2d");c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=false;
+  const t=performance.now()/1000,dir=[0,3,1,2][Math.floor(t/1.4)%4],f=[0,1,0,2][Math.floor(t*4)%4];c.setTransform(9,0,0,9,8,6);person(c,0,0,dir,f,LK,{st:"#e8b130"});LKT=requestAnimationFrame(lookLoop)}
+
+/* codex */
+function drawCodex(f=""){
+  f=f.trim().toLowerCase();
+  $("cxList").innerHTML=CH.map((c,i)=>{const items=c.q.map((q,j)=>({q,id:i+"-"+j})).filter(x=>!f||(x.q[0]+x.q[1][0]+x.q[2]).toLowerCase().includes(f));
+    if(!items.length)return"";
+    return `<h3>${c.src?"Extra":i+1+"."} ${c.t}</h3>`+items.map(x=>`<details data-id="${x.id}"><summary></summary><p class="ans"></p><p></p></details>`).join("")}).join("")||'<p class="lead">Nessun risultato.</p>';
+  for(const d of $("cxList").querySelectorAll("details")){const{q}=Q(d.dataset.id);d.querySelector("summary").textContent=(S&&S.ok[d.dataset.id]?"✓ ":"")+q[0];const p=d.querySelectorAll("p");p[0].textContent=q[1][0];p[1].textContent=q[2]}
+}
+$("cxSearch").addEventListener("input",e=>drawCodex(e.target.value));
+
+/* breathing */
+let bt=null;
+function breath(){$("breath").hidden=false;let inn=true;const step=()=>{$("circle").classList.toggle("in",inn);$("bTxt").textContent=inn?"Inspira":"Espira";inn=!inn};step();bt=setInterval(step,4000)}
+const stopB=()=>{clearInterval(bt);$("breath").hidden=true;$("circle").classList.remove("in")};
+$("breathBtn").addEventListener("click",breath);$("breath2").addEventListener("click",breath);$("bClose").addEventListener("click",stopB);
+
+if(!(S&&S.pet))S=null;titleScreen();
+head();
+}
+</script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
